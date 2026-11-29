@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { resumeData } from '../../resumeData';
-import { EASE_SMOOTH, KineticText, SPRING_SNAPPY, SPRING_SPIN, TelemetryGraphic } from '../motion/MotionSystem';
+import { EASE_SMOOTH, KineticText, SPRING_SNAPPY, SPRING_SPIN } from '../motion/MotionSystem';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home', href: './', isRoute: true },
@@ -66,12 +66,9 @@ export default function Header({ motionPaused = false, onToggleMotion }) {
         )}
       </div>
 
-      <h1 style={styles.headerName}>
-        <pre
-          className="ascii"
-          style={{ ...styles.ascii, margin: 0, fontSize: '12px', lineHeight: '12px', color: '#38bdf8' }}
-        >
-          {resumeData.personal.name}
+      <h1 style={styles.headerName} aria-label="Mustafa McLinn">
+        <pre className="ascii" aria-hidden="true" style={styles.ascii}>
+          {resumeData.personal.name.replace(/^\n+|\n+$/g, '')}
         </pre>
       </h1>
 
@@ -154,8 +151,6 @@ export default function Header({ motionPaused = false, onToggleMotion }) {
           <a href="./resume.txt" download style={styles.metaLink}>Resume TXT</a>
         </span>
       </p>
-
-      <TelemetryGraphic motionPaused={motionPaused} />
     </motion.header>
   );
 }
@@ -196,13 +191,12 @@ const styles = {
     transition: 'border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease'
   },
   headerName: {
-    margin: '0 0 10px 0',
-    fontSize: '40px',
-    fontWeight: 700,
-    color: '#38bdf8',
-    textAlign: 'center',
-    letterSpacing: '-0.02em',
-    lineHeight: 0.95,
+    margin: '4px 0 12px 0',
+    padding: '6px 0',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: '100%',
     overflowX: 'auto'
   },
   nav: {
@@ -263,10 +257,14 @@ const styles = {
     transition: 'color 0.2s ease'
   },
   ascii: {
-    fontFamily: 'monospace',
-    fontSize: '10px',
-    lineHeight: '10px',
+    margin: 0,
+    fontFamily: '"Cascadia Mono", "Consolas", "SFMono-Regular", "Liberation Mono", "Courier New", monospace',
+    fontSize: 'clamp(4.5px, 1.02vw, 9.2px)',
+    lineHeight: 1.08,
+    letterSpacing: 0,
     whiteSpace: 'pre',
-    color: '#94a3b8'
+    textAlign: 'left',
+    display: 'inline-block',
+    color: '#7ee7ff'
   }
 };
