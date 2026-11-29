@@ -459,10 +459,42 @@ pre[class] {
   }
 }
 
+@keyframes orbitCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitCCW {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.devtools-orbit-cw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbitCW 12s linear infinite;
+}
+
+.devtools-orbit-ccw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbitCCW 8s linear infinite;
+}
+
 [data-motion="paused"] #top pre,
 [data-motion="paused"] #top .ascii,
 [data-motion="paused"] .telemetry-path-animated,
 [data-motion="paused"] .telemetry-pulse-ring,
+[data-motion="paused"] .devtools-orbit-cw,
+[data-motion="paused"] .devtools-orbit-ccw,
 [data-motion="paused"] .ambient-grid,
 [data-motion="paused"] .ambient-scanline {
   animation-play-state: paused !important;

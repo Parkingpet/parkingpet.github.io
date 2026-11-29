@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { resumeData } from '../../resumeData';
+import { DevToolsMotionGraphic, KineticText, SPRING_SPIN } from '../motion/MotionSystem';
 
 export default function Tools() {
   const [activeTab, setActiveTab] = useState('base64');
   const [input, setInput] = useState('');
   const [output, setOutput] = useState('');
+  const [pulseCount, setPulseCount] = useState(0);
   const [collapsedTools, setCollapsedTools] = useState({});
   const [collapsedLinks, setCollapsedLinks] = useState({
     quickLinks: true,
@@ -375,6 +378,7 @@ export default function Tools() {
   const handleAction = (action) => {
     try {
       tools[activeTab][action]();
+      setPulseCount((c) => c + 1);
     } catch (error) {
       setOutput('Error: ' + error.message);
     }
@@ -522,24 +526,51 @@ export default function Tools() {
 
   return (
     <div style={styles.container}>
-      <h2 style={styles.sectionTitle}>DevOps Tools & Quick Links</h2>
+      <KineticText text="DevOps Tools & Quick Links" as="h2" mode="decode" style={styles.sectionTitle} />
+
+      <DevToolsMotionGraphic
+        activeToolName={tools[activeTab]?.name || activeTab}
+        activeKey={activeTab}
+        pulseCount={pulseCount}
+        inputBytes={input.length}
+        outputBytes={output.length}
+      />
       
       <div style={styles.tabs}>
         {Object.entries(tools).map(([key, tool]) => (
-          <button
+          <motion.button
             key={key}
-            onClick={() => setActiveTab(key)}
+            type="button"
+            onClick={() => {
+              setActiveTab(key);
+              setPulseCount((c) => c + 1);
+            }}
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.96 }}
             style={{
               ...styles.tab,
               ...(activeTab === key ? styles.activeTab : {})
             }}
           >
             {tool.name}
-          </button>
+          </motion.button>
         ))}
       </div>
       
-      {renderToolContent()}
+      <div className="spin-stage">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeTab}
+            className="spin-panel"
+            initial={{ opacity: 0, rotateX: -24, y: 10 }}
+            animate={{ opacity: 1, rotateX: 0, y: 0 }}
+            exit={{ opacity: 0, rotateX: 16, y: -8 }}
+            transition={SPRING_SPIN}
+          >
+            {renderToolContent()}
+          </motion.div>
+        </AnimatePresence>
+      </div>
       
       <div style={styles.linksSection}>
         <div style={styles.linksSectionHeader}>

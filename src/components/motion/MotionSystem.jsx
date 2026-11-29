@@ -253,112 +253,95 @@ export function MotionSection({ id, className = 'content-section spin-panel', ch
   );
 }
 
-export function TelemetryGraphic({ motionPaused = false }) {
-  const nodes = [
-    { id: 'cloud', x: 88, y: 58, label: 'Hybrid Cloud', sub: 'AWS · GCP · Azure', color: '#38bdf8' },
-    { id: 'k8s', x: 310, y: 58, label: 'Containers', sub: 'Docker · K8s', color: '#8b5cf6' },
-    { id: 'iac', x: 532, y: 58, label: 'Automation', sub: 'Terraform · Ansible', color: '#10b981' },
-    { id: 'mcp', x: 754, y: 58, label: 'AI & MCP', sub: 'Skills · Agents', color: '#00d9ff' }
-  ];
+export function DevToolsMotionGraphic({ activeToolName = 'Base64', activeKey = 'base64', pulseCount = 0, inputBytes = 0, outputBytes = 0 }) {
+  const codeBadge = String(activeKey).slice(0, 4).toUpperCase();
+  const bars = [0.42, 0.78, 0.56, 0.94, 0.64, 0.85, 0.48, 0.9, 0.6, 0.76, 0.52, 0.88, 0.7, 0.5];
 
   return (
     <motion.div
-      className="telemetry-shell spin-panel"
-      initial={{ opacity: 0, rotateX: -75, y: 18 }}
-      animate={{ opacity: 1, rotateX: 0, y: 0 }}
-      transition={{ ...SPRING_SPIN, delay: 0.14 }}
-      style={{ transformStyle: 'preserve-3d' }}
-      aria-label="Live infrastructure architecture telemetry graphic"
+      className="devtools-motion-banner spin-panel"
+      style={devToolsStyles.banner}
+      initial={{ opacity: 0, rotateX: -45, y: 14 }}
+      whileInView={{ opacity: 1, rotateX: 0, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={SPRING_SPIN}
+      aria-label={`DevOps workbench motion graphic for ${activeToolName}`}
     >
-      <div style={telemetryStyles.topBar}>
-        <span style={telemetryStyles.statusPill}>
-          <span
-            aria-hidden="true"
-            style={{
-              ...telemetryStyles.dot,
-              backgroundColor: motionPaused ? '#94a3b8' : '#10b981',
-              boxShadow: motionPaused ? 'none' : '0 0 10px #10b981'
-            }}
+      <div style={devToolsStyles.orbitalWrap} aria-hidden="true">
+        <svg viewBox="0 0 96 96" width="76" height="76" style={{ display: 'block', overflow: 'visible' }}>
+          <defs>
+            <linearGradient id="dtRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#00d9ff" />
+              <stop offset="55%" stopColor="#8b5cf6" />
+              <stop offset="100%" stopColor="#10b981" />
+            </linearGradient>
+          </defs>
+          <g className="devtools-orbit-cw">
+            <circle cx="48" cy="48" r="42" fill="none" stroke="url(#dtRingGrad)" strokeWidth="2" strokeDasharray="10 7 3 7" />
+            <circle cx="48" cy="6" r="3" fill="#00d9ff" />
+            <circle cx="90" cy="48" r="2.5" fill="#10b981" />
+          </g>
+          <g className="devtools-orbit-ccw">
+            <circle cx="48" cy="48" r="31" fill="none" stroke="#8b5cf6" strokeOpacity="0.65" strokeWidth="1.5" strokeDasharray="5 6" />
+            <circle cx="48" cy="17" r="2.5" fill="#a78bfa" />
+          </g>
+          <polygon
+            points="48,25 68,36.5 68,59.5 48,71 28,59.5 28,36.5"
+            fill="rgba(8, 16, 34, 0.95)"
+            stroke="#38bdf8"
+            strokeWidth="1.6"
           />
-          {motionPaused ? 'TELEMETRY PAUSED' : 'SYSTEM SIGNAL NOMINAL'}
-        </span>
-        <span className="tabular-nums" style={telemetryStyles.metaText}>
-          25+ YRS OPS · ZERO-DOWNTIME PIPELINES · OAKLAND, CA
-        </span>
+          <text
+            x="48"
+            y="52"
+            textAnchor="middle"
+            fill="#7ee7ff"
+            fontSize="12"
+            fontWeight="700"
+            fontFamily="SFMono-Regular, Consolas, monospace"
+          >
+            {codeBadge}
+          </text>
+        </svg>
       </div>
 
-      <svg
-        viewBox="0 0 842 116"
-        width="100%"
-        height="116"
-        role="img"
-        aria-label="Animated signal flow connecting Hybrid Cloud, Containers, Automation, and AI MCP nodes"
-        style={{ display: 'block', width: '100%', height: 'auto', maxHeight: '120px' }}
-      >
-        <defs>
-          <linearGradient id="signalGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#38bdf8" />
-            <stop offset="35%" stopColor="#8b5cf6" />
-            <stop offset="70%" stopColor="#10b981" />
-            <stop offset="100%" stopColor="#00d9ff" />
-          </linearGradient>
-        </defs>
-
-        <path
-          d="M 88 58 C 165 20, 235 96, 310 58 C 385 20, 455 96, 532 58 C 605 20, 680 96, 754 58"
-          fill="none"
-          stroke="rgba(56, 189, 248, 0.18)"
-          strokeWidth="2.5"
+      <div style={devToolsStyles.infoCol}>
+        <div style={devToolsStyles.eyebrowRow}>
+          <span style={devToolsStyles.pill}>WORKBENCH // ACTIVE MODULE</span>
+          <span className="tabular-nums" style={devToolsStyles.counters}>
+            IN {inputBytes}B · OUT {outputBytes}B · RUNS {pulseCount}
+          </span>
+        </div>
+        <KineticText
+          key={activeToolName}
+          text={`${activeToolName} Engine`}
+          as="div"
+          mode="decode"
+          style={devToolsStyles.moduleTitle}
         />
-        <path
-          d="M 88 58 C 165 20, 235 96, 310 58 C 385 20, 455 96, 532 58 C 605 20, 680 96, 754 58"
-          fill="none"
-          stroke="url(#signalGrad)"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          className="telemetry-path-animated"
-        />
-
-        {nodes.map((node, index) => (
-          <g key={node.id} transform={`translate(${node.x}, ${node.y})`}>
-            <circle
-              r="17"
-              fill="none"
-              stroke={node.color}
-              strokeWidth="1.5"
-              opacity="0.45"
-              className="telemetry-pulse-ring"
-              style={{ animationDelay: `${index * 0.55}s` }}
+        <div style={devToolsStyles.waveRow} aria-hidden="true">
+          {bars.map((height, idx) => (
+            <motion.span
+              key={`${pulseCount}-${idx}`}
+              className="devtools-wave-bar"
+              style={{
+                ...devToolsStyles.waveBar,
+                background: idx % 3 === 0 ? '#00d9ff' : idx % 3 === 1 ? '#8b5cf6' : '#10b981',
+                animationDelay: `${idx * 0.08}s`
+              }}
+              initial={{ scaleY: 0.25 }}
+              animate={{ scaleY: [0.3, height, 0.45, Math.min(1, height + 0.12), 0.35] }}
+              transition={{
+                duration: 1.8 + (idx % 4) * 0.25,
+                repeat: Infinity,
+                repeatType: 'mirror',
+                ease: 'easeInOut',
+                delay: idx * 0.05
+              }}
             />
-            <circle
-              r="11"
-              fill="#081022"
-              stroke={node.color}
-              strokeWidth="2"
-            />
-            <circle r="4" fill={node.color} />
-            <text
-              y="-24"
-              textAnchor="middle"
-              fill="#e6eef8"
-              fontSize="12"
-              fontWeight="600"
-              fontFamily="Inter, Segoe UI, sans-serif"
-            >
-              {node.label}
-            </text>
-            <text
-              y="33"
-              textAnchor="middle"
-              fill="#94a3b8"
-              fontSize="10.5"
-              fontFamily="SFMono-Regular, Consolas, monospace"
-            >
-              {node.sub}
-            </text>
-          </g>
-        ))}
-      </svg>
+          ))}
+        </div>
+      </div>
     </motion.div>
   );
 }
@@ -411,8 +394,27 @@ const backdropStyles = {
   }
 };
 
-const telemetryStyles = {
-  topBar: {
+const devToolsStyles = {
+  banner: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '16px',
+    flexWrap: 'wrap',
+    marginBottom: '14px',
+    padding: '12px 16px',
+    borderRadius: '12px',
+    border: '1px solid rgba(56, 189, 248, 0.28)',
+    background: 'linear-gradient(135deg, rgba(8, 15, 32, 0.92), rgba(19, 16, 42, 0.78))',
+    boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 26px rgba(2, 6, 23, 0.35)'
+  },
+  orbitalWrap: {
+    flexShrink: 0
+  },
+  infoCol: {
+    flex: '1 1 240px',
+    minWidth: 0
+  },
+  eyebrowRow: {
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -420,30 +422,39 @@ const telemetryStyles = {
     gap: '8px',
     marginBottom: '6px'
   },
-  statusPill: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '7px',
-    fontSize: '11px',
+  pill: {
+    fontSize: '10.5px',
     fontFamily: 'var(--font-mono)',
-    fontWeight: 600,
-    letterSpacing: '0.06em',
-    color: '#bae6fd',
-    padding: '3px 9px',
+    fontWeight: 700,
+    letterSpacing: '0.07em',
+    color: '#7ee7ff',
+    padding: '2px 8px',
     borderRadius: '999px',
-    background: 'rgba(16, 185, 129, 0.1)',
-    border: '1px solid rgba(16, 185, 129, 0.3)'
+    background: 'rgba(0, 217, 255, 0.1)',
+    border: '1px solid rgba(0, 217, 255, 0.3)'
   },
-  dot: {
-    width: '7px',
-    height: '7px',
-    borderRadius: '50%',
-    display: 'inline-block'
-  },
-  metaText: {
+  counters: {
     fontSize: '11px',
     fontFamily: 'var(--font-mono)',
-    color: '#94a3b8',
-    letterSpacing: '0.04em'
+    color: '#94a3b8'
+  },
+  moduleTitle: {
+    fontSize: '16px',
+    fontWeight: 700,
+    color: '#e6eef8',
+    marginBottom: '8px'
+  },
+  waveRow: {
+    display: 'flex',
+    alignItems: 'flex-end',
+    gap: '5px',
+    height: '24px'
+  },
+  waveBar: {
+    width: '6px',
+    height: '100%',
+    borderRadius: '3px',
+    transformOrigin: '50% 100%',
+    opacity: 0.88
   }
 };
