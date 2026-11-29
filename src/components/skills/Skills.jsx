@@ -1,30 +1,30 @@
 import React from 'react';
+import { motion } from 'motion/react';
 import { resumeData } from '../../resumeData';
+import { EASE_SMOOTH } from '../motion/MotionSystem';
 
 export default function Skills() {
   const skillEntries = Object.entries(resumeData.skills);
-  const mid = Math.ceil(skillEntries.length / 2);
-  
+
   return (
     <div style={styles.container}>
       <h2 style={styles.title}>Technical Skills</h2>
       <div style={styles.grid}>
-        <div style={styles.column}>
-          {skillEntries.slice(0, mid).map(([category, skills]) => (
-            <div key={category} style={styles.skillCategory}>
-              <h3 style={styles.categoryTitle}>{category}</h3>
-              <p style={styles.skillsList}>{skills}</p>
-            </div>
-          ))}
-        </div>
-        <div style={styles.column}>
-          {skillEntries.slice(mid).map(([category, skills]) => (
-            <div key={category} style={styles.skillCategory}>
-              <h3 style={styles.categoryTitle}>{category}</h3>
-              <p style={styles.skillsList}>{skills}</p>
-            </div>
-          ))}
-        </div>
+        {skillEntries.map(([category, skills], index) => (
+          <motion.div
+            key={category}
+            className="motion-card"
+            style={styles.skillCategory}
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.34, delay: index * 0.04, ease: EASE_SMOOTH }}
+            whileHover={{ y: -2 }}
+          >
+            <h3 style={styles.categoryTitle}>{category}</h3>
+            <p style={styles.skillsList}>{skills}</p>
+          </motion.div>
+        ))}
       </div>
     </div>
   );
@@ -32,48 +32,34 @@ export default function Skills() {
 
 const styles = {
   container: {
-    background: 'rgba(15, 23, 42, 0.7)',
-    border: '1px solid #23314d',
-    borderRadius: '6px',
-    padding: '12px',
-    marginTop: '8px'
+    padding: '2px 0'
   },
   title: {
-    color: '#38bdf8',
-    margin: '0 0 8px 0',
-    fontSize: '24px',
-    fontWeight: 600,
-    letterSpacing: '-0.01em',
-    borderBottom: '2px solid rgba(56, 189, 248, 0.3)',
-    paddingBottom: '6px'
-  },
-  grid: {
-    display: 'grid',
-    gridTemplateColumns: '1fr 1fr',
-    gap: '12px'
-  },
-  column: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '10px'
-  },
-  skillCategory: {
-    background: 'rgba(11, 18, 32, 0.5)',
-    border: '1px solid #23314d',
-    borderRadius: '4px',
-    padding: '10px'
-  },
-  categoryTitle: {
-    color: '#38bdf8',
-    margin: '0 0 6px 0',
+    color: '#00d9ff',
+    margin: '0 0 12px 0',
     fontSize: '18px',
     fontWeight: 600,
     letterSpacing: '-0.01em'
   },
+  grid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+    gap: '10px',
+    marginTop: '10px'
+  },
+  skillCategory: {
+    padding: '12px 14px'
+  },
+  categoryTitle: {
+    color: '#38bdf8',
+    margin: '0 0 6px 0',
+    fontSize: '15px',
+    fontWeight: 600
+  },
   skillsList: {
-    color: '#e2e8f0',
-    margin: '0',
-    lineHeight: 1.1,
+    color: '#cbd5e1',
+    margin: 0,
+    lineHeight: 1.5,
     fontSize: '13px'
   }
 };

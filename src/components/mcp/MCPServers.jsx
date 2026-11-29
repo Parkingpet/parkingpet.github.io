@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { EASE_SMOOTH } from '../motion/MotionSystem';
 
 const mcpServers = [
   {"name":"Microsoft Learn","description":"Search Microsoft documentation and retrieve code samples.","category":"Documentation","url":"https://github.com/MicrosoftDocs/mcp"},
@@ -70,70 +72,76 @@ export default function MCPServers() {
       <div style={styles.headerContainer}>
         <div style={styles.titleSection}>
           <button
+            type="button"
             onClick={() => setIsExpanded(!isExpanded)}
             style={{
               ...styles.toggleButton,
               transform: isExpanded ? 'rotate(0deg)' : 'rotate(-90deg)'
             }}
+            aria-expanded={isExpanded}
             aria-label={isExpanded ? 'Collapse MCP Servers' : 'Expand MCP Servers'}
           >
             ▼
           </button>
           <div style={styles.titleWrap}>
-            <span style={styles.badge}>MCP</span>
+            <span style={styles.badge} translate="no">MCP</span>
             <h2 style={styles.title}>MCP Servers</h2>
           </div>
         </div>
       </div>
 
-      {isExpanded && (
-        <>
-          <p style={styles.description}>
-            Model Context Protocol servers for enhanced DevOps automation and infrastructure management
-          </p>
-          
-          <div style={styles.serversGrid}>
-            {mcpServers.map((server, index) => (
-              <div 
-                key={index} 
-                style={styles.serverCard}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = 'translateY(-4px)';
-                  e.currentTarget.style.boxShadow = '0 12px 30px rgba(56, 189, 248, 0.12)';
-                  e.currentTarget.style.borderColor = '#38bdf8';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.15)';
-                  e.currentTarget.style.borderColor = 'rgba(56, 189, 248, 0.08)';
-                }}
-              >
-                <div style={styles.serverHeader}>
-                  <div style={styles.serverName}>{server.name}</div>
-                  <div style={styles.serverStatus}>
-                    <span style={styles.statusDot}></span>
-                    {server.url ? "Publisher guide" : server.status}
+      <AnimatePresence initial={false}>
+        {isExpanded && (
+          <motion.div
+            key="mcp-content"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.32, ease: EASE_SMOOTH }}
+            style={{ overflow: 'hidden' }}
+          >
+            <p style={styles.description}>
+              Model Context Protocol servers for enhanced DevOps automation and infrastructure management
+            </p>
+            
+            <div style={styles.serversGrid}>
+              {mcpServers.map((server, index) => (
+                <motion.div
+                  key={server.name}
+                  className="motion-card"
+                  style={styles.serverCard}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.28, delay: index * 0.03, ease: EASE_SMOOTH }}
+                  whileHover={{ y: -3 }}
+                >
+                  <div style={styles.serverHeader}>
+                    <div style={styles.serverName}>{server.name}</div>
+                    <div style={styles.serverStatus}>
+                      <span style={styles.statusDot} aria-hidden="true"></span>
+                      {server.url ? "Publisher guide" : server.status}
+                    </div>
                   </div>
-                </div>
-                
-                <div style={styles.serverCategory}><span style={styles.categoryBadge}>{server.category}</span></div>
-                <div style={styles.serverDescription}>{server.description}</div>
-                
-                {server.url ? <a href={server.url} style={styles.link}>Publisher documentation</a> : <div style={styles.commandSection}>
-                  <div style={styles.commandLabel}><span style={styles.cmdBadge}>CMD</span> Installation Command:</div>
-                  <div style={styles.commandText}>{server.command}</div>
-                </div>}
-              </div>
-            ))}
-          </div>
-          
-          <div style={styles.footer}>
-            <div style={styles.footerText}>
-              <a style={styles.link} href="https://github.com/Parkingpet/parkingpet.github.io#build-a-docker-mcp-server-with-a-custom-skill">Build a Docker MCP server with a custom skill</a> · <a style={styles.link} href="https://github.com/openai/skills">OpenAI skills</a> · <a style={styles.link} href="https://github.com/anthropics/skills">Anthropic skills</a>
+                  
+                  <div style={styles.serverCategory}><span style={styles.categoryBadge}>{server.category}</span></div>
+                  <div style={styles.serverDescription}>{server.description}</div>
+                  
+                  {server.url ? <a href={server.url} target="_blank" rel="noopener noreferrer" style={styles.link}>Publisher documentation</a> : <div style={styles.commandSection}>
+                    <div style={styles.commandLabel}><span style={styles.cmdBadge}>CMD</span> Installation Command:</div>
+                    <div style={styles.commandText}>{server.command}</div>
+                  </div>}
+                </motion.div>
+              ))}
             </div>
-          </div>
-        </>
-      )}
+            
+            <div style={styles.footer}>
+              <div style={styles.footerText}>
+                <a style={styles.link} href="https://github.com/Parkingpet/parkingpet.github.io#build-a-docker-mcp-server-with-a-custom-skill">Build a Docker MCP server with a custom skill</a> · <a style={styles.link} href="https://skills.sh/vercel-labs/ui">Vercel ui-sdk</a> · <a style={styles.link} href="https://skills.sh/vercel-labs/agent-skills">Vercel Web Design Guidelines</a> · <a style={styles.link} href="https://skills.sh/remotion-dev/skills">Remotion Best Practices</a> · <a style={styles.link} href="https://github.com/openai/skills">OpenAI skills</a> · <a style={styles.link} href="https://github.com/anthropics/skills">Anthropic skills</a>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

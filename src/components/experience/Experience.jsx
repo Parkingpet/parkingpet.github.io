@@ -1,85 +1,102 @@
 import React from 'react';
+import { motion } from 'motion/react';
 import { resumeData } from '../../resumeData';
+import { EASE_SMOOTH } from '../motion/MotionSystem';
 
 export default function Experience() {
   return (
     <div style={styles.container}>
       <h2 style={styles.title}>Professional Experience</h2>
-      {resumeData.experience.map((job, index) => (
-        <div key={index} style={styles.job}>
-          <div style={styles.jobHeader}>
-            <div>
-              <div style={styles.company}>{job.company}</div>
-              <div style={styles.position}>{job.title}</div>
+      <div style={styles.timeline}>
+        {resumeData.experience.map((job, index) => (
+          <motion.article
+            key={`${job.company}-${job.date}`}
+            className="motion-card"
+            style={styles.job}
+            initial={{ opacity: 0, x: -12 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.36, delay: Math.min(index * 0.04, 0.25), ease: EASE_SMOOTH }}
+            whileHover={{ y: -2 }}
+          >
+            <div style={styles.jobHeader}>
+              <div>
+                <h3 style={styles.company}>{job.company}</h3>
+                <div style={styles.position}>{job.title}</div>
+              </div>
+              <div className="tabular-nums" style={styles.date}>{job.date}</div>
             </div>
-            <div style={styles.date}>{job.date}</div>
-          </div>
-          <ul style={styles.achievements}>
-            {job.achievements.map((achievement, idx) => (
-              <li key={idx} style={styles.achievement}>{achievement}</li>
-            ))}
-          </ul>
-        </div>
-      ))}
+            <ul style={styles.achievements}>
+              {job.achievements.map((achievement, idx) => (
+                <li key={idx} style={styles.achievement}>{achievement}</li>
+              ))}
+            </ul>
+          </motion.article>
+        ))}
+      </div>
     </div>
   );
 }
 
 const styles = {
   container: {
-    background: 'rgba(15, 23, 42, 0.7)',
-    border: '1px solid #23314d',
-    borderRadius: '6px',
-    padding: '12px',
-    marginTop: '8px'
+    padding: '2px 0'
   },
   title: {
-    color: '#38bdf8',
-    margin: '0 0 8px 0',
-    fontSize: '24px',
+    color: '#00d9ff',
+    margin: '0 0 12px 0',
+    fontSize: '18px',
     fontWeight: 600,
-    letterSpacing: '-0.01em',
-    borderBottom: '2px solid rgba(56, 189, 248, 0.3)',
-    paddingBottom: '6px'
+    letterSpacing: '-0.01em'
+  },
+  timeline: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '10px',
+    marginTop: '10px'
   },
   job: {
-    marginBottom: '12px',
-    paddingBottom: '8px',
-    borderBottom: '1px solid #23314d'
+    padding: '14px 16px'
   },
   jobHeader: {
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
-    marginBottom: '6px'
+    flexWrap: 'wrap',
+    gap: '8px',
+    marginBottom: '8px'
   },
   company: {
-    fontSize: '18px',
+    fontSize: '16px',
     fontWeight: 600,
     color: '#38bdf8',
-    letterSpacing: '-0.01em'
+    margin: 0
   },
   position: {
-    fontSize: '14px',
+    fontSize: '13.5px',
     color: '#94a3b8',
     marginTop: '2px',
     fontWeight: 500
   },
   date: {
     fontSize: '12px',
-    color: '#64748b',
+    color: '#7dd3fc',
     whiteSpace: 'nowrap',
-    fontWeight: 500
+    fontWeight: 600,
+    padding: '3px 9px',
+    borderRadius: '999px',
+    background: 'rgba(56, 189, 248, 0.1)',
+    border: '1px solid rgba(56, 189, 248, 0.24)'
   },
   achievements: {
-    margin: '0',
+    margin: 0,
     paddingLeft: '16px',
     listStyleType: 'disc'
   },
   achievement: {
     color: '#e2e8f0',
     marginBottom: '4px',
-    lineHeight: 1.1,
-    fontSize: '12px'
+    lineHeight: 1.45,
+    fontSize: '13px'
   }
 };

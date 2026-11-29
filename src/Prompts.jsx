@@ -1,341 +1,427 @@
-import { useRef, useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react';
+import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import {
+  EASE_SMOOTH,
+  MotionBackdrop,
+  ScrollProgressBar
+} from './components/motion/MotionSystem';
+
+const DEFAULT_PROMPTS = [
+  { title: 'DevOps Code Review', description: 'Review infrastructure code for best practices', url: 'https://gist.github.com/Parkingpet/devops-code-review' },
+  { title: 'AWS Architecture', description: 'Design scalable AWS infrastructure', url: 'https://gist.github.com/Parkingpet/aws-architecture' },
+  { title: 'Kubernetes Deployment', description: 'Deploy and manage Kubernetes clusters', url: 'https://gist.github.com/Parkingpet/k8s-deployment' },
+  { title: 'CI/CD Pipeline', description: 'Build automated deployment pipelines', url: 'https://gist.github.com/Parkingpet/cicd-pipeline' },
+  { title: 'Security Hardening', description: 'Secure infrastructure and applications', url: 'https://gist.github.com/Parkingpet/security-hardening' },
+  { title: 'Monitoring & Logging', description: 'Setup observability and alerting', url: 'https://gist.github.com/Parkingpet/monitoring-logging' },
+  { title: 'Terraform IaC', description: 'Infrastructure as Code with Terraform', url: 'https://gist.github.com/Parkingpet/terraform-iac' },
+  { title: 'Ansible Automation', description: 'Configuration management automation', url: 'https://gist.github.com/Parkingpet/ansible-automation' }
+];
 
 export default function Prompts() {
-  const canvasRef = useRef(null)
   const [prompts, setPrompts] = useState(() => {
-    const saved = localStorage.getItem('userPrompts')
-    return saved ? JSON.parse(saved) : []
-  })
-  const [title, setTitle] = useState('')
-  const [description, setDescription] = useState('')
+    try {
+      const saved = localStorage.getItem('userPrompts');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [title, setTitle] = useState('');
+  const [description, setDescription] = useState('');
+  const [motionPaused, setMotionPaused] = useState(() => {
+    try {
+      return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || false;
+    } catch {
+      return false;
+    }
+  });
 
   useEffect(() => {
-    localStorage.setItem('userPrompts', JSON.stringify(prompts))
-  }, [prompts])
-
-  useEffect(() => {
-    const canvas = canvasRef.current
-    if (!canvas) return
-    
-    const ctx = canvas.getContext('2d')
-    canvas.width = window.innerWidth
-    canvas.height = window.innerHeight
-    
-    const particles = Array.from({length: 30}, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      vx: (Math.random() - 0.5) * 0.2,
-      vy: (Math.random() - 0.5) * 0.2,
-      r: Math.random() * 1
-    }))
-    
-    const animate = () => {
-      ctx.fillStyle = 'rgba(11, 18, 32, 0.1)'
-      ctx.fillRect(0, 0, canvas.width, canvas.height)
-      ctx.fillStyle = '#38bdf8'
-      ctx.globalAlpha = 0.3
-      
-      particles.forEach(p => {
-        p.x += p.vx
-        p.y += p.vy
-        if (p.x < 0 || p.x > canvas.width) p.vx *= -1
-        if (p.y < 0 || p.y > canvas.height) p.vy *= -1
-        ctx.beginPath()
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
-        ctx.fill()
-      })
-      
-      requestAnimationFrame(animate)
+    try {
+      localStorage.setItem('userPrompts', JSON.stringify(prompts));
+    } catch {
+      // Ignore storage quota errors
     }
-    
-    animate()
-    
-    const handleResize = () => {
-      canvas.width = window.innerWidth
-      canvas.height = window.innerHeight
-    }
-    
-    window.addEventListener('resize', handleResize)
-    return () => window.removeEventListener('resize', handleResize)
-  }, [])
+  }, [prompts]);
 
   const handleSubmit = (e) => {
-    e.preventDefault()
+    e.preventDefault();
     if (title.trim()) {
-      setPrompts([...prompts, { id: Date.now(), title, description, date: new Date().toLocaleDateString() }])
-      setTitle('')
-      setDescription('')
+      const formattedDate = new Intl.DateTimeFormat(undefined, {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+      }).format(new Date());
+
+      setPrompts((prev) => [
+        { id: Date.now(), title: title.trim(), description: description.trim(), date: formattedDate },
+        ...prev
+      ]);
+      setTitle('');
+      setDescription('');
     }
-  }
+  };
 
   const handleDelete = (id) => {
-    setPrompts(prompts.filter(p => p.id !== id))
-  }
+    setPrompts((prev) => prev.filter((p) => p.id !== id));
+  };
 
-  const defaultPrompts = [
-    { title: 'DevOps Code Review', description: 'Review infrastructure code for best practices', url: 'https://gist.github.com/Parkingpet/devops-code-review' },
-    { title: 'AWS Architecture', description: 'Design scalable AWS infrastructure', url: 'https://gist.github.com/Parkingpet/aws-architecture' },
-    { title: 'Kubernetes Deployment', description: 'Deploy and manage Kubernetes clusters', url: 'https://gist.github.com/Parkingpet/k8s-deployment' },
-    { title: 'CI/CD Pipeline', description: 'Build automated deployment pipelines', url: 'https://gist.github.com/Parkingpet/cicd-pipeline' },
-    { title: 'Security Hardening', description: 'Secure infrastructure and applications', url: 'https://gist.github.com/Parkingpet/security-hardening' },
-    { title: 'Monitoring & Logging', description: 'Setup observability and alerting', url: 'https://gist.github.com/Parkingpet/monitoring-logging' },
-    { title: 'Terraform IaC', description: 'Infrastructure as Code with Terraform', url: 'https://gist.github.com/Parkingpet/terraform-iac' },
-    { title: 'Ansible Automation', description: 'Configuration management automation', url: 'https://gist.github.com/Parkingpet/ansible-automation' }
-  ]
+  const navigateHome = (e) => {
+    e.preventDefault();
+    window.history.pushState(null, '', './');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  };
 
   return (
-    <>
-      <div style={styles.grid} />
-      <div style={styles.scanline} />
-      <canvas ref={canvasRef} style={styles.canvas} />
-      <div style={styles.content}>
-        <div style={styles.container}>
-          <div style={styles.header}>
-            <h1 style={styles.h1}>Prompt Repository</h1>
-            <p style={styles.subtitle}>DevOps & Infrastructure Automation Prompts</p>
-            <a href="./" onClick={(e) => {e.preventDefault(); window.history.pushState(null, '', './'); window.dispatchEvent(new PopStateEvent('popstate'))}} style={styles.backLink}>← Back to Resume</a>
-          </div>
+    <MotionConfig reducedMotion={motionPaused ? 'always' : 'user'}>
+      <div data-motion={motionPaused ? 'paused' : 'active'}>
+        <ScrollProgressBar />
+        <MotionBackdrop motionPaused={motionPaused} />
 
-          <div style={styles.section}>
-            <h2 style={styles.h2}>Submit New Prompt</h2>
-            <form onSubmit={handleSubmit} style={styles.form}>
-              <input
-                type="text"
-                placeholder="Prompt Title"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                style={styles.input}
-                aria-label="Prompt Title"
-              />
-              <textarea
-                placeholder="Prompt Description"
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                style={styles.textarea}
-                aria-label="Prompt Description"
-              />
-              <button type="submit" style={styles.submitBtn}>Submit Prompt</button>
-            </form>
-          </div>
+        <motion.div
+          style={styles.content}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: EASE_SMOOTH }}
+        >
+          <div style={styles.container}>
+            <a href="#prompts-main" className="skip-link">Skip to prompt repository</a>
 
-          {prompts.length > 0 && (
-            <div style={styles.section}>
-              <h2 style={styles.h2}>Your Saved Prompts ({prompts.length})</h2>
-              <div style={styles.promptGrid}>
-                {prompts.map((prompt) => (
-                  <div key={prompt.id} style={styles.promptCard}>
-                    <h3 style={styles.promptTitle}>{prompt.title}</h3>
-                    <p style={styles.promptDesc}>{prompt.description}</p>
-                    <p style={styles.promptDate}>{prompt.date}</p>
-                    <button onClick={() => handleDelete(prompt.id)} style={styles.deleteBtn}>Delete</button>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          <div style={styles.section}>
-            <h2 style={styles.h2}>Featured Prompts</h2>
-            <div style={styles.promptGrid}>
-              {defaultPrompts.map((prompt, i) => (
-                <a key={i} href={prompt.url} target="_blank" rel="noopener noreferrer" style={styles.promptCard}>
-                  <h3 style={styles.promptTitle}>{prompt.title}</h3>
-                  <p style={styles.promptDesc}>{prompt.description}</p>
-                  <span style={styles.promptLink}>View Gist →</span>
+            <header style={styles.header}>
+              <div style={styles.headerTop}>
+                <a href="./" onClick={navigateHome} style={styles.backLink}>
+                  ← Back to Resume
                 </a>
-              ))}
-            </div>
-          </div>
+                <button
+                  type="button"
+                  onClick={() => setMotionPaused((prev) => !prev)}
+                  aria-pressed={motionPaused}
+                  style={styles.motionButton}
+                >
+                  {motionPaused ? 'Resume Motion' : 'Pause Motion'}
+                </button>
+              </div>
+              <h1 style={styles.h1}>Prompt Repository</h1>
+              <p style={styles.subtitle}>DevOps &amp; Infrastructure Automation Prompts</p>
+            </header>
 
-          <div style={styles.footer}>
-            <p>Last updated March 2026</p>
-            <p><a href="./">Back to Resume</a></p>
+            <main id="prompts-main" style={styles.main}>
+              <motion.section
+                style={styles.section}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.42, delay: 0.06, ease: EASE_SMOOTH }}
+              >
+                <h2 style={styles.h2}>Submit New Prompt</h2>
+                <form onSubmit={handleSubmit} style={styles.form}>
+                  <label style={styles.label}>
+                    <span>Prompt Title</span>
+                    <input
+                      type="text"
+                      name="promptTitle"
+                      autoComplete="off"
+                      placeholder="e.g. Zero-Downtime Kubernetes Rollout…"
+                      value={title}
+                      onChange={(e) => setTitle(e.target.value)}
+                      style={styles.input}
+                      required
+                    />
+                  </label>
+                  <label style={styles.label}>
+                    <span>Prompt Description</span>
+                    <textarea
+                      name="promptDescription"
+                      autoComplete="off"
+                      placeholder="Describe the automation workflow or target infrastructure…"
+                      value={description}
+                      onChange={(e) => setDescription(e.target.value)}
+                      style={styles.textarea}
+                    />
+                  </label>
+                  <motion.button
+                    type="submit"
+                    style={styles.submitBtn}
+                    whileHover={{ y: -1 }}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    Save Prompt
+                  </motion.button>
+                </form>
+              </motion.section>
+
+              <AnimatePresence>
+                {prompts.length > 0 && (
+                  <motion.section
+                    style={styles.section}
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -12 }}
+                    transition={{ duration: 0.35, ease: EASE_SMOOTH }}
+                  >
+                    <h2 style={styles.h2} className="tabular-nums">
+                      Your Saved Prompts ({prompts.length})
+                    </h2>
+                    <div style={styles.promptGrid}>
+                      <AnimatePresence>
+                        {prompts.map((prompt) => (
+                          <motion.article
+                            key={prompt.id}
+                            layout
+                            className="motion-card"
+                            style={styles.promptCard}
+                            initial={{ opacity: 0, scale: 0.96, y: 10 }}
+                            animate={{ opacity: 1, scale: 1, y: 0 }}
+                            exit={{ opacity: 0, scale: 0.94, y: -8 }}
+                            transition={{ duration: 0.25, ease: EASE_SMOOTH }}
+                            whileHover={{ y: -3 }}
+                          >
+                            <h3 style={styles.promptTitle}>{prompt.title}</h3>
+                            <p style={styles.promptDesc}>{prompt.description || 'No description provided.'}</p>
+                            <div style={styles.cardFooter}>
+                              <span style={styles.promptDate}>{prompt.date}</span>
+                              <button
+                                type="button"
+                                onClick={() => handleDelete(prompt.id)}
+                                style={styles.deleteBtn}
+                              >
+                                Delete
+                              </button>
+                            </div>
+                          </motion.article>
+                        ))}
+                      </AnimatePresence>
+                    </div>
+                  </motion.section>
+                )}
+              </AnimatePresence>
+
+              <motion.section
+                style={styles.section}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.12, ease: EASE_SMOOTH }}
+              >
+                <h2 style={styles.h2}>Featured Prompts</h2>
+                <div style={styles.promptGrid}>
+                  {DEFAULT_PROMPTS.map((prompt, index) => (
+                    <motion.a
+                      key={prompt.title}
+                      href={prompt.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="motion-card"
+                      style={styles.promptCard}
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.35, delay: 0.05 + index * 0.04, ease: EASE_SMOOTH }}
+                      whileHover={{ y: -3 }}
+                    >
+                      <h3 style={styles.promptTitle}>{prompt.title}</h3>
+                      <p style={styles.promptDesc}>{prompt.description}</p>
+                      <span style={styles.promptLink}>View Gist →</span>
+                    </motion.a>
+                  ))}
+                </div>
+              </motion.section>
+            </main>
+
+            <footer style={styles.footer}>
+              <p>ParkingPet DevOps Prompt Library</p>
+              <p><a href="./" onClick={navigateHome} style={styles.footerLink}>Back to Resume</a></p>
+            </footer>
           </div>
-        </div>
+        </motion.div>
       </div>
-    </>
-  )
+    </MotionConfig>
+  );
 }
 
 const styles = {
-  canvas: {
-    position: 'fixed',
-    top: 0,
-    left: 0,
-    width: '100%',
-    height: '100%',
-    pointerEvents: 'none',
-    zIndex: 0,
-    opacity: 0.5
-  },
-  grid: {
-    position: 'fixed',
-    inset: 0,
-    background: `
-      linear-gradient(90deg, rgba(56,189,248,0.01) 1px, transparent 1px),
-      linear-gradient(rgba(56,189,248,0.01) 1px, transparent 1px)
-    `,
-    backgroundSize: '50px 50px',
-    pointerEvents: 'none',
-    animation: 'gridMove 40s linear infinite'
-  },
-  scanline: {
-    position: 'fixed',
-    inset: 0,
-    background: 'linear-gradient(transparent 50%, rgba(56,189,248,0.01) 50%)',
-    backgroundSize: '100% 4px',
-    pointerEvents: 'none',
-    animation: 'scanline 15s linear infinite'
-  },
   content: {
     position: 'relative',
-    zIndex: 1,
-    animation: 'fadeIn 0.8s ease-out'
+    zIndex: 1
   },
   container: {
-    maxWidth: '1100px',
+    maxWidth: '1120px',
     margin: '0 auto',
-    padding: '36px 22px 60px',
+    padding: '28px 18px 60px',
     color: '#e2e8f0',
-    fontFamily: '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif',
+    fontFamily: 'var(--font-sans)',
     lineHeight: 1.55
   },
   header: {
-    background: 'linear-gradient(180deg, rgba(56,189,248,.10), rgba(56,189,248,0))',
-    border: '1px solid #23314d',
-    borderRadius: '18px',
-    padding: '22px 22px 18px',
-    boxShadow: '0 10px 30px rgba(0,0,0,.35)',
-    marginBottom: '22px'
+    background: 'linear-gradient(180deg, rgba(16, 28, 52, 0.88), rgba(8, 13, 26, 0.92))',
+    border: '1px solid rgba(56, 189, 248, 0.28)',
+    borderRadius: '16px',
+    padding: '20px 22px',
+    backdropFilter: 'blur(12px)',
+    WebkitBackdropFilter: 'blur(12px)',
+    boxShadow: '0 20px 44px rgba(2, 6, 23, 0.48)',
+    marginBottom: '18px'
+  },
+  headerTop: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: '10px',
+    marginBottom: '14px'
   },
   h1: {
     margin: '0 0 6px',
-    fontSize: '34px',
-    letterSpacing: '.2px',
-    color: '#38bdf8'
+    fontSize: '32px',
+    letterSpacing: '-0.02em',
+    color: '#7ee7ff',
+    textWrap: 'balance'
   },
   subtitle: {
-    margin: '0 0 10px',
-    color: '#e2e8f0',
-    fontSize: '16px'
+    margin: 0,
+    color: '#94a3b8',
+    fontSize: '15px'
   },
   backLink: {
-    display: 'inline-block',
-    marginTop: '10px',
-    color: '#38bdf8',
+    display: 'inline-flex',
+    alignItems: 'center',
+    color: '#7ee7ff',
     textDecoration: 'none',
-    fontSize: '14px',
+    fontSize: '13px',
+    padding: '7px 12px',
+    border: '1px solid rgba(56, 189, 248, 0.45)',
+    borderRadius: '8px',
+    background: 'rgba(56, 189, 248, 0.1)',
+    fontWeight: 600,
+    transition: 'background-color 0.2s ease, border-color 0.2s ease'
+  },
+  motionButton: {
     padding: '6px 12px',
-    border: '2px solid #38bdf8',
-    borderRadius: '4px',
-    background: 'rgba(56,189,248,0.1)',
-    cursor: 'pointer',
-    transition: 'all 0.2s ease',
-    fontWeight: 'bold'
+    borderRadius: '999px',
+    border: '1px solid rgba(56, 189, 248, 0.35)',
+    background: 'rgba(15, 23, 42, 0.72)',
+    color: '#bae6fd',
+    fontSize: '12px',
+    fontWeight: 600,
+    cursor: 'pointer'
+  },
+  main: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '18px'
   },
   section: {
-    marginTop: '22px',
-    background: 'rgba(15,23,42,.65)',
-    border: '1px solid #23314d',
-    borderRadius: '18px',
-    padding: '18px 18px 8px',
-    boxShadow: '0 10px 26px rgba(0,0,0,.35)'
+    background: 'linear-gradient(180deg, rgba(15, 23, 42, 0.82), rgba(7, 11, 22, 0.92))',
+    border: '1px solid rgba(56, 189, 248, 0.2)',
+    borderRadius: '14px',
+    padding: '18px 20px',
+    backdropFilter: 'blur(12px)',
+    WebkitBackdropFilter: 'blur(12px)',
+    boxShadow: '0 16px 34px rgba(2, 6, 23, 0.4)'
   },
   h2: {
-    margin: '0 0 10px',
-    fontSize: '18px',
-    color: '#38bdf8',
-    letterSpacing: '.2px'
+    margin: '0 0 12px',
+    fontSize: '17px',
+    color: '#00d9ff',
+    letterSpacing: '-0.01em'
   },
   form: {
     display: 'flex',
     flexDirection: 'column',
-    gap: '12px',
-    marginTop: '12px'
+    gap: '12px'
+  },
+  label: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '6px',
+    fontSize: '12.5px',
+    fontWeight: 600,
+    color: '#cbd5e1'
   },
   input: {
-    background: '#1e293b',
-    border: '1px solid #334155',
-    borderRadius: '6px',
+    background: 'rgba(15, 23, 42, 0.85)',
+    border: '1px solid rgba(56, 189, 248, 0.25)',
+    borderRadius: '8px',
     color: '#e2e8f0',
-    padding: '12px',
-    fontFamily: 'monospace',
+    padding: '11px 12px',
     fontSize: '13px'
   },
   textarea: {
-    background: '#1e293b',
-    border: '1px solid #334155',
-    borderRadius: '6px',
+    background: 'rgba(15, 23, 42, 0.85)',
+    border: '1px solid rgba(56, 189, 248, 0.25)',
+    borderRadius: '8px',
     color: '#e2e8f0',
-    padding: '12px',
-    fontFamily: 'monospace',
+    padding: '11px 12px',
     fontSize: '13px',
-    minHeight: '100px',
+    minHeight: '96px',
     resize: 'vertical'
   },
   submitBtn: {
-    padding: '10px 16px',
-    background: '#38bdf8',
+    alignSelf: 'flex-start',
+    padding: '10px 18px',
+    background: 'linear-gradient(135deg, #00d9ff, #38bdf8)',
     border: 'none',
-    borderRadius: '6px',
-    color: '#0b1220',
+    borderRadius: '8px',
+    color: '#03101a',
     cursor: 'pointer',
     fontSize: '13px',
-    fontWeight: 'bold'
+    fontWeight: 700
   },
   promptGrid: {
     display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-    gap: '16px',
-    marginTop: '16px'
+    gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+    gap: '14px'
   },
   promptCard: {
-    display: 'block',
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'space-between',
     padding: '16px',
-    background: 'rgba(17,28,51,.55)',
-    border: '1px solid #23314d',
-    borderRadius: '12px',
     color: '#e2e8f0',
-    textDecoration: 'none',
-    transition: 'all 0.3s ease',
-    cursor: 'pointer'
+    textDecoration: 'none'
   },
   promptTitle: {
-    margin: '0 0 8px',
-    fontSize: '16px',
-    color: '#38bdf8',
+    margin: '0 0 6px',
+    fontSize: '15.5px',
+    color: '#7ee7ff',
     fontWeight: 600
   },
   promptDesc: {
     margin: '0 0 12px',
-    fontSize: '14px',
+    fontSize: '13.5px',
     color: '#94a3b8'
   },
+  cardFooter: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: '8px'
+  },
   promptDate: {
-    margin: '0 0 8px',
     fontSize: '12px',
     color: '#64748b'
   },
   promptLink: {
     display: 'inline-block',
-    color: '#38bdf8',
+    color: '#34d399',
     fontSize: '13px',
-    fontWeight: 500
+    fontWeight: 600
   },
   deleteBtn: {
-    padding: '6px 12px',
-    background: '#ef4444',
-    border: 'none',
-    borderRadius: '4px',
-    color: 'white',
+    padding: '5px 11px',
+    background: 'rgba(239, 68, 68, 0.16)',
+    border: '1px solid rgba(239, 68, 68, 0.45)',
+    borderRadius: '6px',
+    color: '#fca5a5',
     cursor: 'pointer',
-    fontSize: '12px'
+    fontSize: '12px',
+    fontWeight: 600
   },
   footer: {
-    marginTop: '36px',
+    marginTop: '30px',
     color: '#94a3b8',
-    fontSize: '12px',
-    textAlign: 'center',
-    opacity: .9
+    fontSize: '12.5px',
+    textAlign: 'center'
+  },
+  footerLink: {
+    color: '#7dd3fc',
+    textDecoration: 'none'
   }
-}
+};

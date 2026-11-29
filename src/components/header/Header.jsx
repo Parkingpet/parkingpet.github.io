@@ -1,158 +1,261 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import { resumeData } from '../../resumeData';
+import { EASE_SMOOTH, SPRING_SNAPPY, TelemetryGraphic } from '../motion/MotionSystem';
 
-export default function Header() {
+const NAV_ITEMS = [
+  { id: 'home', label: 'Home', href: './', isRoute: true },
+  { id: 'summary', label: 'Summary', href: '#summary' },
+  { id: 'competencies', label: 'Competencies', href: '#competencies' },
+  { id: 'skills', label: 'Technical', href: '#skills' },
+  { id: 'projects', label: 'Projects', href: '#projects' },
+  { id: 'experience', label: 'Experience', href: '#experience' },
+  { id: 'education', label: 'Education', href: '#education' },
+  { id: 'clients', label: 'Clients', href: '#clients' },
+  { id: 'tools', label: 'DevOps Tools', href: '#tools' },
+  { id: 'mcp-servers', label: 'MCP Servers', href: '#mcp-servers' },
+  { id: 'prompts', label: 'Prompts', href: './prompts', isRoute: true }
+];
+
+const BADGES = [
+  { src: 'https://img.shields.io/badge/Experience-25%2B_Years-38bdf8?style=flat-square', alt: 'Experience: 25+ Years', width: 136, height: 20 },
+  { src: 'https://img.shields.io/badge/AWS-Cloud-FF9900?logo=amazon-aws&logoColor=white&style=flat-square', alt: 'AWS Cloud', width: 88, height: 20 },
+  { src: 'https://img.shields.io/badge/Docker-Container-2496ED?logo=docker&logoColor=white&style=flat-square', alt: 'Docker Container', width: 120, height: 20 },
+  { src: 'https://img.shields.io/badge/Kubernetes-Orchestration-326CE5?logo=kubernetes&logoColor=white&style=flat-square', alt: 'Kubernetes Orchestration', width: 164, height: 20 },
+  { src: 'https://img.shields.io/badge/Python-Automation-3776AB?logo=python&logoColor=white&style=flat-square', alt: 'Python Automation', width: 132, height: 20 },
+  { src: 'https://img.shields.io/badge/Linux-Systems-FCC624?logo=linux&logoColor=black&style=flat-square', alt: 'Linux Systems', width: 108, height: 20 }
+];
+
+export default function Header({ motionPaused = false, onToggleMotion }) {
+  const [activeNav, setActiveNav] = useState('home');
+
+  const handleNavClick = (e, item) => {
+    setActiveNav(item.id);
+    if (item.isRoute) {
+      e.preventDefault();
+      window.history.pushState(null, '', item.href);
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    }
+  };
+
   return (
-    <div style={styles.header} id="top">
+    <motion.header
+      style={styles.header}
+      id="top"
+      initial={{ opacity: 0, y: -14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, ease: EASE_SMOOTH }}
+    >
+      <div style={styles.topUtilityRow}>
+        <span style={styles.heroEyebrow} translate="no">PARKINGPET // INFRASTRUCTURE STUDIO</span>
+        {onToggleMotion && (
+          <button
+            type="button"
+            onClick={onToggleMotion}
+            aria-pressed={motionPaused}
+            style={styles.motionButton}
+          >
+            {motionPaused ? 'Resume Motion' : 'Pause Motion'}
+          </button>
+        )}
+      </div>
+
       <h1 style={styles.headerName}>
-        <pre style={{...styles.ascii, margin: 0, fontSize: '12px', lineHeight: '12px', color: '#38bdf8', animation: 'glitch 3s infinite'}}>
+        <pre
+          className="ascii"
+          style={{ ...styles.ascii, margin: 0, fontSize: '12px', lineHeight: '12px', color: '#38bdf8' }}
+        >
           {resumeData.personal.name}
         </pre>
       </h1>
-      <nav style={styles.nav}>
-        <a href="./" onClick={(e) => {e.preventDefault(); window.history.pushState(null, '', './'); window.dispatchEvent(new PopStateEvent('popstate'))}} style={styles.navLink} 
-           onMouseEnter={(e) => {e.target.style.background = 'rgba(56,189,248,0.2)'; e.target.style.borderColor = '#38bdf8';}}
-           onMouseLeave={(e) => {e.target.style.background = 'rgba(17,28,51,.6)'; e.target.style.borderColor = '#23314d';}}>Home</a>
-        <a href="#summary" style={styles.navLink}
-           onMouseEnter={(e) => {e.target.style.background = 'rgba(56,189,248,0.2)'; e.target.style.borderColor = '#38bdf8';}}
-           onMouseLeave={(e) => {e.target.style.background = 'rgba(17,28,51,.6)'; e.target.style.borderColor = '#23314d';}}>Summary</a>
-        <a href="#competencies" style={styles.navLink}
-           onMouseEnter={(e) => {e.target.style.background = 'rgba(56,189,248,0.2)'; e.target.style.borderColor = '#38bdf8';}}
-           onMouseLeave={(e) => {e.target.style.background = 'rgba(17,28,51,.6)'; e.target.style.borderColor = '#23314d';}}>Competencies</a>
-        <a href="#skills" style={styles.navLink}
-           onMouseEnter={(e) => {e.target.style.background = 'rgba(56,189,248,0.2)'; e.target.style.borderColor = '#38bdf8';}}
-           onMouseLeave={(e) => {e.target.style.background = 'rgba(17,28,51,.6)'; e.target.style.borderColor = '#23314d';}}>Technical</a>
-        <a href="#tools" style={styles.navLink}
-           onMouseEnter={(e) => {e.target.style.background = 'rgba(56,189,248,0.2)'; e.target.style.borderColor = '#38bdf8';}}
-           onMouseLeave={(e) => {e.target.style.background = 'rgba(17,28,51,.6)'; e.target.style.borderColor = '#23314d';}}>DevOps Tools</a>
-        <a href="#projects" style={styles.navLink}
-           onMouseEnter={(e) => {e.target.style.background = 'rgba(56,189,248,0.2)'; e.target.style.borderColor = '#38bdf8';}}
-           onMouseLeave={(e) => {e.target.style.background = 'rgba(17,28,51,.6)'; e.target.style.borderColor = '#23314d';}}>Projects</a>
-        <a href="#experience" style={styles.navLink}
-           onMouseEnter={(e) => {e.target.style.background = 'rgba(56,189,248,0.2)'; e.target.style.borderColor = '#38bdf8';}}
-           onMouseLeave={(e) => {e.target.style.background = 'rgba(17,28,51,.6)'; e.target.style.borderColor = '#23314d';}}>Experience</a>
-        <a href="#education" style={styles.navLink}
-           onMouseEnter={(e) => {e.target.style.background = 'rgba(56,189,248,0.2)'; e.target.style.borderColor = '#38bdf8';}}
-           onMouseLeave={(e) => {e.target.style.background = 'rgba(17,28,51,.6)'; e.target.style.borderColor = '#23314d';}}>Education</a>
-        <a href="#clients" style={styles.navLink}
-           onMouseEnter={(e) => {e.target.style.background = 'rgba(56,189,248,0.2)'; e.target.style.borderColor = '#38bdf8';}}
-           onMouseLeave={(e) => {e.target.style.background = 'rgba(17,28,51,.6)'; e.target.style.borderColor = '#23314d';}}>Clients</a>
-        <a href="#mcp-servers" style={styles.navLink}
-           onMouseEnter={(e) => {e.target.style.background = 'rgba(56,189,248,0.2)'; e.target.style.borderColor = '#38bdf8';}}
-           onMouseLeave={(e) => {e.target.style.background = 'rgba(17,28,51,.6)'; e.target.style.borderColor = '#23314d';}}>MCP Servers</a>
+
+      <nav aria-label="Primary portfolio navigation" style={styles.nav}>
+        {NAV_ITEMS.map((item) => {
+          const isActive = activeNav === item.id;
+          return (
+            <a
+              key={item.id}
+              href={item.href}
+              className="nav-pill-link"
+              data-active={isActive ? 'true' : 'false'}
+              onClick={(e) => handleNavClick(e, item)}
+            >
+              {isActive && (
+                <motion.span
+                  layoutId="activeNavPill"
+                  aria-hidden="true"
+                  style={styles.activePillBg}
+                  transition={SPRING_SNAPPY}
+                />
+              )}
+              <span style={{ position: 'relative', zIndex: 1 }}>{item.label}</span>
+            </a>
+          );
+        })}
       </nav>
-      <p style={styles.subtitle}>{resumeData.personal.title}</p>
+
+      <motion.p
+        style={styles.subtitle}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.45, delay: 0.12 }}
+      >
+        {resumeData.personal.title}
+      </motion.p>
+
       <div style={styles.badges}>
-        <img src="https://img.shields.io/badge/Experience-25%2B_Years-38bdf8?style=flat-square" alt="Experience" />
-        <img src="https://img.shields.io/badge/AWS-Cloud-FF9900?logo=amazon-aws&logoColor=white&style=flat-square" alt="AWS" />
-        <img src="https://img.shields.io/badge/Docker-Container-2496ED?logo=docker&logoColor=white&style=flat-square" alt="Docker" />
-        <img src="https://img.shields.io/badge/Kubernetes-Orchestration-326CE5?logo=kubernetes&logoColor=white&style=flat-square" alt="Kubernetes" />
-        <img src="https://img.shields.io/badge/Python-Automation-3776AB?logo=python&logoColor=white&style=flat-square" alt="Python" />
-        <img src="https://img.shields.io/badge/Linux-Systems-FCC624?logo=linux&logoColor=black&style=flat-square" alt="Linux" />
+        {BADGES.map((badge, index) => (
+          <motion.img
+            key={badge.alt}
+            src={badge.src}
+            alt={badge.alt}
+            width={badge.width}
+            height={badge.height}
+            style={styles.badgeImg}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, delay: 0.08 + index * 0.04, ease: EASE_SMOOTH }}
+            whileHover={{ y: -2, scale: 1.03 }}
+          />
+        ))}
       </div>
+
       <p style={styles.meta}>
-        <span style={{display: 'inline-block', marginRight: '10px'}}>
+        <span style={styles.metaItem}>
           <a href="https://maps.google.com/?q=Oakland+San+Francisco+CA" target="_blank" rel="noopener noreferrer" style={styles.metaLink}>
             {resumeData.personal.location}
           </a>
         </span>
-        <span style={{display: 'inline-block', marginRight: '10px'}}>
+        <span style={styles.metaItem}>
           <a href={`tel:${resumeData.personal.phone.replace(/\s/g, '')}`} style={styles.metaLink}>
             {resumeData.personal.phone}
           </a>
         </span>
-        <span style={{display: 'inline-block', marginRight: '10px'}}>
+        <span style={styles.metaItem}>
           <a href={`mailto:${resumeData.personal.email}`} style={styles.metaLink}>
             {resumeData.personal.email}
           </a>
         </span>
-        <span style={{display: 'inline-block', marginRight: '10px'}}>
+        <span style={styles.metaItem}>
           <a href={resumeData.personal.github} target="_blank" rel="noopener noreferrer" style={styles.metaLink}>GitHub</a>
         </span>
-        <span style={{display: 'inline-block', marginRight: '10px'}}>
+        <span style={styles.metaItem}>
           <a href={resumeData.personal.linkedin} target="_blank" rel="noopener noreferrer" style={styles.metaLink}>LinkedIn</a>
         </span>
-        <span style={{display: 'inline-block', marginRight: '10px'}}>
+        <span style={styles.metaItem}>
           <a href="./Mustafa_McLinn_Resume_2025.pdf" download style={styles.metaLink}>Resume PDF</a>
         </span>
-        <span style={{display: 'inline-block', marginRight: '10px'}}>
+        <span style={styles.metaItem}>
           <a href="./resume.txt" download style={styles.metaLink}>Resume TXT</a>
         </span>
       </p>
-    </div>
+
+      <TelemetryGraphic motionPaused={motionPaused} />
+    </motion.header>
   );
 }
 
 const styles = {
   header: {
-    background: 'linear-gradient(180deg, rgba(56,189,248,.10), rgba(56,189,248,0))',
-    border: '1px solid #23314d',
-    borderRadius: '8px',
-    padding: '14px 16px 12px',
-    boxShadow: '0 10px 30px rgba(0,0,0,.35)'
+    background: 'linear-gradient(180deg, rgba(16, 28, 52, 0.88), rgba(8, 13, 26, 0.92))',
+    border: '1px solid rgba(56, 189, 248, 0.28)',
+    borderRadius: '16px',
+    padding: '16px 18px 16px',
+    backdropFilter: 'blur(14px)',
+    WebkitBackdropFilter: 'blur(14px)',
+    boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 22px 48px rgba(2, 6, 23, 0.5)'
+  },
+  topUtilityRow: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: '8px',
+    marginBottom: '10px'
+  },
+  heroEyebrow: {
+    fontSize: '11px',
+    fontFamily: 'var(--font-mono)',
+    letterSpacing: '0.09em',
+    color: '#94a3b8'
+  },
+  motionButton: {
+    padding: '5px 11px',
+    borderRadius: '999px',
+    border: '1px solid rgba(56, 189, 248, 0.35)',
+    background: 'rgba(15, 23, 42, 0.72)',
+    color: '#bae6fd',
+    fontSize: '11.5px',
+    fontWeight: 600,
+    cursor: 'pointer',
+    transition: 'border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease'
   },
   headerName: {
-    margin: '0 0 8px 0',
+    margin: '0 0 10px 0',
     fontSize: '40px',
     fontWeight: 700,
     color: '#38bdf8',
     textAlign: 'center',
     letterSpacing: '-0.02em',
-    textShadow: '0 0 15px rgba(56,189,248,0.7)',
-    lineHeight: 0.95
+    lineHeight: 0.95,
+    overflowX: 'auto'
   },
   nav: {
-    marginTop: '8px',
+    marginTop: '10px',
+    padding: '8px',
     display: 'flex',
     flexWrap: 'wrap',
-    gap: '2px',
-    borderBottom: '2px solid #38bdf8',
+    gap: '6px',
+    borderRadius: '12px',
+    background: 'rgba(6, 10, 22, 0.65)',
+    border: '1px solid rgba(56, 189, 248, 0.16)',
     justifyContent: 'center'
   },
-  navLink: {
-    display: 'inline-block',
-    padding: '6px 10px',
-    border: '1px solid #23314d',
-    borderBottom: 'none',
-    background: 'rgba(17,28,51,.6)',
-    borderRadius: '3px 3px 0 0',
-    fontSize: '12px',
-    fontWeight: 500,
-    color: '#38bdf8',
-    textDecoration: 'none',
-    position: 'relative',
-    top: '2px',
-    transition: 'all 0.3s ease',
-    cursor: 'pointer'
+  activePillBg: {
+    position: 'absolute',
+    inset: 0,
+    borderRadius: '7px',
+    background: 'linear-gradient(135deg, rgba(0, 217, 255, 0.22), rgba(139, 92, 246, 0.22))',
+    boxShadow: 'inset 0 0 0 1px rgba(0, 217, 255, 0.45)'
   },
   subtitle: {
-    margin: '8px 0 0 0',
-    fontSize: '18px',
+    margin: '12px 0 0 0',
+    fontSize: '17px',
     fontWeight: 600,
-    color: '#10b981',
+    color: '#34d399',
     textAlign: 'center',
-    letterSpacing: '-0.01em'
+    letterSpacing: '-0.01em',
+    textWrap: 'balance'
   },
   badges: {
     display: 'flex',
-    gap: '6px',
+    gap: '7px',
     flexWrap: 'wrap',
     justifyContent: 'center',
-    margin: '8px 0',
+    margin: '10px 0',
     alignItems: 'center'
   },
+  badgeImg: {
+    borderRadius: '4px',
+    height: '20px',
+    width: 'auto'
+  },
   meta: {
-    fontSize: '12px',
+    fontSize: '12.5px',
     color: '#94a3b8',
     textAlign: 'center',
-    marginTop: '8px',
-    lineHeight: 1.1
+    margin: '8px 0 0 0',
+    lineHeight: 1.5
+  },
+  metaItem: {
+    display: 'inline-block',
+    margin: '2px 8px'
   },
   metaLink: {
-    color: '#38bdf8',
+    color: '#7dd3fc',
     textDecoration: 'none',
     cursor: 'pointer',
-    transition: 'color 0.3s ease',
+    transition: 'color 0.2s ease'
   },
   ascii: {
     fontFamily: 'monospace',

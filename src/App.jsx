@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
+import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import Header from './components/header/Header';
 import Loading from './components/loading/Loading';
 import Summary from './components/summary/Summary';
@@ -10,21 +11,34 @@ import Education from './components/education/Education';
 import Clients from './components/clients/Clients';
 import MCPServers from './components/mcp/MCPServers';
 import Footer from './components/footer/Footer';
+import {
+  EASE_SMOOTH,
+  MotionBackdrop,
+  MotionSection,
+  ScrollProgressBar
+} from './components/motion/MotionSystem';
 
 export default function App() {
   const [loading, setLoading] = useState(true);
   const [progress, setProgress] = useState(0);
+  const [motionPaused, setMotionPaused] = useState(() => {
+    try {
+      return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || false;
+    } catch {
+      return false;
+    }
+  });
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setProgress(p => p < 90 ? p + Math.random() * 30 : p);
-    }, 100);
+      setProgress((p) => (p < 92 ? Math.min(92, p + 12 + Math.random() * 18) : p));
+    }, 85);
 
     const timer = setTimeout(() => {
       setProgress(100);
-      setTimeout(() => setLoading(false), 500);
+      setTimeout(() => setLoading(false), 260);
       clearInterval(interval);
-    }, 2000);
+    }, 950);
 
     return () => {
       clearInterval(interval);
@@ -32,7 +46,6 @@ export default function App() {
     };
   }, []);
 
-  // Add smooth scroll behavior for hash navigation
   useEffect(() => {
     if (!loading) {
       const handleHashChange = () => {
@@ -40,168 +53,69 @@ export default function App() {
         if (hash) {
           const element = document.querySelector(hash);
           if (element) {
-            // Calculate offset for fixed header
-            const headerHeight = document.querySelector('header')?.offsetHeight || 100;
-            const elementPosition = element.getBoundingClientRect().top;
-            const offsetPosition = elementPosition + window.pageYOffset - headerHeight - 20;
-
-            window.scrollTo({
-              top: offsetPosition,
-              behavior: 'smooth'
-            });
+            element.scrollIntoView({ behavior: motionPaused ? 'auto' : 'smooth', block: 'start' });
           }
         }
       };
 
-      // Handle initial hash
       handleHashChange();
-
-      // Handle hash changes
       window.addEventListener('hashchange', handleHashChange);
-
-      return () => {
-        window.removeEventListener('hashchange', handleHashChange);
-      };
+      return () => window.removeEventListener('hashchange', handleHashChange);
     }
-  }, [loading]);
-
-  if (loading) {
-    return <Loading progress={progress} />;
-  }
+  }, [loading, motionPaused]);
 
   return (
-    <>
-      <div style={styles.grid} />
-      <div style={styles.scanline} />
-      <ParticleBackground />
-      <div style={styles.content}>
-        <div style={styles.container}>
-          <a href="#main-content" className="skip-link">Skip to main content</a>
-          <Header />
-          <main id="main-content" className="page-main">
-            <section id="summary" className="content-section"><Summary /></section>
-            <section id="skills" className="content-section"><Skills /></section>
-            <section id="projects" className="content-section"><Projects /></section>
-            <section id="experience" className="content-section"><Experience /></section>
-            <section id="education" className="content-section"><Education /></section>
-            <section id="clients" className="content-section"><Clients /></section>
-            <section id="tools" className="content-section"><Tools /></section>
-            <section id="mcp-servers" className="content-section"><MCPServers /></section>
-          </main>
-          <Footer />
-        </div>
+    <MotionConfig reducedMotion={motionPaused ? 'always' : 'user'}>
+      <div data-motion={motionPaused ? 'paused' : 'active'}>
+        <AnimatePresence mode="wait">
+          {loading && <Loading key="loader" progress={progress} />}
+        </AnimatePresence>
+
+        {!loading && (
+          <>
+            <ScrollProgressBar />
+            <MotionBackdrop motionPaused={motionPaused} />
+            <motion.div
+              style={styles.content}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: EASE_SMOOTH }}
+            >
+              <div style={styles.container}>
+                <a href="#main-content" className="skip-link">Skip to main content</a>
+                <Header
+                  motionPaused={motionPaused}
+                  onToggleMotion={() => setMotionPaused((prev) => !prev)}
+                />
+                <main id="main-content" className="page-main">
+                  <MotionSection id="summary"><Summary /></MotionSection>
+                  <MotionSection id="skills" delay={0.04}><Skills /></MotionSection>
+                  <MotionSection id="projects" delay={0.04}><Projects /></MotionSection>
+                  <MotionSection id="experience" delay={0.04}><Experience /></MotionSection>
+                  <MotionSection id="education" delay={0.04}><Education /></MotionSection>
+                  <MotionSection id="clients" delay={0.04}><Clients /></MotionSection>
+                  <MotionSection id="tools" delay={0.04}><Tools /></MotionSection>
+                  <MotionSection id="mcp-servers" delay={0.04}><MCPServers /></MotionSection>
+                </main>
+                <Footer />
+              </div>
+            </motion.div>
+          </>
+        )}
       </div>
-    </>
+    </MotionConfig>
   );
 }
 
-function ParticleBackground() {
-  const canvasRef = useRef(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const ctx = canvas.getContext('2d');
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
-    const particles = Array.from({length: 30}, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      vx: (Math.random() - 0.5) * 0.2,
-      vy: (Math.random() - 0.5) * 0.2,
-      r: Math.random() * 1
-    }));
-
-    const animate = () => {
-      ctx.fillStyle = 'rgba(11, 18, 32, 0.1)';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = '#38bdf8';
-      ctx.globalAlpha = 0.3;
-
-      particles.forEach(p => {
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      ctx.globalAlpha = 0.1;
-      ctx.strokeStyle = '#38bdf8';
-      particles.forEach((p1, i) => {
-        particles.slice(i + 1).forEach(p2 => {
-          const dx = p1.x - p2.x;
-          const dy = p1.y - p2.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 150) {
-            ctx.beginPath();
-            ctx.moveTo(p1.x, p1.y);
-            ctx.lineTo(p2.x, p2.y);
-            ctx.stroke();
-          }
-        });
-      });
-
-      requestAnimationFrame(animate);
-    };
-
-    animate();
-
-    const handleResize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    };
-
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  return <canvas ref={canvasRef} style={styles.canvas} />;
-}
-
 const styles = {
-  canvas: {
-    position: 'fixed',
-    top: 0,
-    left: 0,
-    width: '100%',
-    height: '100%',
-    pointerEvents: 'none',
-    zIndex: 0,
-    opacity: 0.5
-  },
-  grid: {
-    position: 'fixed',
-    inset: 0,
-    background: `
-      linear-gradient(90deg, rgba(56,189,248,0.01) 1px, transparent 1px),
-      linear-gradient(rgba(56,189,248,0.01) 1px, transparent 1px)
-    `,
-    backgroundSize: '50px 50px',
-    pointerEvents: 'none',
-    animation: 'gridMove 40s linear infinite'
-  },
-  scanline: {
-    position: 'fixed',
-    inset: 0,
-    background: 'linear-gradient(transparent 50%, rgba(56,189,248,0.01) 50%)',
-    backgroundSize: '100% 4px',
-    pointerEvents: 'none',
-    animation: 'scanline 15s linear infinite'
-  },
   content: {
     position: 'relative',
-    zIndex: 1,
-    animation: 'fadeIn 0.8s ease-out'
+    zIndex: 1
   },
   container: {
-    maxWidth: '1100px',
+    maxWidth: '1120px',
     margin: '0 auto',
-    padding: '16px 16px 32px',
+    padding: '18px 16px 40px',
     color: '#e2e8f0',
     fontFamily: 'Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
     lineHeight: 1.5,
