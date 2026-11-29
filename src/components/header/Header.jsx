@@ -126,12 +126,19 @@ export default function Header({ motionPaused = false, onToggleMotion }) {
         {NAV_ITEMS.map((item) => {
           const isActive = activeNav === item.id;
           return (
-            <a
+            <motion.a
               key={item.id}
               href={item.href}
-              className="nav-pill-link"
+              className="nav-pill-link nav-spin-tile"
               data-active={isActive ? 'true' : 'false'}
               onClick={(e) => handleNavClick(e, item)}
+              whileHover={{ rotateY: 360, scale: 1.06 }}
+              whileTap={{ scale: 0.95 }}
+              transition={{
+                rotateY: { duration: 0.55, ease: EASE_SMOOTH },
+                scale: { duration: 0.18, ease: EASE_SMOOTH }
+              }}
+              style={{ transformStyle: 'preserve-3d' }}
             >
               {isActive && (
                 <motion.span
@@ -142,7 +149,7 @@ export default function Header({ motionPaused = false, onToggleMotion }) {
                 />
               )}
               <span style={{ position: 'relative', zIndex: 1 }}>{item.label}</span>
-            </a>
+            </motion.a>
           );
         })}
       </nav>
@@ -250,20 +257,21 @@ const styles = {
     overflowX: 'auto'
   },
   nav: {
-    marginTop: '10px',
-    padding: '8px',
+    marginTop: '8px',
+    padding: '6px 8px',
     display: 'flex',
     flexWrap: 'wrap',
-    gap: '6px',
-    borderRadius: '12px',
+    gap: '5px',
+    borderRadius: '10px',
     background: 'rgba(6, 10, 22, 0.65)',
     border: '1px solid rgba(56, 189, 248, 0.16)',
-    justifyContent: 'center'
+    justifyContent: 'center',
+    perspective: '700px'
   },
   activePillBg: {
     position: 'absolute',
     inset: 0,
-    borderRadius: '7px',
+    borderRadius: '6px',
     background: 'linear-gradient(135deg, rgba(0, 217, 255, 0.22), rgba(139, 92, 246, 0.22))',
     boxShadow: 'inset 0 0 0 1px rgba(0, 217, 255, 0.45)'
   },
