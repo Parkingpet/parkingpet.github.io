@@ -54,13 +54,25 @@ def run_adversarial_tests():
         test_tool("Regex", "[+\n", "Test", "Error: ", "Malformed Regex Pattern")
 
         # --- JWT Decoder Tests ---
-        # Mocking a Base64URL string with _ and -
-        # Payload: {"id":123,"data":"i_-_"}
-        # Base64: eyJpZCI6MTIzLCJkYXRhIjoiaV8tXyJ9
         test_tool("JWT Decoder", "a.eyJpZCI6MTIzLCJkYXRhIjoiaV8tXyJ9.c", "Decode", "\"id\": 123", "Base64URL support check")
 
         # --- JSON Tool Tests ---
         test_tool("JSON", "{invalid:json}", "Format", "Invalid JSON", "Invalid JSON Syntax")
+        test_tool("JSON", "{\"a\":1}" * 2000, "Format", "Input too long", "JSON: Mitigation (Input too long)")
+
+        # --- YAML to JSON Tests ---
+        test_tool("YAML to JSON", "url: https://example.com/api", "Convert", "https://example.com/api", "YAML: Colon in value")
+        test_tool("YAML to JSON", "key: value\n" * 300, "Convert", "Input too long", "YAML: Mitigation (Input too long)")
+
+        # --- MAC Formatter Tests ---
+        test_tool("MAC Formatter", "0" * 1100, "Colon", "Input too long", "MAC: Mitigation (Input too long)")
+
+        # --- Base64 Tests ---
+        test_tool("Base64", "A" * 6000, "Encode", "Input too long", "Base64: Mitigation (Encode too long)")
+        test_tool("Base64", "A" * 8000, "Decode", "Input too long", "Base64: Mitigation (Decode too long)")
+
+        # --- URL Tests ---
+        test_tool("URL", "https://x.com/?" + "q=" * 3000, "Encode", "Input too long", "URL: Mitigation (Input too long)")
 
         print("\n--- Summary ---")
         failed = False
