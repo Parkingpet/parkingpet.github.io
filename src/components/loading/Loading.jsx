@@ -9,8 +9,8 @@ export default function Loading({ progress = 0 }) {
     <motion.div
       style={styles.loader}
       initial={{ opacity: 1 }}
-      exit={{ opacity: 0, scale: 1.02 }}
-      transition={{ duration: 0.35, ease: EASE_SMOOTH }}
+      exit={{ opacity: 0, scale: 1.04 }}
+      transition={{ duration: 0.4, ease: EASE_SMOOTH }}
       role="status"
       aria-live="polite"
       aria-label="Loading portfolio"
@@ -18,22 +18,37 @@ export default function Loading({ progress = 0 }) {
       <div aria-hidden="true" style={styles.grid} />
       <motion.div
         style={styles.terminal}
-        initial={{ opacity: 0, y: 16, scale: 0.97 }}
+        initial={{ opacity: 0, y: 18, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.35, ease: EASE_SMOOTH }}
       >
+        <div style={styles.mooseStage}>
+          <motion.img
+            src="./digital-moose.svg"
+            alt="Spinning digital moose emblem"
+            width={148}
+            height={148}
+            style={styles.mooseImg}
+            initial={{ rotateY: 0, scale: 0.88 }}
+            animate={{ rotateY: 360, scale: 1 }}
+            transition={{
+              rotateY: { duration: 1.35, repeat: Infinity, ease: 'linear' },
+              scale: { duration: 0.4, ease: EASE_SMOOTH }
+            }}
+          />
+        </div>
+
         <div style={styles.terminalHeader}>
           <span style={styles.dotGroup} aria-hidden="true">
             <span style={{ ...styles.dot, background: '#38bdf8' }} />
             <span style={{ ...styles.dot, background: '#8b5cf6' }} />
             <span style={{ ...styles.dot, background: '#10b981' }} />
           </span>
-          <span>root@resume:~$</span>
+          <span>moose@parkingpet:~$</span>
         </div>
         <div style={styles.terminalBody}>
-          <div>Initializing systems…</div>
-          <div>Loading infrastructure telemetry…</div>
-          <div>Mounting motion interface…</div>
+          <div>Initializing digital moose core…</div>
+          <div>Decrypting infrastructure telemetry…</div>
           <div style={styles.progressTrack}>
             <motion.div
               style={styles.progressBar}
@@ -76,20 +91,34 @@ const styles = {
     position: 'relative',
     background: 'rgba(11, 18, 34, 0.92)',
     border: '1px solid rgba(56, 189, 248, 0.45)',
-    borderRadius: '14px',
-    padding: '22px 24px',
+    borderRadius: '16px',
+    padding: '22px 26px',
     fontFamily: 'var(--font-mono)',
     color: '#7ee7ff',
     width: '100%',
     maxWidth: '420px',
-    boxShadow: '0 24px 60px rgba(0, 0, 0, 0.55), 0 0 32px rgba(56, 189, 248, 0.14)'
+    boxShadow: '0 24px 60px rgba(0, 0, 0, 0.6), 0 0 36px rgba(0, 217, 255, 0.16)'
+  },
+  mooseStage: {
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: '14px',
+    perspective: '900px'
+  },
+  mooseImg: {
+    width: '148px',
+    height: '148px',
+    display: 'block',
+    filter: 'drop-shadow(0 0 18px rgba(0, 217, 255, 0.42))',
+    transformStyle: 'preserve-3d'
   },
   terminalHeader: {
     display: 'flex',
     alignItems: 'center',
     gap: '10px',
     color: '#38bdf8',
-    marginBottom: '12px',
+    marginBottom: '10px',
     fontSize: '13px',
     fontWeight: 600
   },
@@ -104,14 +133,14 @@ const styles = {
     display: 'inline-block'
   },
   terminalBody: {
-    fontSize: '13px',
-    lineHeight: 1.65
+    fontSize: '12.5px',
+    lineHeight: 1.6
   },
   progressTrack: {
     background: 'rgba(56, 189, 248, 0.12)',
     height: '5px',
     borderRadius: '999px',
-    margin: '14px 0',
+    margin: '12px 0',
     overflow: 'hidden'
   },
   progressBar: {

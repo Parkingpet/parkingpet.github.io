@@ -31,14 +31,14 @@ export default function App() {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setProgress((p) => (p < 92 ? Math.min(92, p + 12 + Math.random() * 18) : p));
-    }, 85);
+      setProgress((p) => (p < 92 ? Math.min(92, p + 8 + Math.random() * 14) : p));
+    }, 95);
 
     const timer = setTimeout(() => {
       setProgress(100);
-      setTimeout(() => setLoading(false), 260);
+      setTimeout(() => setLoading(false), 280);
       clearInterval(interval);
-    }, 950);
+    }, 1350);
 
     return () => {
       clearInterval(interval);
