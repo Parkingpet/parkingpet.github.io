@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { resumeData } from '../../resumeData';
-import { EASE_SMOOTH, SPRING_SNAPPY, TelemetryGraphic } from '../motion/MotionSystem';
+import { EASE_SMOOTH, KineticText, SPRING_SNAPPY, SPRING_SPIN, TelemetryGraphic } from '../motion/MotionSystem';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home', href: './', isRoute: true },
@@ -40,14 +40,20 @@ export default function Header({ motionPaused = false, onToggleMotion }) {
 
   return (
     <motion.header
+      className="spin-panel"
       style={styles.header}
       id="top"
-      initial={{ opacity: 0, y: -14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: EASE_SMOOTH }}
+      initial={{ opacity: 0, rotateX: -70, rotateY: 18, scale: 0.94, y: -18 }}
+      animate={{ opacity: 1, rotateX: 0, rotateY: 0, scale: 1, y: 0 }}
+      transition={SPRING_SPIN}
     >
       <div style={styles.topUtilityRow}>
-        <span style={styles.heroEyebrow} translate="no">PARKINGPET // INFRASTRUCTURE STUDIO</span>
+        <KineticText
+          text="PARKINGPET // INFRASTRUCTURE STUDIO"
+          as="span"
+          mode="decode"
+          style={styles.heroEyebrow}
+        />
         {onToggleMotion && (
           <button
             type="button"
@@ -94,14 +100,13 @@ export default function Header({ motionPaused = false, onToggleMotion }) {
         })}
       </nav>
 
-      <motion.p
+      <KineticText
+        text={resumeData.personal.title}
+        as="p"
+        mode="words"
+        delay={0.14}
         style={styles.subtitle}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.45, delay: 0.12 }}
-      >
-        {resumeData.personal.title}
-      </motion.p>
+      />
 
       <div style={styles.badges}>
         {BADGES.map((badge, index) => (

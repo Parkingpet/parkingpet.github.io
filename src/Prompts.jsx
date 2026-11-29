@@ -2,7 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import {
   EASE_SMOOTH,
+  KineticText,
   MotionBackdrop,
+  SPRING_SPIN,
   ScrollProgressBar
 } from './components/motion/MotionSystem';
 
@@ -84,10 +86,16 @@ export default function Prompts() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: EASE_SMOOTH }}
         >
-          <div style={styles.container}>
+          <div className="spin-stage" style={styles.container}>
             <a href="#prompts-main" className="skip-link">Skip to prompt repository</a>
 
-            <header style={styles.header}>
+            <motion.header
+              className="spin-panel"
+              style={styles.header}
+              initial={{ opacity: 0, rotateX: -70, rotateY: -16, scale: 0.94 }}
+              animate={{ opacity: 1, rotateX: 0, rotateY: 0, scale: 1 }}
+              transition={SPRING_SPIN}
+            >
               <div style={styles.headerTop}>
                 <a href="./" onClick={navigateHome} style={styles.backLink}>
                   ← Back to Resume
@@ -101,18 +109,25 @@ export default function Prompts() {
                   {motionPaused ? 'Resume Motion' : 'Pause Motion'}
                 </button>
               </div>
-              <h1 style={styles.h1}>Prompt Repository</h1>
-              <p style={styles.subtitle}>DevOps &amp; Infrastructure Automation Prompts</p>
-            </header>
+              <KineticText text="Prompt Repository" as="h1" mode="decode" style={styles.h1} />
+              <KineticText
+                text="DevOps & Infrastructure Automation Prompts"
+                as="p"
+                mode="words"
+                delay={0.12}
+                style={styles.subtitle}
+              />
+            </motion.header>
 
-            <main id="prompts-main" style={styles.main}>
+            <main id="prompts-main" className="page-main" style={styles.main}>
               <motion.section
+                className="spin-panel"
                 style={styles.section}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.42, delay: 0.06, ease: EASE_SMOOTH }}
+                initial={{ opacity: 0, rotateY: -180, scale: 0.92, y: 20 }}
+                animate={{ opacity: 1, rotateY: 0, scale: 1, y: 0 }}
+                transition={{ ...SPRING_SPIN, delay: 0.08 }}
               >
-                <h2 style={styles.h2}>Submit New Prompt</h2>
+                <KineticText text="Submit New Prompt" as="h2" mode="decode" style={styles.h2} />
                 <form onSubmit={handleSubmit} style={styles.form}>
                   <label style={styles.label}>
                     <span>Prompt Title</span>
@@ -196,12 +211,14 @@ export default function Prompts() {
               </AnimatePresence>
 
               <motion.section
+                className="spin-panel"
                 style={styles.section}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.12, ease: EASE_SMOOTH }}
+                initial={{ opacity: 0, rotateY: 180, scale: 0.92, y: 22 }}
+                whileInView={{ opacity: 1, rotateY: 0, scale: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.08 }}
+                transition={{ ...SPRING_SPIN, delay: 0.12 }}
               >
-                <h2 style={styles.h2}>Featured Prompts</h2>
+                <KineticText text="Featured Prompts" as="h2" mode="decode" style={styles.h2} />
                 <div style={styles.promptGrid}>
                   {DEFAULT_PROMPTS.map((prompt, index) => (
                     <motion.a
@@ -209,15 +226,16 @@ export default function Prompts() {
                       href={prompt.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="motion-card"
+                      className="motion-card orbit-card"
                       style={styles.promptCard}
-                      initial={{ opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.35, delay: 0.05 + index * 0.04, ease: EASE_SMOOTH }}
-                      whileHover={{ y: -3 }}
+                      initial={{ opacity: 0, rotateY: index % 2 === 0 ? -90 : 90, y: 14 }}
+                      whileInView={{ opacity: 1, rotateY: 0, y: 0 }}
+                      viewport={{ once: true, amount: 0.15 }}
+                      transition={{ ...SPRING_SPIN, delay: 0.05 + index * 0.05 }}
+                      whileHover={{ y: -4, rotateY: 6 }}
                     >
-                      <h3 style={styles.promptTitle}>{prompt.title}</h3>
-                      <p style={styles.promptDesc}>{prompt.description}</p>
+                      <KineticText text={prompt.title} as="h3" mode="decode" delay={index * 0.04} style={styles.promptTitle} />
+                      <KineticText text={prompt.description} as="p" mode="words" delay={0.06 + index * 0.03} style={styles.promptDesc} />
                       <span style={styles.promptLink}>View Gist →</span>
                     </motion.a>
                   ))}

@@ -1,28 +1,28 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { resumeData } from '../../resumeData';
-import { EASE_SMOOTH } from '../motion/MotionSystem';
+import { KineticText, SPRING_SPIN } from '../motion/MotionSystem';
 
 export default function Projects() {
   return (
     <div style={styles.container}>
-      <h2 style={styles.title}>Projects</h2>
-      <div style={styles.grid}>
+      <KineticText text="Projects" as="h2" mode="decode" style={styles.title} />
+      <div className="spin-stage" style={styles.grid}>
         {resumeData.projects.map((project, index) => (
           <motion.article
             key={project.company}
-            className="motion-card"
+            className="motion-card orbit-card"
             style={styles.project}
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, rotateY: index % 2 === 0 ? -90 : 90, y: 16 }}
+            whileInView={{ opacity: 1, rotateY: 0, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.36, delay: index * 0.05, ease: EASE_SMOOTH }}
-            whileHover={{ y: -3 }}
+            transition={{ ...SPRING_SPIN, delay: index * 0.06 }}
+            whileHover={{ y: -4, rotateY: 6 }}
           >
             <div style={styles.projectHeader}>
               <div>
-                <h3 style={styles.company}>{project.company}</h3>
-                <div style={styles.projectTitle}>{project.title}</div>
+                <KineticText text={project.company} as="h3" mode="decode" delay={index * 0.04} style={styles.company} />
+                <KineticText text={project.title} as="div" mode="words" delay={0.05 + index * 0.03} style={styles.projectTitle} />
               </div>
               {project.link && (
                 <a
@@ -37,7 +37,9 @@ export default function Projects() {
             </div>
             <ul style={styles.achievements}>
               {project.achievements.map((achievement, idx) => (
-                <li key={idx} style={styles.achievement}>{achievement}</li>
+                <li key={idx} style={styles.achievement}>
+                  <KineticText text={achievement} as="span" mode="words" delay={0.04 + idx * 0.03} />
+                </li>
               ))}
             </ul>
           </motion.article>

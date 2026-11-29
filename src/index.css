@@ -147,6 +147,31 @@ select:focus-visible {
   flex-direction: column;
   gap: 14px;
   margin-top: 14px;
+  perspective: 1400px;
+}
+
+.spin-stage {
+  perspective: 1400px;
+}
+
+.spin-panel {
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  will-change: transform, opacity;
+}
+
+@keyframes gentlePanelOrbit {
+  0%, 100% {
+    transform: rotateY(-2.5deg) rotateX(1deg);
+  }
+  50% {
+    transform: rotateY(2.5deg) rotateX(-1deg);
+  }
+}
+
+.orbit-card {
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
 .content-section,

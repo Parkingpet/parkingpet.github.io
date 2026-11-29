@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { EASE_SMOOTH } from '../motion/MotionSystem';
+import { EASE_SMOOTH, KineticText, SPRING_SPIN } from '../motion/MotionSystem';
 
 const mcpServers = [
   {"name":"Microsoft Learn","description":"Search Microsoft documentation and retrieve code samples.","category":"Documentation","url":"https://github.com/MicrosoftDocs/mcp"},
@@ -85,7 +85,7 @@ export default function MCPServers() {
           </button>
           <div style={styles.titleWrap}>
             <span style={styles.badge} translate="no">MCP</span>
-            <h2 style={styles.title}>MCP Servers</h2>
+            <KineticText text="MCP Servers" as="h2" mode="decode" style={styles.title} />
           </div>
         </div>
       </div>
@@ -108,12 +108,12 @@ export default function MCPServers() {
               {mcpServers.map((server, index) => (
                 <motion.div
                   key={server.name}
-                  className="motion-card"
+                  className="motion-card orbit-card"
                   style={styles.serverCard}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.28, delay: index * 0.03, ease: EASE_SMOOTH }}
-                  whileHover={{ y: -3 }}
+                  initial={{ opacity: 0, rotateY: index % 2 === 0 ? -90 : 90, y: 10 }}
+                  animate={{ opacity: 1, rotateY: 0, y: 0 }}
+                  transition={{ ...SPRING_SPIN, delay: index * 0.03 }}
+                  whileHover={{ y: -3, rotateY: 6 }}
                 >
                   <div style={styles.serverHeader}>
                     <div style={styles.serverName}>{server.name}</div>

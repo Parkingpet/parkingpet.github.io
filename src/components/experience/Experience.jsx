@@ -1,34 +1,36 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { resumeData } from '../../resumeData';
-import { EASE_SMOOTH } from '../motion/MotionSystem';
+import { KineticText, SPRING_SPIN } from '../motion/MotionSystem';
 
 export default function Experience() {
   return (
     <div style={styles.container}>
-      <h2 style={styles.title}>Professional Experience</h2>
-      <div style={styles.timeline}>
+      <KineticText text="Professional Experience" as="h2" mode="decode" style={styles.title} />
+      <div className="spin-stage" style={styles.timeline}>
         {resumeData.experience.map((job, index) => (
           <motion.article
             key={`${job.company}-${job.date}`}
-            className="motion-card"
+            className="motion-card orbit-card"
             style={styles.job}
-            initial={{ opacity: 0, x: -12 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.12 }}
-            transition={{ duration: 0.36, delay: Math.min(index * 0.04, 0.25), ease: EASE_SMOOTH }}
-            whileHover={{ y: -2 }}
+            initial={{ opacity: 0, rotateX: -35, rotateY: index % 2 === 0 ? -18 : 18, y: 16 }}
+            whileInView={{ opacity: 1, rotateX: 0, rotateY: 0, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ ...SPRING_SPIN, delay: Math.min(index * 0.04, 0.25) }}
+            whileHover={{ y: -3, rotateY: 3 }}
           >
             <div style={styles.jobHeader}>
               <div>
-                <h3 style={styles.company}>{job.company}</h3>
-                <div style={styles.position}>{job.title}</div>
+                <KineticText text={job.company} as="h3" mode="decode" style={styles.company} />
+                <KineticText text={job.title} as="div" mode="words" delay={0.04} style={styles.position} />
               </div>
               <div className="tabular-nums" style={styles.date}>{job.date}</div>
             </div>
             <ul style={styles.achievements}>
               {job.achievements.map((achievement, idx) => (
-                <li key={idx} style={styles.achievement}>{achievement}</li>
+                <li key={idx} style={styles.achievement}>
+                  <KineticText text={achievement} as="span" mode="words" delay={Math.min(idx * 0.025, 0.2)} />
+                </li>
               ))}
             </ul>
           </motion.article>

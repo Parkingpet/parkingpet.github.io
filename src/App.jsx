@@ -81,21 +81,21 @@ export default function App() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: EASE_SMOOTH }}
             >
-              <div style={styles.container}>
+              <div className="spin-stage" style={styles.container}>
                 <a href="#main-content" className="skip-link">Skip to main content</a>
                 <Header
                   motionPaused={motionPaused}
                   onToggleMotion={() => setMotionPaused((prev) => !prev)}
                 />
                 <main id="main-content" className="page-main">
-                  <MotionSection id="summary"><Summary /></MotionSection>
-                  <MotionSection id="skills" delay={0.04}><Skills /></MotionSection>
-                  <MotionSection id="projects" delay={0.04}><Projects /></MotionSection>
-                  <MotionSection id="experience" delay={0.04}><Experience /></MotionSection>
-                  <MotionSection id="education" delay={0.04}><Education /></MotionSection>
-                  <MotionSection id="clients" delay={0.04}><Clients /></MotionSection>
-                  <MotionSection id="tools" delay={0.04}><Tools /></MotionSection>
-                  <MotionSection id="mcp-servers" delay={0.04}><MCPServers /></MotionSection>
+                  <MotionSection id="summary" spinDirection={1}><Summary /></MotionSection>
+                  <MotionSection id="skills" delay={0.05} spinDirection={-1}><Skills /></MotionSection>
+                  <MotionSection id="projects" delay={0.05} spinDirection={1}><Projects /></MotionSection>
+                  <MotionSection id="experience" delay={0.05} spinDirection={-1}><Experience /></MotionSection>
+                  <MotionSection id="education" delay={0.05} spinDirection={1}><Education /></MotionSection>
+                  <MotionSection id="clients" delay={0.05} spinDirection={-1}><Clients /></MotionSection>
+                  <MotionSection id="tools" delay={0.05} spinDirection={1}><Tools /></MotionSection>
+                  <MotionSection id="mcp-servers" delay={0.05} spinDirection={-1}><MCPServers /></MotionSection>
                 </main>
                 <Footer />
               </div>

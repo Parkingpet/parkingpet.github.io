@@ -1,14 +1,116 @@
-import React, { useEffect, useRef } from 'react';
-import { motion, useScroll, useSpring } from 'motion/react';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, useInView, useScroll, useSpring } from 'motion/react';
 
 export const SPRING_SNAPPY = {
   type: 'spring',
-  stiffness: 380,
-  damping: 30,
-  mass: 0.8
+  stiffness: 340,
+  damping: 26,
+  mass: 0.85
+};
+
+export const SPRING_SPIN = {
+  type: 'spring',
+  stiffness: 150,
+  damping: 18,
+  mass: 0.9
 };
 
 export const EASE_SMOOTH = [0.22, 1, 0.36, 1];
+
+const DECODE_GLYPHS = '01█▓▒░<>/\\#_*+=-';
+
+export function KineticText({
+  text,
+  as = 'span',
+  mode = 'decode',
+  delay = 0,
+  className = '',
+  style = {}
+}) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, amount: 0.2 });
+  const [displayText, setDisplayText] = useState(text);
+
+  useEffect(() => {
+    if (mode !== 'decode' || !inView) return;
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const motionPaused = document.querySelector('[data-motion="paused"]');
+    if (prefersReduced || motionPaused) {
+      setDisplayText(text);
+      return;
+    }
+
+    let frame = 0;
+    let rafId = 0;
+    const totalFrames = Math.max(18, Math.min(34, text.length * 1.4));
+    const startTimer = setTimeout(() => {
+      const tick = () => {
+        frame += 1;
+        const progress = frame / totalFrames;
+        const revealCount = Math.floor(progress * text.length);
+        const scrambled = text
+          .split('')
+          .map((ch, idx) => {
+            if (ch === ' ' || ch === '\n' || idx < revealCount) return ch;
+            return DECODE_GLYPHS[(idx + frame * 3) % DECODE_GLYPHS.length];
+          })
+          .join('');
+        setDisplayText(scrambled);
+        if (frame < totalFrames) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          setDisplayText(text);
+        }
+      };
+      rafId = requestAnimationFrame(tick);
+    }, Math.round(delay * 1000));
+
+    return () => {
+      clearTimeout(startTimer);
+      cancelAnimationFrame(rafId);
+    };
+  }, [inView, mode, text, delay]);
+
+  if (mode === 'words') {
+    const words = String(text).split(' ');
+    const Tag = motion[as] || motion.span;
+    return (
+      <Tag ref={ref} className={className} style={{ ...style, display: as === 'span' ? 'inline-block' : style.display }}>
+        {words.map((word, idx) => (
+          <motion.span
+            key={`${word}-${idx}`}
+            style={{ display: 'inline-block', marginRight: '0.28em' }}
+            initial={{ opacity: 0, y: 10, filter: 'blur(5px)' }}
+            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{
+              duration: 0.34,
+              delay: delay + Math.min(idx * 0.018, 0.45),
+              ease: EASE_SMOOTH
+            }}
+          >
+            {word}
+          </motion.span>
+        ))}
+      </Tag>
+    );
+  }
+
+  const Tag = motion[as] || motion.span;
+  return (
+    <Tag
+      ref={ref}
+      className={className}
+      style={style}
+      initial={{ opacity: 0, letterSpacing: '0.06em', y: 6 }}
+      whileInView={{ opacity: 1, letterSpacing: style.letterSpacing || '-0.01em', y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.42, delay, ease: EASE_SMOOTH }}
+    >
+      {displayText}
+    </Tag>
+  );
+}
 
 export function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();
@@ -123,15 +225,28 @@ export function MotionBackdrop({ motionPaused = false }) {
   );
 }
 
-export function MotionSection({ id, className = 'content-section', children, delay = 0 }) {
+export function MotionSection({ id, className = 'content-section spin-panel', children, delay = 0, spinDirection = 1 }) {
   return (
     <motion.section
       id={id}
       className={className}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{
+        opacity: 0,
+        y: 28,
+        rotateY: spinDirection * -180,
+        rotateX: 10,
+        scale: 0.92
+      }}
+      whileInView={{
+        opacity: 1,
+        y: 0,
+        rotateY: 0,
+        rotateX: 0,
+        scale: 1
+      }}
       viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.48, delay, ease: EASE_SMOOTH }}
+      transition={{ ...SPRING_SPIN, delay }}
+      style={{ transformStyle: 'preserve-3d' }}
     >
       {children}
     </motion.section>
@@ -148,10 +263,11 @@ export function TelemetryGraphic({ motionPaused = false }) {
 
   return (
     <motion.div
-      className="telemetry-shell"
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.55, delay: 0.12, ease: EASE_SMOOTH }}
+      className="telemetry-shell spin-panel"
+      initial={{ opacity: 0, rotateX: -75, y: 18 }}
+      animate={{ opacity: 1, rotateX: 0, y: 0 }}
+      transition={{ ...SPRING_SPIN, delay: 0.14 }}
+      style={{ transformStyle: 'preserve-3d' }}
       aria-label="Live infrastructure architecture telemetry graphic"
     >
       <div style={telemetryStyles.topBar}>

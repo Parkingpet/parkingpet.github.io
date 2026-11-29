@@ -1,28 +1,28 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { resumeData } from '../../resumeData';
-import { EASE_SMOOTH } from '../motion/MotionSystem';
+import { KineticText, SPRING_SPIN } from '../motion/MotionSystem';
 
 export default function Education() {
   return (
     <div style={styles.container}>
       <div style={styles.headerRow}>
         <span style={styles.badge} translate="no">EDU</span>
-        <h2 style={styles.title}>Education</h2>
+        <KineticText text="Education" as="h2" mode="decode" style={styles.title} />
       </div>
-      <div style={styles.educationList}>
+      <div className="spin-stage" style={styles.educationList}>
         {resumeData.education.map((item, index) => (
           <motion.div
             key={item}
-            className="motion-card"
+            className="motion-card orbit-card"
             style={styles.educationItem}
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, rotateX: -55, y: 12 }}
+            whileInView={{ opacity: 1, rotateX: 0, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.32, delay: index * 0.05, ease: EASE_SMOOTH }}
-            whileHover={{ y: -2 }}
+            transition={{ ...SPRING_SPIN, delay: index * 0.05 }}
+            whileHover={{ y: -2, rotateY: 4 }}
           >
-            <div style={styles.educationText}>{item}</div>
+            <KineticText text={item} as="div" mode="words" delay={index * 0.04} style={styles.educationText} />
           </motion.div>
         ))}
       </div>

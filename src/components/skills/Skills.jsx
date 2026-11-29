@@ -1,28 +1,28 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { resumeData } from '../../resumeData';
-import { EASE_SMOOTH } from '../motion/MotionSystem';
+import { KineticText, SPRING_SPIN } from '../motion/MotionSystem';
 
 export default function Skills() {
   const skillEntries = Object.entries(resumeData.skills);
 
   return (
     <div style={styles.container}>
-      <h2 style={styles.title}>Technical Skills</h2>
-      <div style={styles.grid}>
+      <KineticText text="Technical Skills" as="h2" mode="decode" style={styles.title} />
+      <div className="spin-stage" style={styles.grid}>
         {skillEntries.map(([category, skills], index) => (
           <motion.div
             key={category}
-            className="motion-card"
+            className="motion-card orbit-card"
             style={styles.skillCategory}
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, rotateY: index % 2 === 0 ? -90 : 90, y: 14 }}
+            whileInView={{ opacity: 1, rotateY: 0, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.34, delay: index * 0.04, ease: EASE_SMOOTH }}
-            whileHover={{ y: -2 }}
+            transition={{ ...SPRING_SPIN, delay: index * 0.04 }}
+            whileHover={{ y: -3, rotateY: 6 }}
           >
-            <h3 style={styles.categoryTitle}>{category}</h3>
-            <p style={styles.skillsList}>{skills}</p>
+            <KineticText text={category} as="h3" mode="decode" delay={index * 0.03} style={styles.categoryTitle} />
+            <KineticText text={skills} as="p" mode="words" delay={0.04 + index * 0.02} style={styles.skillsList} />
           </motion.div>
         ))}
       </div>
