@@ -1,7 +1,23 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import { resumeData } from '../../resumeData';
 import { EASE_SMOOTH, KineticText, SPRING_SNAPPY, SPRING_SPIN } from '../motion/MotionSystem';
+
+const ASCII_GLYPHS = '░▒▓█01#<>+=-*';
+
+function scrambleAscii(lines, revealCol, frame) {
+  return lines
+    .map((line, rowIdx) =>
+      line
+        .split('')
+        .map((ch, colIdx) => {
+          if (ch === ' ' || colIdx < revealCol) return ch;
+          return ASCII_GLYPHS[(colIdx + rowIdx * 7 + frame * 3) % ASCII_GLYPHS.length];
+        })
+        .join('')
+    )
+    .join('\n');
+}
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home', href: './', isRoute: true },
@@ -28,6 +44,40 @@ const BADGES = [
 
 export default function Header({ motionPaused = false, onToggleMotion }) {
   const [activeNav, setActiveNav] = useState('home');
+  const asciiText = useMemo(() => resumeData.personal.name.replace(/^\n+|\n+$/g, ''), []);
+  const asciiLines = useMemo(() => asciiText.split('\n'), [asciiText]);
+  const maxCols = useMemo(() => Math.max(...asciiLines.map((l) => l.length)), [asciiLines]);
+  const [renderedAscii, setRenderedAscii] = useState(() => {
+    const prefersReduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (motionPaused || prefersReduced) return asciiText;
+    return scrambleAscii(asciiLines, 0, 1);
+  });
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (motionPaused || prefersReduced) {
+      setRenderedAscii(asciiText);
+      return;
+    }
+
+    let frame = 0;
+    let rafId = 0;
+    const totalFrames = 64;
+
+    const tick = () => {
+      frame += 1;
+      const revealCol = Math.floor((frame / totalFrames) * (maxCols + 1));
+      setRenderedAscii(scrambleAscii(asciiLines, revealCol, frame));
+      if (frame < totalFrames) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        setRenderedAscii(asciiText);
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [asciiLines, asciiText, maxCols, motionPaused]);
 
   const handleNavClick = (e, item) => {
     setActiveNav(item.id);
@@ -68,7 +118,7 @@ export default function Header({ motionPaused = false, onToggleMotion }) {
 
       <h1 style={styles.headerName} aria-label="Mustafa McLinn">
         <pre className="ascii" aria-hidden="true" style={styles.ascii}>
-          {resumeData.personal.name.replace(/^\n+|\n+$/g, '')}
+          {renderedAscii}
         </pre>
       </h1>
 
