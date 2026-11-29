@@ -234,31 +234,11 @@ export function MotionBackdrop({ motionPaused = false }) {
   );
 }
 
-export function MotionSection({ id, className = 'content-section spin-panel', children, delay = 0, spinDirection = 1 }) {
+export function MotionSection({ id, className = 'content-section', children }) {
   return (
-    <motion.section
-      id={id}
-      className={className}
-      initial={{
-        opacity: 0,
-        y: 28,
-        rotateY: spinDirection * -180,
-        rotateX: 10,
-        scale: 0.92
-      }}
-      whileInView={{
-        opacity: 1,
-        y: 0,
-        rotateY: 0,
-        rotateX: 0,
-        scale: 1
-      }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{ ...SPRING_SPIN, delay }}
-      style={{ transformStyle: 'preserve-3d' }}
-    >
+    <section id={id} className={className}>
       {children}
-    </motion.section>
+    </section>
   );
 }
 
@@ -267,13 +247,9 @@ export function DevToolsMotionGraphic({ activeToolName = 'Base64', activeKey = '
   const bars = [0.42, 0.78, 0.56, 0.94, 0.64, 0.85, 0.48, 0.9, 0.6, 0.76, 0.52, 0.88, 0.7, 0.5];
 
   return (
-    <motion.div
-      className="devtools-motion-banner spin-panel"
+    <div
+      className="devtools-motion-banner"
       style={devToolsStyles.banner}
-      initial={{ opacity: 0, rotateX: -45, y: 14 }}
-      whileInView={{ opacity: 1, rotateX: 0, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={SPRING_SPIN}
       aria-label={`DevOps workbench motion graphic for ${activeToolName}`}
     >
       <div style={devToolsStyles.orbitalWrap} aria-hidden="true">
@@ -351,7 +327,7 @@ export function DevToolsMotionGraphic({ activeToolName = 'Base64', activeKey = '
           ))}
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 

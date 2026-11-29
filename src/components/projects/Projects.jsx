@@ -7,17 +7,12 @@ export default function Projects() {
   return (
     <div style={styles.container}>
       <KineticText text="Projects" as="h2" mode="decode" style={styles.title} />
-      <div className="spin-stage" style={styles.grid}>
+      <div style={styles.grid}>
         {resumeData.projects.map((project, index) => (
-          <motion.article
+          <article
             key={project.company}
-            className="motion-card orbit-card"
+            className="motion-card"
             style={styles.project}
-            initial={{ opacity: 0, rotateY: index % 2 === 0 ? -90 : 90, y: 16 }}
-            whileInView={{ opacity: 1, rotateY: 0, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ ...SPRING_SPIN, delay: index * 0.06 }}
-            whileHover={{ y: -4, rotateY: 6 }}
           >
             <div style={styles.projectHeader}>
               <div>
@@ -42,7 +37,7 @@ export default function Projects() {
                 </li>
               ))}
             </ul>
-          </motion.article>
+          </article>
         ))}
       </div>
     </div>

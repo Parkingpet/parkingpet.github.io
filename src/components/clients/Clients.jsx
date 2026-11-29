@@ -9,17 +9,12 @@ export default function Clients() {
   return (
     <div style={{ padding: '2px 0' }}>
       <KineticText text="Clients" as="h2" mode="decode" style={{ color: '#00d9ff' }} />
-      <div className="spin-stage" style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 12, marginTop: 10 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 12, marginTop: 10 }}>
         {clients.map((client, index) => (
-          <motion.article
+          <article
             key={client.name}
-            className="motion-card orbit-card"
+            className="motion-card"
             style={{ padding: 16 }}
-            initial={{ opacity: 0, rotateY: index % 2 === 0 ? -90 : 90, y: 14 }}
-            whileInView={{ opacity: 1, rotateY: 0, y: 0 }}
-            viewport={{ once: true, amount: 0.12 }}
-            transition={{ ...SPRING_SPIN, delay: Math.min(index * 0.03, 0.25) }}
-            whileHover={{ y: -3, rotateY: 4 }}
           >
             <div
               style={{
@@ -62,7 +57,7 @@ export default function Clients() {
               delay={0.04}
               style={{ color: '#cbd5e1', margin: 0, lineHeight: 1.6 }}
             />
-          </motion.article>
+          </article>
         ))}
       </div>
     </div>

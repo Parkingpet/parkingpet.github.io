@@ -24,20 +24,15 @@ export default function Summary() {
       <div id="competencies">
         <KineticText text="Core Competencies" as="h2" mode="decode" delay={0.1} style={styles.title} />
 
-        <div className="spin-stage" style={styles.competenciesGrid}>
-          {resumeData.competencies.map((competency, index) => (
-            <motion.div
+        <div style={styles.competenciesGrid}>
+          {resumeData.competencies.map((competency) => (
+            <div
               key={competency}
-              className="competencyTag orbit-card"
+              className="competencyTag"
               style={styles.competencyTag}
-              initial={{ opacity: 0, rotateY: index % 2 === 0 ? -90 : 90, y: 10 }}
-              whileInView={{ opacity: 1, rotateY: 0, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ ...SPRING_SPIN, delay: Math.min(index * 0.025, 0.35) }}
-              whileHover={{ y: -3, rotateY: 8, scale: 1.02 }}
             >
               {competency}
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

@@ -10,20 +10,15 @@ export default function Education() {
         <span style={styles.badge} translate="no">EDU</span>
         <KineticText text="Education" as="h2" mode="decode" style={styles.title} />
       </div>
-      <div className="spin-stage" style={styles.educationList}>
+      <div style={styles.educationList}>
         {resumeData.education.map((item, index) => (
-          <motion.div
+          <div
             key={item}
-            className="motion-card orbit-card"
+            className="motion-card"
             style={styles.educationItem}
-            initial={{ opacity: 0, rotateX: -55, y: 12 }}
-            whileInView={{ opacity: 1, rotateX: 0, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ ...SPRING_SPIN, delay: index * 0.05 }}
-            whileHover={{ y: -2, rotateY: 4 }}
           >
             <KineticText text={item} as="div" mode="words" delay={index * 0.04} style={styles.educationText} />
-          </motion.div>
+          </div>
         ))}
       </div>
     </div>

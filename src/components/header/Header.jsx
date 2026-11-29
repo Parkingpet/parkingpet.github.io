@@ -89,14 +89,7 @@ export default function Header({ motionPaused = false, onToggleMotion }) {
   };
 
   return (
-    <motion.header
-      className="spin-panel"
-      style={styles.header}
-      id="top"
-      initial={{ opacity: 0, rotateX: -70, rotateY: 18, scale: 0.94, y: -18 }}
-      animate={{ opacity: 1, rotateX: 0, rotateY: 0, scale: 1, y: 0 }}
-      transition={SPRING_SPIN}
-    >
+    <header style={styles.header} id="top">
       <div style={styles.topUtilityRow}>
         <KineticText
           text="PARKINGPET // INFRASTRUCTURE STUDIO"
@@ -208,7 +201,7 @@ export default function Header({ motionPaused = false, onToggleMotion }) {
           <a href="./resume.txt" download style={styles.metaLink}>Resume TXT</a>
         </span>
       </p>
-    </motion.header>
+    </header>
   );
 }
 

@@ -86,16 +86,10 @@ export default function Prompts() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: EASE_SMOOTH }}
         >
-          <div className="spin-stage" style={styles.container}>
+          <div style={styles.container}>
             <a href="#prompts-main" className="skip-link">Skip to prompt repository</a>
 
-            <motion.header
-              className="spin-panel"
-              style={styles.header}
-              initial={{ opacity: 0, rotateX: -70, rotateY: -16, scale: 0.94 }}
-              animate={{ opacity: 1, rotateX: 0, rotateY: 0, scale: 1 }}
-              transition={SPRING_SPIN}
-            >
+            <header style={styles.header}>
               <div style={styles.headerTop}>
                 <a href="./" onClick={navigateHome} style={styles.backLink}>
                   ← Back to Resume
@@ -117,16 +111,10 @@ export default function Prompts() {
                 delay={0.12}
                 style={styles.subtitle}
               />
-            </motion.header>
+            </header>
 
             <main id="prompts-main" className="page-main" style={styles.main}>
-              <motion.section
-                className="spin-panel"
-                style={styles.section}
-                initial={{ opacity: 0, rotateY: -180, scale: 0.92, y: 20 }}
-                animate={{ opacity: 1, rotateY: 0, scale: 1, y: 0 }}
-                transition={{ ...SPRING_SPIN, delay: 0.08 }}
-              >
+              <section style={styles.section}>
                 <KineticText text="Submit New Prompt" as="h2" mode="decode" style={styles.h2} />
                 <form onSubmit={handleSubmit} style={styles.form}>
                   <label style={styles.label}>
@@ -162,7 +150,7 @@ export default function Prompts() {
                     Save Prompt
                   </motion.button>
                 </form>
-              </motion.section>
+              </section>
 
               <AnimatePresence>
                 {prompts.length > 0 && (
@@ -210,37 +198,25 @@ export default function Prompts() {
                 )}
               </AnimatePresence>
 
-              <motion.section
-                className="spin-panel"
-                style={styles.section}
-                initial={{ opacity: 0, rotateY: 180, scale: 0.92, y: 22 }}
-                whileInView={{ opacity: 1, rotateY: 0, scale: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.08 }}
-                transition={{ ...SPRING_SPIN, delay: 0.12 }}
-              >
+              <section style={styles.section}>
                 <KineticText text="Featured Prompts" as="h2" mode="decode" style={styles.h2} />
                 <div style={styles.promptGrid}>
                   {DEFAULT_PROMPTS.map((prompt, index) => (
-                    <motion.a
+                    <a
                       key={prompt.title}
                       href={prompt.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="motion-card orbit-card"
+                      className="motion-card"
                       style={styles.promptCard}
-                      initial={{ opacity: 0, rotateY: index % 2 === 0 ? -90 : 90, y: 14 }}
-                      whileInView={{ opacity: 1, rotateY: 0, y: 0 }}
-                      viewport={{ once: true, amount: 0.15 }}
-                      transition={{ ...SPRING_SPIN, delay: 0.05 + index * 0.05 }}
-                      whileHover={{ y: -4, rotateY: 6 }}
                     >
                       <KineticText text={prompt.title} as="h3" mode="decode" delay={index * 0.04} style={styles.promptTitle} />
                       <KineticText text={prompt.description} as="p" mode="words" delay={0.06 + index * 0.03} style={styles.promptDesc} />
                       <span style={styles.promptLink}>View Gist →</span>
-                    </motion.a>
+                    </a>
                   ))}
                 </div>
-              </motion.section>
+              </section>
             </main>
 
             <footer style={styles.footer}>

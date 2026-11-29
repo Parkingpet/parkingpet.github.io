@@ -7,17 +7,12 @@ export default function Experience() {
   return (
     <div style={styles.container}>
       <KineticText text="Professional Experience" as="h2" mode="decode" style={styles.title} />
-      <div className="spin-stage" style={styles.timeline}>
-        {resumeData.experience.map((job, index) => (
-          <motion.article
+      <div style={styles.timeline}>
+        {resumeData.experience.map((job) => (
+          <article
             key={`${job.company}-${job.date}`}
-            className="motion-card orbit-card"
+            className="motion-card"
             style={styles.job}
-            initial={{ opacity: 0, rotateX: -35, rotateY: index % 2 === 0 ? -18 : 18, y: 16 }}
-            whileInView={{ opacity: 1, rotateX: 0, rotateY: 0, y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ ...SPRING_SPIN, delay: Math.min(index * 0.04, 0.25) }}
-            whileHover={{ y: -3, rotateY: 3 }}
           >
             <div style={styles.jobHeader}>
               <div>
@@ -33,7 +28,7 @@ export default function Experience() {
                 </li>
               ))}
             </ul>
-          </motion.article>
+          </article>
         ))}
       </div>
     </div>
