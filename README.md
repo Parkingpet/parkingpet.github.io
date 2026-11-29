@@ -5,7 +5,7 @@
   [ HYBRID CLOUD ] · [ KUBERNETES ] · [ IAC ] · [ AI & MCP ]
 ```
 
-# Mustafa “Moose” McLinn — Systems Engineer & Infrastructure Architect
+##### Mustafa “Moose” McLinn — Systems Engineer & Infrastructure Architect
 
 **Oakland / San Francisco, CA** · [Live Portfolio](https://parkingpet.github.io/) · [DevOps Toolkit](https://parkingpet.github.io/#tools) · [Prompts](https://parkingpet.github.io/prompts) · [LinkedIn](https://www.linkedin.com/in/mustafa-mclinn-a55a9a9) · [Resume PDF](https://parkingpet.github.io/Mustafa_McLinn_Resume_2025.pdf) · [mustafa.mclinn@outlook.com](mailto:mustafa.mclinn@outlook.com)
 
