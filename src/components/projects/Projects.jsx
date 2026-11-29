@@ -62,7 +62,7 @@ const styles = {
   },
   grid: {
     display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
+    gridTemplateColumns: '1fr',
     gap: '12px',
     marginTop: '10px'
   },
