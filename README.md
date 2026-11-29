@@ -1,11 +1,19 @@
 ```text
-███╗   ███╗██╗   ██╗███████╗████████╗ █████╗ ███████╗ █████╗      ███╗   ███╗ ██████╗██╗     ██╗███╗   ██╗███╗   ██╗
-████╗ ████║██║   ██║██╔════╝╚══██╔══╝██╔══██╗██╔════╝██╔══██╗     ████╗ ████║██╔════╝██║     ██║████╗  ██║████╗  ██║
-██╔████╔██║██║   ██║███████╗   ██║   ███████║█████╗  ███████║     ██╔████╔██║██║     ██║     ██║██╔██╗ ██║██╔██╗ ██║
-██║╚██╔╝██║██║   ██║╚════██║   ██║   ██╔══██║██╔══╝  ██╔══██║     ██║╚██╔╝██║██║     ██║     ██║██║╚██╗██║██║╚██╗██║
-██║ ╚═╝ ██║╚██████╔╝███████║   ██║   ██║  ██║██║     ██║  ██║     ██║ ╚═╝ ██║╚██████╗███████╗██║██║ ╚████║██║ ╚████║
-╚═╝     ╚═╝ ╚═════╝ ╚══════╝   ╚═╝   ╚═╝  ╚═╝╚═╝     ╚═╝  ╚═╝     ╚═╝     ╚═╝ ╚═════╝╚══════╝╚═╝╚═╝  ╚═══╝╚═╝  ╚═══╝
-                  [ HYBRID CLOUD ] === [ KUBERNETES ] === [ IAC / AUTOMATION ] === [ AI & MCP ]
+        ███╗   ███╗██╗   ██╗███████╗████████╗ █████╗ ███████╗ █████╗
+        ████╗ ████║██║   ██║██╔════╝╚══██╔══╝██╔══██╗██╔════╝██╔══██╗
+        ██╔████╔██║██║   ██║███████╗   ██║   ███████║█████╗  ███████║
+        ██║╚██╔╝██║██║   ██║╚════██║   ██║   ██╔══██║██╔══╝  ██╔══██║
+        ██║ ╚═╝ ██║╚██████╔╝███████║   ██║   ██║  ██║██║     ██║  ██║
+        ╚═╝     ╚═╝ ╚═════╝ ╚══════╝   ╚═╝   ╚═╝  ╚═╝╚═╝     ╚═╝  ╚═╝
+
+             ███╗   ███╗ ██████╗██╗     ██╗███╗   ██╗███╗   ██╗
+             ████╗ ████║██╔════╝██║     ██║████╗  ██║████╗  ██║
+             ██╔████╔██║██║     ██║     ██║██╔██╗ ██║██╔██╗ ██║
+             ██║╚██╔╝██║██║     ██║     ██║██║╚██╗██║██║╚██╗██║
+             ██║ ╚═╝ ██║╚██████╗███████╗██║██║ ╚████║██║ ╚████║
+             ╚═╝     ╚═╝ ╚═════╝╚══════╝╚═╝╚═╝  ╚═══╝╚═╝  ╚═══╝
+
+     [ HYBRID CLOUD ] === [ KUBERNETES ] === [ IAC ] === [ AI & MCP ]
 ```
 
 # Mustafa “Moose” McLinn — Systems Engineer & Infrastructure Architect
@@ -34,11 +42,11 @@ Infrastructure architect and independent consultant with 25+ years of experience
 
 | Section | Live Route | Source | Highlights |
 | :--- | :--- | :--- | :--- |
-| **Hero & Telemetry** | [`/`](https://parkingpet.github.io/) | [Header.jsx](src/components/header/Header.jsx) · [MotionSystem.jsx](src/components/motion/MotionSystem.jsx) | ASCII glitch hero, `layoutId` nav pills, SVG telemetry flow, motion toggle |
+| **Hero & Motion** | [`/`](https://parkingpet.github.io/) | [Header.jsx](src/components/header/Header.jsx) · [MotionSystem.jsx](src/components/motion/MotionSystem.jsx) | Encrypted-to-decrypted ASCII hero, `layoutId` nav pills, 3D spinning panels, motion toggle |
 | **Summary & Skills** | [`/#summary`](https://parkingpet.github.io/#summary) · [`/#skills`](https://parkingpet.github.io/#skills) | [Summary.jsx](src/components/summary/Summary.jsx) · [Skills.jsx](src/components/skills/Skills.jsx) | Executive profile, 20 core competencies, categorized technical grid |
 | **Projects & Clients** | [`/#projects`](https://parkingpet.github.io/#projects) · [`/#clients`](https://parkingpet.github.io/#clients) | [Projects.jsx](src/components/projects/Projects.jsx) · [Clients.jsx](src/components/clients/Clients.jsx) | Engineering tracks and alphabetical client engagement directory |
 | **Experience & Edu** | [`/#experience`](https://parkingpet.github.io/#experience) · [`/#education`](https://parkingpet.github.io/#education) | [Experience.jsx](src/components/experience/Experience.jsx) · [Education.jsx](src/components/education/Education.jsx) | Career timeline across enterprise, cloud, healthcare, and consulting |
-| **DevOps Toolkit** | [`/#tools`](https://parkingpet.github.io/#tools) | [Tools.jsx](src/components/tools/Tools.jsx) | 17 interactive browser-based DevOps, encoding, network, and CLI utilities |
+| **DevOps Toolkit** | [`/#tools`](https://parkingpet.github.io/#tools) | [Tools.jsx](src/components/tools/Tools.jsx) | 17 interactive utilities with orbital radar/waveform workbench graphic & 3D tab flips |
 | **MCP & Prompts** | [`/#mcp-servers`](https://parkingpet.github.io/#mcp-servers) · [`/prompts`](https://parkingpet.github.io/prompts) | [MCPServers.jsx](src/components/mcp/MCPServers.jsx) · [Prompts.jsx](src/Prompts.jsx) | Expandable MCP directory, agent skills links, and local DevOps prompt vault |
 
 ## Projects
