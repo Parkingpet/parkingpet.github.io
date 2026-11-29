@@ -489,36 +489,12 @@ pre[class] {
   animation: orbitCCW 8s linear infinite;
 }
 
-@keyframes footerTileDrift {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.footer-tile-track {
-  animation: footerTileDrift 46s linear infinite;
-  will-change: transform;
-}
-
-.footer-tile-track:hover {
-  animation-play-state: paused;
-}
-
-.footer-tile:hover {
-  border-color: rgba(239, 68, 68, 0.65) !important;
-  box-shadow: 0 0 18px rgba(239, 68, 68, 0.24) !important;
-}
-
 [data-motion="paused"] #top pre,
 [data-motion="paused"] #top .ascii,
 [data-motion="paused"] .telemetry-path-animated,
 [data-motion="paused"] .telemetry-pulse-ring,
 [data-motion="paused"] .devtools-orbit-cw,
 [data-motion="paused"] .devtools-orbit-ccw,
-[data-motion="paused"] .footer-tile-track,
 [data-motion="paused"] .ambient-grid,
 [data-motion="paused"] .ambient-scanline {
   animation-play-state: paused !important;

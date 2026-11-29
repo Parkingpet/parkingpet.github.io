@@ -1,91 +1,158 @@
-import React from 'react';
-import { motion } from 'motion/react';
-import { EASE_SMOOTH } from '../motion/MotionSystem';
+import React, { useEffect, useState } from 'react';
 
-const footerTags = [
-  'Systems Engineer',
-  'DevOps',
-  'Infrastructure Automation',
-  'Cloud Hybrid Operations',
-  'AWS',
-  'Docker',
-  'Kubernetes',
-  'Python',
-  'Linux',
-  'UI-SDK & Motion'
-];
+function getWebGLInfo() {
+  try {
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+    if (!gl) return { vendor: 'Unavailable', renderer: 'Unavailable' };
+    const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
+    if (debugInfo) {
+      return {
+        vendor: gl.getParameter(debugInfo.UNMASKED_VENDOR_WEBGL) || 'Unknown',
+        renderer: gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL) || 'Unknown'
+      };
+    }
+    return {
+      vendor: gl.getParameter(gl.VENDOR) || 'Unknown',
+      renderer: gl.getParameter(gl.RENDERER) || 'Unknown'
+    };
+  } catch {
+    return { vendor: 'Unavailable', renderer: 'Unavailable' };
+  }
+}
+
+function collectBrowserInfo() {
+  if (typeof window === 'undefined' || typeof navigator === 'undefined') return [];
+
+  const nav = navigator;
+  const scr = window.screen;
+  const conn = nav.connection || nav.mozConnection || nav.webkitConnection;
+  const uaData = nav.userAgentData;
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Unknown';
+  const offsetMin = -new Date().getTimezoneOffset();
+  const offsetSign = offsetMin >= 0 ? '+' : '-';
+  const offsetHrs = String(Math.floor(Math.abs(offsetMin) / 60)).padStart(2, '0');
+  const offsetRem = String(Math.abs(offsetMin) % 60).padStart(2, '0');
+  const glInfo = getWebGLInfo();
+
+  const brands = uaData?.brands?.length
+    ? uaData.brands.map((b) => `${b.brand} ${b.version}`).join(', ')
+    : null;
+
+  const colorScheme = window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'reduce' : 'no-preference';
+  const gamut = window.matchMedia?.('(color-gamut: p3)').matches
+    ? 'P3'
+    : window.matchMedia?.('(color-gamut: srgb)').matches
+      ? 'sRGB'
+      : 'standard';
+  const pointerType = window.matchMedia?.('(pointer: fine)').matches
+    ? 'fine'
+    : window.matchMedia?.('(pointer: coarse)').matches
+      ? 'coarse'
+      : 'none';
+
+  const networkParts = [];
+  if (conn?.effectiveType) networkParts.push(conn.effectiveType.toUpperCase());
+  if (typeof conn?.downlink === 'number') networkParts.push(`${conn.downlink} Mbps`);
+  if (typeof conn?.rtt === 'number') networkParts.push(`${conn.rtt}ms RTT`);
+  if (conn?.saveData) networkParts.push('Save-Data');
+
+  const capabilities = [
+    nav.cookieEnabled ? 'Cookies' : null,
+    typeof WebAssembly === 'object' ? 'WASM' : null,
+    'serviceWorker' in nav ? 'SW' : null,
+    'indexedDB' in window ? 'IDB' : null,
+    'clipboard' in nav ? 'Clipboard' : null,
+    nav.pdfViewerEnabled ? 'PDF' : null,
+    'share' in nav ? 'WebShare' : null
+  ].filter(Boolean);
+
+  return [
+    { label: 'UA', value: nav.userAgent },
+    brands ? { label: 'Brands', value: brands } : null,
+    { label: 'Platform', value: uaData?.platform || nav.platform || 'Unknown' },
+    { label: 'Mobile', value: uaData ? String(uaData.mobile) : /Mobi|Android/i.test(nav.userAgent) ? 'true' : 'false' },
+    { label: 'Viewport', value: `${window.innerWidth}×${window.innerHeight} @${window.devicePixelRatio || 1}x` },
+    { label: 'Screen', value: `${scr.width}×${scr.height} (avail ${scr.availWidth}×${scr.availHeight}, ${scr.colorDepth}-bit, ${gamut})` },
+    { label: 'Orientation', value: scr.orientation?.type || (window.innerWidth >= window.innerHeight ? 'landscape' : 'portrait') },
+    { label: 'CPU / RAM', value: `${nav.hardwareConcurrency || '?'} cores / ${nav.deviceMemory ? `${nav.deviceMemory} GB` : 'n/a'}` },
+    { label: 'Input', value: `pointer:${pointerType}, touchPoints:${nav.maxTouchPoints ?? 0}` },
+    { label: 'GPU', value: `${glInfo.renderer} (${glInfo.vendor})` },
+    { label: 'Locale', value: `${nav.language || 'Unknown'}${nav.languages?.length > 1 ? ` [${nav.languages.join(', ')}]` : ''}` },
+    { label: 'Timezone', value: `${tz} (UTC${offsetSign}${offsetHrs}:${offsetRem})` },
+    { label: 'Network', value: `${nav.onLine ? 'Online' : 'Offline'}${networkParts.length ? ` · ${networkParts.join(' · ')}` : ''}` },
+    { label: 'Prefs', value: `scheme:${colorScheme}, motion:${reducedMotion}, dnt:${nav.doNotTrack || 'unset'}` },
+    { label: 'Capabilities', value: capabilities.join(', ') || 'Standard' },
+    { label: 'Connection', value: `${window.location.protocol.replace(':', '').toUpperCase()} · ref:${document.referrer || 'direct'}` }
+  ].filter(Boolean);
+}
 
 export default function Footer() {
-  const marqueeItems = [...footerTags, ...footerTags];
+  const [info, setInfo] = useState(() => collectBrowserInfo());
+
+  useEffect(() => {
+    const refresh = () => setInfo(collectBrowserInfo());
+    window.addEventListener('resize', refresh);
+    window.addEventListener('online', refresh);
+    window.addEventListener('offline', refresh);
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    conn?.addEventListener?.('change', refresh);
+
+    return () => {
+      window.removeEventListener('resize', refresh);
+      window.removeEventListener('online', refresh);
+      window.removeEventListener('offline', refresh);
+      conn?.removeEventListener?.('change', refresh);
+    };
+  }, []);
 
   return (
-    <motion.footer
-      style={styles.container}
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.4, ease: EASE_SMOOTH }}
-    >
-      <div style={styles.viewport} aria-label="Core specialties">
-        <div className="footer-tile-track" style={styles.track}>
-          {marqueeItems.map((tag, index) => (
-            <motion.span
-              key={`${tag}-${index}`}
-              className="footer-tile"
-              style={styles.tile}
-              whileHover={{ y: -2, scale: 1.04 }}
-              aria-hidden={index >= footerTags.length ? 'true' : undefined}
-            >
-              {tag}
-            </motion.span>
-          ))}
-        </div>
+    <footer style={styles.container} aria-label="Connected browser diagnostics">
+      <div style={styles.heading}>CLIENT ENVIRONMENT TELEMETRY</div>
+      <div className="tabular-nums" style={styles.readout}>
+        {info.map((item, idx) => (
+          <span key={item.label} style={styles.entry}>
+            <span style={styles.key}>{item.label}:</span> {item.value}
+            {idx < info.length - 1 ? <span style={styles.sep} aria-hidden="true"> · </span> : null}
+          </span>
+        ))}
       </div>
-    </motion.footer>
+    </footer>
   );
 }
 
 const styles = {
   container: {
-    background: 'linear-gradient(180deg, rgba(12, 19, 36, 0.85), rgba(6, 10, 20, 0.94))',
-    border: '1px solid rgba(56, 189, 248, 0.2)',
-    borderRadius: '14px',
-    padding: '16px 12px',
-    marginTop: '14px',
-    backdropFilter: 'blur(12px)',
-    WebkitBackdropFilter: 'blur(12px)',
-    boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.06)',
-    overflow: 'hidden'
-  },
-  viewport: {
-    width: '100%',
-    overflow: 'hidden',
-    maskImage: 'linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)',
-    WebkitMaskImage: 'linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)'
-  },
-  track: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '10px',
-    width: 'max-content',
-    padding: '4px 0'
-  },
-  tile: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    flexShrink: 0,
-    background: 'linear-gradient(135deg, rgba(12, 24, 44, 0.92), rgba(20, 14, 34, 0.88))',
-    color: '#9fe9ff',
-    border: '1px solid rgba(56, 189, 248, 0.28)',
-    borderRadius: '8px',
-    padding: '8px 14px',
-    fontSize: '11.5px',
-    fontWeight: 600,
-    letterSpacing: '0.05em',
-    textTransform: 'uppercase',
+    marginTop: '18px',
+    padding: '10px 12px',
+    borderTop: '1px solid rgba(56, 189, 248, 0.14)',
+    background: 'rgba(6, 10, 20, 0.65)',
+    borderRadius: '10px',
     fontFamily: 'var(--font-mono)',
-    boxShadow: 'inset 0 -6px 16px rgba(0, 0, 0, 0.35), 0 4px 14px rgba(2, 6, 23, 0.35)',
-    whiteSpace: 'nowrap',
-    cursor: 'default'
+    color: '#64748b'
+  },
+  heading: {
+    fontSize: '9px',
+    letterSpacing: '0.12em',
+    color: '#475569',
+    marginBottom: '5px',
+    fontWeight: 700
+  },
+  readout: {
+    fontSize: '9.5px',
+    lineHeight: 1.55,
+    wordBreak: 'break-word'
+  },
+  entry: {
+    display: 'inline'
+  },
+  key: {
+    color: '#7dd3fc',
+    opacity: 0.78,
+    fontWeight: 600
+  },
+  sep: {
+    color: '#334155'
   }
 };
