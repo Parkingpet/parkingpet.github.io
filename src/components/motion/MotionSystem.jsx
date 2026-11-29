@@ -201,15 +201,24 @@ export function MotionBackdrop({ motionPaused = false }) {
       frameId = requestAnimationFrame(tick);
     }
 
+    let fadeTimer = 0;
     const handlePointerMove = (e) => {
       if (motionPaused || prefersReduced || !glowRef.current) return;
-      glowRef.current.style.transform = `translate3d(${e.clientX - 240}px, ${e.clientY - 240}px, 0)`;
+      glowRef.current.style.transform = `translate3d(${e.clientX - 320}px, ${e.clientY - 320}px, 0)`;
+      glowRef.current.style.opacity = '1';
+      clearTimeout(fadeTimer);
+      fadeTimer = setTimeout(() => {
+        if (glowRef.current) {
+          glowRef.current.style.opacity = '0.35';
+        }
+      }, 320);
     };
 
     window.addEventListener('resize', resize);
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
     return () => {
       cancelAnimationFrame(frameId);
+      clearTimeout(fadeTimer);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', handlePointerMove);
     };
@@ -383,14 +392,15 @@ const backdropStyles = {
     position: 'fixed',
     top: 0,
     left: 0,
-    width: '480px',
-    height: '480px',
+    width: '640px',
+    height: '640px',
     borderRadius: '50%',
-    background: 'radial-gradient(circle, rgba(56, 189, 248, 0.11) 0%, rgba(139, 92, 246, 0.05) 40%, transparent 70%)',
+    background: 'radial-gradient(circle, rgba(239, 68, 68, 0.34) 0%, rgba(220, 38, 38, 0.16) 36%, rgba(153, 27, 27, 0.05) 58%, transparent 74%)',
     pointerEvents: 'none',
     zIndex: 0,
+    opacity: 0,
     transform: 'translate3d(-999px, -999px, 0)',
-    transition: 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)'
+    transition: 'transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease'
   }
 };
 

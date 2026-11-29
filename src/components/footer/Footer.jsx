@@ -16,6 +16,8 @@ const footerTags = [
 ];
 
 export default function Footer() {
+  const marqueeItems = [...footerTags, ...footerTags];
+
   return (
     <motion.footer
       style={styles.container}
@@ -24,17 +26,15 @@ export default function Footer() {
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.4, ease: EASE_SMOOTH }}
     >
-      <div style={styles.content}>
-        <div style={styles.tagRow}>
-          {footerTags.map((tag, index) => (
+      <div style={styles.viewport} aria-label="Core specialties">
+        <div className="footer-tile-track" style={styles.track}>
+          {marqueeItems.map((tag, index) => (
             <motion.span
-              key={tag}
-              style={styles.tag}
-              initial={{ opacity: 0, y: 6 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.26, delay: index * 0.03, ease: EASE_SMOOTH }}
-              whileHover={{ y: -2, borderColor: 'rgba(0, 217, 255, 0.6)' }}
+              key={`${tag}-${index}`}
+              className="footer-tile"
+              style={styles.tile}
+              whileHover={{ y: -2, scale: 1.04 }}
+              aria-hidden={index >= footerTags.length ? 'true' : undefined}
             >
               {tag}
             </motion.span>
@@ -50,37 +50,42 @@ const styles = {
     background: 'linear-gradient(180deg, rgba(12, 19, 36, 0.85), rgba(6, 10, 20, 0.94))',
     border: '1px solid rgba(56, 189, 248, 0.2)',
     borderRadius: '14px',
-    padding: '16px 18px',
+    padding: '16px 12px',
     marginTop: '14px',
     backdropFilter: 'blur(12px)',
     WebkitBackdropFilter: 'blur(12px)',
-    boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.06)'
+    boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.06)',
+    overflow: 'hidden'
   },
-  content: {
+  viewport: {
+    width: '100%',
+    overflow: 'hidden',
+    maskImage: 'linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)',
+    WebkitMaskImage: 'linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)'
+  },
+  track: {
     display: 'flex',
-    justifyContent: 'center',
     alignItems: 'center',
-    flexWrap: 'wrap'
+    gap: '10px',
+    width: 'max-content',
+    padding: '4px 0'
   },
-  tagRow: {
-    display: 'flex',
-    justifyContent: 'center',
+  tile: {
+    display: 'inline-flex',
     alignItems: 'center',
-    flexWrap: 'wrap',
-    gap: '8px'
-  },
-  tag: {
-    display: 'inline-block',
-    background: 'rgba(8, 20, 36, 0.85)',
+    flexShrink: 0,
+    background: 'linear-gradient(135deg, rgba(12, 24, 44, 0.92), rgba(20, 14, 34, 0.88))',
     color: '#9fe9ff',
-    border: '1px solid rgba(56, 189, 248, 0.22)',
-    borderRadius: '7px',
-    padding: '6px 10px',
-    fontSize: '11px',
+    border: '1px solid rgba(56, 189, 248, 0.28)',
+    borderRadius: '8px',
+    padding: '8px 14px',
+    fontSize: '11.5px',
     fontWeight: 600,
     letterSpacing: '0.05em',
     textTransform: 'uppercase',
     fontFamily: 'var(--font-mono)',
-    boxShadow: 'inset 0 -6px 16px rgba(0, 0, 0, 0.35)'
+    boxShadow: 'inset 0 -6px 16px rgba(0, 0, 0, 0.35), 0 4px 14px rgba(2, 6, 23, 0.35)',
+    whiteSpace: 'nowrap',
+    cursor: 'default'
   }
 };
