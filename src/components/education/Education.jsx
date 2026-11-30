@@ -7,7 +7,6 @@ export default function Education() {
   return (
     <div style={styles.container}>
       <div style={styles.headerRow}>
-        <span style={styles.badge} translate="no">EDU</span>
         <KineticText text="Education" as="h2" mode="decode" style={styles.title} />
       </div>
       <div style={styles.educationList}>
