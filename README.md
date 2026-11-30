@@ -136,13 +136,15 @@ Tracked in [skills-lock.json](skills-lock.json) · Catalogs: [skills.sh](https:/
 | [`web-design-guidelines`](.agents/skills/web-design-guidelines/SKILL.md) | `vercel-labs/agent-skills` | Vercel Web Interface Guidelines (focus states, reduced motion, contrast, typography) |
 | [`remotion-best-practices`](.agents/skills/remotion-best-practices/SKILL.md) | `remotion-dev/skills` | Motion graphics choreography, timing, and React animation patterns |
 
-### MCP Server Directory
+### MCP Server Directory (12 Verified Servers)
 
-| Server | Category | Setup / Command |
+| Server | Category | Repository |
 | :--- | :--- | :--- |
-| **Microsoft Learn** · **Playwright** · **Git Ref** · **GitHub** | Publisher Guides | [MS Docs](https://github.com/MicrosoftDocs/mcp) · [Playwright](https://github.com/microsoft/playwright-mcp) · [Git](https://github.com/modelcontextprotocol/servers/tree/main/src/git) · [GitHub](https://github.com/github/github-mcp-server) |
-| **AWS Docs** · **Docker** · **Kubernetes** | Cloud & Containers | `uvx awslabs.aws-documentation-mcp-server@latest` · `docker-mcp-server` · `kubernetes-mcp-server` |
-| **Terraform** · **Ansible** · **Prometheus** · **PostgreSQL** | IaC, Ops & Data | `uvx terraform-mcp-server@latest` · `ansible-mcp-server` · `prometheus-mcp-server` · `postgresql-mcp-server` |
+| **Microsoft Learn** · **Context7 (Upstash)** | Documentation | [MicrosoftDocs/mcp](https://github.com/MicrosoftDocs/mcp) · [upstash/context7](https://github.com/upstash/context7) |
+| **Playwright MCP** · **GitHub** · **MCP Git Ref** | Testing & Git | [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) · [github/github-mcp-server](https://github.com/github/github-mcp-server) · [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers/tree/main/src/git) |
+| **AWS Labs MCP** · **Cloudflare MCP** | Cloud & Edge | [awslabs/mcp](https://github.com/awslabs/mcp) · [cloudflare/mcp-server-cloudflare](https://github.com/cloudflare/mcp-server-cloudflare) |
+| **Docker MCP Gateway** · **Kubernetes** · **Terraform** | Containers & IaC | [docker/mcp-gateway](https://github.com/docker/mcp-gateway) · [containers/kubernetes-mcp-server](https://github.com/containers/kubernetes-mcp-server) · [hashicorp/terraform-mcp-server](https://github.com/hashicorp/terraform-mcp-server) |
+| **Prometheus MCP** · **PostgreSQL (CrystalDBA)** | Monitoring & DB | [pab1it0/prometheus-mcp-server](https://github.com/pab1it0/prometheus-mcp-server) · [crystaldba/postgres-mcp](https://github.com/crystaldba/postgres-mcp) |
 
 <details>
 <summary>Lab: Build a Docker MCP server with a custom skill</summary>

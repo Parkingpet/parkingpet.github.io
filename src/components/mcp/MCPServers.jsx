@@ -3,64 +3,90 @@ import { AnimatePresence, motion } from 'motion/react';
 import { EASE_SMOOTH, KineticText, SPRING_SPIN } from '../motion/MotionSystem';
 
 const mcpServers = [
-  {"name":"Microsoft Learn","description":"Search Microsoft documentation and retrieve code samples.","category":"Documentation","url":"https://github.com/MicrosoftDocs/mcp"},
-  {"name":"Playwright MCP","description":"Inspect a browser page and test web interactions.","category":"Browser testing","url":"https://github.com/microsoft/playwright-mcp"},
-  {"name":"MCP Git reference server","description":"Inspect local repository history and diffs.","category":"Version control","url":"https://github.com/modelcontextprotocol/servers/tree/main/src/git"},
   {
-    name: "AWS Documentation MCP",
-    description: "Access AWS service documentation and best practices",
-    command: "uvx awslabs.aws-documentation-mcp-server@latest",
-    category: "Cloud Services",
-    status: "Active"
+    name: "Microsoft Learn MCP",
+    description: "Search official Microsoft documentation and retrieve verified code samples.",
+    category: "Documentation",
+    url: "https://github.com/MicrosoftDocs/mcp",
+    status: "Verified"
+  },
+  {
+    name: "Playwright MCP",
+    description: "Inspect live browser pages, accessibility trees, and automate web testing.",
+    category: "Browser Testing",
+    url: "https://github.com/microsoft/playwright-mcp",
+    status: "Verified"
   },
   {
     name: "GitHub MCP Server",
-    description: "Interact with GitHub repositories, issues, and pull requests",
-    url: "https://github.com/github/github-mcp-server",
+    description: "Manage GitHub repositories, issues, pull requests, and workflows.",
     category: "Version Control",
-    status: "Active"
+    url: "https://github.com/github/github-mcp-server",
+    status: "Verified"
   },
   {
-    name: "Docker MCP Server",
-    description: "Manage Docker containers, images, and compose files",
-    command: "uvx docker-mcp-server@latest",
+    name: "MCP Git Reference Server",
+    description: "Inspect local Git repository history, diffs, branches, and commits.",
+    category: "Version Control",
+    url: "https://github.com/modelcontextprotocol/servers/tree/main/src/git",
+    status: "Verified"
+  },
+  {
+    name: "AWS Labs MCP Servers",
+    description: "Official AWS MCP suite for AWS documentation, CDK, ECS, EKS, and cloud ops.",
+    command: "uvx awslabs.aws-documentation-mcp-server@latest",
+    url: "https://github.com/awslabs/mcp",
+    category: "Cloud Services",
+    status: "Verified"
+  },
+  {
+    name: "Docker MCP Gateway",
+    description: "Official Docker gateway and catalog for running containerized MCP servers securely.",
+    url: "https://github.com/docker/mcp-gateway",
     category: "Containerization",
-    status: "Active"
+    status: "Verified"
   },
   {
     name: "Kubernetes MCP Server",
-    description: "Deploy and manage Kubernetes clusters and resources",
-    command: "uvx kubernetes-mcp-server@latest",
+    description: "Inspect pods, deployments, logs, and manage Kubernetes/OpenShift clusters.",
+    url: "https://github.com/containers/kubernetes-mcp-server",
     category: "Orchestration",
-    status: "Active"
+    status: "Verified"
   },
   {
-    name: "Terraform MCP Server",
-    description: "Infrastructure as Code management and deployment",
-    command: "uvx terraform-mcp-server@latest",
+    name: "HashiCorp Terraform MCP",
+    description: "Official HashiCorp MCP server for Terraform Registry providers, modules, and IaC.",
+    url: "https://github.com/hashicorp/terraform-mcp-server",
     category: "Infrastructure",
-    status: "Active"
+    status: "Verified"
   },
   {
-    name: "Ansible MCP Server",
-    description: "Configuration management and automation playbooks",
-    command: "uvx ansible-mcp-server@latest",
-    category: "Automation",
-    status: "Active"
+    name: "Cloudflare MCP Server",
+    description: "Manage Cloudflare Workers, KV, R2, D1, DNS, and edge observability.",
+    url: "https://github.com/cloudflare/mcp-server-cloudflare",
+    category: "Edge & Cloud",
+    status: "Verified"
+  },
+  {
+    name: "Context7 MCP (Upstash)",
+    description: "Fetch up-to-date, version-specific documentation and code examples for libraries.",
+    url: "https://github.com/upstash/context7",
+    category: "Documentation",
+    status: "Verified"
   },
   {
     name: "Prometheus MCP Server",
-    description: "Monitoring, alerting, and metrics collection",
-    command: "uvx prometheus-mcp-server@latest",
+    description: "Query PromQL metrics, inspect alert rules, and analyze observability targets.",
+    url: "https://github.com/pab1it0/prometheus-mcp-server",
     category: "Monitoring",
-    status: "Active"
+    status: "Verified"
   },
   {
-    name: "PostgreSQL MCP Server",
-    description: "Database management and query execution",
-    command: "uvx postgresql-mcp-server@latest",
+    name: "PostgreSQL MCP (CrystalDBA)",
+    description: "Schema inspection, safe SQL execution, index tuning, and database health checks.",
+    url: "https://github.com/crystaldba/postgres-mcp",
     category: "Database",
-    status: "Active"
+    status: "Verified"
   }
 ];
 
@@ -125,17 +151,24 @@ export default function MCPServers() {
                   <div style={styles.serverCategory}><span style={styles.categoryBadge}>{server.category}</span></div>
                   <div style={styles.serverDescription}>{server.description}</div>
                   
-                  {server.url ? <a href={server.url} target="_blank" rel="noopener noreferrer" style={styles.link}>Publisher documentation</a> : <div style={styles.commandSection}>
-                    <div style={styles.commandLabel}><span style={styles.cmdBadge}>CMD</span> Installation Command:</div>
-                    <div style={styles.commandText}>{server.command}</div>
-                  </div>}
+                  {server.command && (
+                    <div style={styles.commandSection}>
+                      <div style={styles.commandLabel}><span style={styles.cmdBadge}>CMD</span> Install / Run:</div>
+                      <div style={styles.commandText}>{server.command}</div>
+                    </div>
+                  )}
+                  {server.url && (
+                    <a href={server.url} target="_blank" rel="noopener noreferrer" style={styles.link}>
+                      Official Repository →
+                    </a>
+                  )}
                 </motion.div>
               ))}
             </div>
             
             <div style={styles.footer}>
               <div style={styles.footerText}>
-                <a style={styles.link} href="https://github.com/Parkingpet/parkingpet.github.io#build-a-docker-mcp-server-with-a-custom-skill">Build a Docker MCP server with a custom skill</a> · <a style={styles.link} href="https://skills.sh/vercel-labs/ui">Vercel ui-sdk</a> · <a style={styles.link} href="https://skills.sh/vercel-labs/agent-skills">Vercel Web Design Guidelines</a> · <a style={styles.link} href="https://skills.sh/remotion-dev/skills">Remotion Best Practices</a> · <a style={styles.link} href="https://github.com/openai/skills">OpenAI skills</a> · <a style={styles.link} href="https://github.com/anthropics/skills">Anthropic skills</a>
+                <a style={styles.link} href="https://github.com/Parkingpet/parkingpet.github.io#mcp-servers--agent-skills" target="_blank" rel="noopener noreferrer">Docker MCP Lab</a> · <a style={styles.link} href="https://github.com/vercel-labs/ui" target="_blank" rel="noopener noreferrer">Vercel ui-sdk</a> · <a style={styles.link} href="https://github.com/vercel-labs/agent-skills" target="_blank" rel="noopener noreferrer">Vercel Agent Skills</a> · <a style={styles.link} href="https://github.com/remotion-dev/skills" target="_blank" rel="noopener noreferrer">Remotion Skills</a> · <a style={styles.link} href="https://github.com/openai/skills" target="_blank" rel="noopener noreferrer">OpenAI Skills</a> · <a style={styles.link} href="https://github.com/anthropics/skills" target="_blank" rel="noopener noreferrer">Anthropic Skills</a>
               </div>
             </div>
           </motion.div>
