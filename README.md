@@ -1,10 +1,7 @@
 ```text
-         ╲  ╱        ╲  ╱
-        ╲ ╲╱ ╱      ╲ ╲╱ ╱
-         ╲  ╱────────╲  ╱
-           ╱  ◉    ◉  ╲
-           │    ▾▾    │     parkingpet // systems & cloud
-            ╲________╱
+█▀▀▄ █▀▀ ▄▀▀ █  █ █▄ ▄█ █▀▀   █▀▀▄ █▀▀ █▀▀▄ ▄▀▀▄
+█▄▄▀ █▀▀  ▀▄ █  █ █ ▀ █ █▀▀   █▄▄▀ █▀▀ █▄▄▀ █  █
+▀  ▀ ▀▀▀ ▀▀  ▀▄▄▀ ▀   ▀ ▀▀▀   ▀  ▀ ▀▀▀ ▀    ▀▄▄▀
 ```
 
 ##### Mustafa “Moose” McLinn — Systems Engineer & Infrastructure Architect
