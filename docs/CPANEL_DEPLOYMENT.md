@@ -20,8 +20,8 @@ This creates a `dist/` folder with your compiled React app.
 2. Go to File Manager
 3. Navigate to your public_html folder
 4. Upload the contents of the `dist/` folder
-5. Upload the `api/` folder
-6. Upload `.htaccess` file
+5. Upload the `config/api/` folder as `api/`
+6. Upload `config/.htaccess` file (rename to `.htaccess` on the server)
 
 #### Option B: Using SSH
 ```bash
@@ -33,8 +33,8 @@ cd public_html
 
 # Upload files (from your local machine)
 scp -r dist/* user@your-domain.com:~/public_html/
-scp -r api/ user@your-domain.com:~/public_html/
-scp .htaccess user@your-domain.com:~/public_html/
+scp -r config/api/ user@your-domain.com:~/public_html/api/
+scp config/.htaccess user@your-domain.com:~/public_html/.htaccess
 ```
 
 ### 3. Configure Environment Variables
@@ -182,7 +182,7 @@ cat logs/rate-limits.json
 - Ensure `logs/` directory is writable
 
 ### CORS Errors
-- Update `CORS` headers in `api/config.php`
+- Update `CORS` headers in `config/api/config.php`
 - Add your domain to allowed origins
 
 ## Updating Your Site

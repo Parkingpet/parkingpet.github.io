@@ -1,8 +1,10 @@
 ```text
-█▄ ▄█ █  █ ▄▀▀▀ ▀█▀ ▄▀▄ █▀▀ ▄▀▄   █▄ ▄█ ▄▀▀ █   █ █▄ █ █▄ █
-█ ▀ █ █  █  ▀▀▄  █  █▄█ █▀▀ █▄█   █ ▀ █ █   █   █ █ ▀█ █ ▀█
-▀   ▀ ▀▄▄▀ ▀▀▀   ▀  ▀ ▀ ▀   ▀ ▀   ▀   ▀ ▀▄▄ ▀▀▀ ▀ ▀  ▀ ▀  ▀
-  [ HYBRID CLOUD ] · [ KUBERNETES ] · [ IAC ] · [ AI & MCP ]
+  ╭───────────────────────────────────────────────────────────╮
+  │   ╱╲ ╱╲  ╷  ╷  ╭──  ──┬──  ╱╲  ╭──  ╱╲                    │
+  │  ╱  V  ╲ │  │  ╰─╮    │   ╱──╲ ├── ╱──╲   ·  M c L I N N  │
+  │  ╵     ╵ ╰──╯  ──╯    ╵   ╵  ╵ ╵   ╵  ╵                   │
+  ╰───────────────────────────────────────────────────────────╯
+          hybrid cloud · kubernetes · iac · ai & mcp
 ```
 
 ##### Mustafa “Moose” McLinn — Systems Engineer & Infrastructure Architect
@@ -11,7 +13,7 @@
 
 ![Experience](https://img.shields.io/badge/Experience-25%2B_Years-38bdf8?style=flat-square) ![AWS](https://img.shields.io/badge/AWS-Cloud-FF9900?logo=amazon-aws&logoColor=white&style=flat-square) ![Docker](https://img.shields.io/badge/Docker-Containers-2496ED?logo=docker&logoColor=white&style=flat-square) ![Kubernetes](https://img.shields.io/badge/Kubernetes-Orchestration-326CE5?logo=kubernetes&logoColor=white&style=flat-square) ![Python](https://img.shields.io/badge/Python-Automation-3776AB?logo=python&logoColor=white&style=flat-square) ![Linux](https://img.shields.io/badge/Linux-Systems-FCC624?logo=linux&logoColor=black&style=flat-square)
 
-[![ParkingPet live portfolio preview](portfolio-preview.svg)](https://parkingpet.github.io/)
+[![ParkingPet live portfolio preview](docs/assets/portfolio-preview.svg)](https://parkingpet.github.io/)
 
 > **Jump to:** [Overview & Stack](#overview--technical-stack) · [Portfolio Map](#portfolio-map) · [Projects](#projects) · [Experience](#professional-experience) · [Clients & Education](#clients--education) · [DevOps Toolkit](#devops-toolkit) · [MCP & Skills](#mcp-servers--agent-skills) · [Local Dev](#architecture--local-development)
 
@@ -40,7 +42,7 @@ Infrastructure architect and independent consultant with 25+ years of experience
 
 ## Projects
 
-![Four project tracks connecting ParkingPet, Teckguy, RevisionFX.tech and Pleynice](project-atlas.svg)
+![Four project tracks connecting ParkingPet, Teckguy, RevisionFX.tech and Pleynice](docs/assets/project-atlas.svg)
 
 | Project | Focus | Key Engineering Work |
 | :--- | :--- | :--- |
@@ -102,7 +104,7 @@ Infrastructure architect and independent consultant with 25+ years of experience
 | **Eastside Arts Alliance** | 2019 | Endpoints, printers, Office & email | **Poor Magazine** | 2019–20 | Radio station, remote studio, NAS & streaming |
 | **Flo.Solutions** | 2024–25 | HaloPSA API & M365 Graph automation | **RevisionFX** | 2004–24 | Hardware/production labs & dev support |
 
-![Remote studio streaming signal path](studio-signal.svg)
+![Remote studio streaming signal path](docs/assets/studio-signal.svg)
 
 | Institution | Focus | Years |
 | :--- | :--- | :--- |
@@ -170,6 +172,8 @@ Verify with `$text-budget Measure café against an 8-byte budget.` → **4 code 
 
 ```text
 Push to main ──▶ GitHub Actions (Vite 8 + React + motion/react) ──▶ dist/ artifact ──▶ GitHub Pages (parkingpet.github.io)
+
+Root layout:  src/ (React UI) · public/ (static assets, robots.txt, .nojekyll) · docs/ (guides, AAR & diagrams) · config/ (cPanel/env) · tests/
 ```
 
 Requires **Node.js 24+** and **pnpm 10.23.0**:
@@ -180,4 +184,4 @@ pnpm install && pnpm dev          # Local dev server
 pnpm build && pnpm preview        # Production build check
 ```
 
-[App.jsx](src/App.jsx) · [MotionSystem.jsx](src/components/motion/MotionSystem.jsx) · [Prompts.jsx](src/Prompts.jsx) · [CORE_AUDIT_REPORT.md](CORE_AUDIT_REPORT.md) · [LICENSE](LICENSE)
+[App.jsx](src/App.jsx) · [MotionSystem.jsx](src/components/motion/MotionSystem.jsx) · [Prompts.jsx](src/Prompts.jsx) · [After Action Report](docs/AFTER_ACTION_REPORT.md) · [Audit Report](docs/CORE_AUDIT_REPORT.md) · [LICENSE](LICENSE)
