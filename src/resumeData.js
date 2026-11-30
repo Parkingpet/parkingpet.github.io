@@ -58,40 +58,46 @@ export const resumeData = {
   projects: [
     {
       company: "ParkingPet",
-      title: "Smart parking platform concept and public project site",
+      title: "Public engineering portfolio, infrastructure tools & AI/systems repositories",
       link: "https://github.com/Parkingpet",
       achievements: [
-        "Current GitHub Pages repo used for public facing presence and iteration: Parkingpet/parkingpet.github.io",
-        "Foundation oriented build intended to evolve into a platform with strong emphasis on reliability, automation, and clean deploy patterns",
-        "React-based resume site with terminal UI, DevOps tools integration, and automated CI/CD deployment",
-        "Features animated grid backgrounds, CRT effects, and integrated Base64, JSON, Hash, Regex, and Timestamp tools"
-      ]
-    },
-    {
-      company: "RevisionFX.tech",
-      title: "Technical support and development resources",
-      link: "https://github.com/endorfinized",
-      achievements: [
-        "GitHub repository for RevisionFX technical resources and support tools",
-        "Development work supporting video plugin infrastructure and customer solutions"
+        "Live portfolio & DevOps workbench (parkingpet.github.io) built with React 18, Vite 8, and motion/react — featuring a spinning digital moose loader, encrypted-to-decrypted ASCII banner, 17 client-side DevOps tools, MCP directory, and automated GitHub Pages CI/CD",
+        "Termix: Self-hosted SSH and remote desktop management environment for silo and control-plane infrastructure testing",
+        "heretic_onTAP: Training-free language model modification toolkit focused on reducing slop and sycophancy",
+        "archifyHazForked & CommunityConnect: Interactive architecture diagramming agent skill and community platform prototypes"
       ]
     },
     {
       company: "Teckguy",
-      title: "Technical consulting and IT support GitHub profile",
-      link: "https://github.com/teckguy",
+      title: "Tech Support Terminal — Online IT consulting & remote support portal",
+      link: "https://teckguy.com",
       achievements: [
-        "GitHub profile for Teckguy consulting services and technical projects",
-        "Repository collection for IT infrastructure and automation work"
+        "Interactive Tech Support Terminal web portal (teckguy.com) with integrated Stripe checkout for on-demand and tiered IT support packages",
+        "Delivers remote and direct troubleshooting for endpoints, hardware/software diagnostics, system optimization, network configuration, and VoIP/business phone systems",
+        "Structured support tiers spanning basic remote assistance through 24/7 enterprise priority management and proactive monitoring",
+        "Built-in live client diagnostics (browser, platform, timezone) and voice-assistant intake/scheduling workflows to accelerate remote triage"
+      ]
+    },
+    {
+      company: "RevisionFX.tech",
+      title: "Moose as a Service (endorfinized) — Cross-platform systems & support tooling",
+      link: "https://github.com/endorfinized",
+      achievements: [
+        "Win-Debloat-Tools: Automated Windows 10+ customization, debloating, privacy hardening, and system responsiveness scripts",
+        "drivemap: Automated macOS network drive mapper triggered on system wake for studio and workstation environments",
+        "alpine-python: Compact, production-ready Python Docker image built on Alpine Linux",
+        "archify4moose: Agent skill for turning ideas, plans, and codebases into interactive architecture diagrams"
       ]
     },
     {
       company: "Pleynice",
-      title: "Personal GitHub profile and project portfolio",
+      title: "MaaS (Moose As A Service) — AI acceleration, local voice & reverse-engineering R&D",
       link: "https://github.com/pleynice",
       achievements: [
-        "Personal GitHub account showcasing various technical projects and contributions",
-        "Repository collection demonstrating coding skills and project work"
+        "gpu-unlock: Unlocks full FP16/BF16/TF32 tensor throughput (up to 2x AI speed) on NVIDIA GeForce 20/30/40 series GPUs",
+        "VoiceStudio: Open-source, fully local ElevenLabs alternative supporting voice cloning, voice design, dubbing, transcription, and audiobooks in 646 languages",
+        "rea: TypeScript agent framework for reverse engineering applications from runtime behavior down to native binaries",
+        "archify & Win-Debloat-Tools: Interactive diagramming agent skills and minimal-OS Windows optimization scripts"
       ]
     }
   ],

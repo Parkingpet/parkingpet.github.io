@@ -39,10 +39,10 @@ Infrastructure architect and independent consultant with 25+ years of experience
 
 | Project | Focus | Key Engineering Work |
 | :--- | :--- | :--- |
-| **[ParkingPet](https://github.com/Parkingpet)** | Smart parking concept & live portfolio | React + Vite 8 + `motion/react`, flat spinning digital moose loader, 17 DevOps tools, browser telemetry footer, GitHub Pages CI/CD |
-| **[Teckguy](https://teckguy.com)** | SMB & independent IT consulting | Endpoint/network troubleshooting, business VoIP/phone systems, Vapi voice assistant intake & scheduling workflows |
-| **[RevisionFX.tech](https://github.com/endorfinized)** | VFX plugin support & tooling | Cross-platform (Win/macOS/Linux) diagnostic utilities for host applications, CUDA GPU troubleshooting, customer support docs |
-| **[Pleynice](https://github.com/pleynice)** | Personal R&D & experiments | Prototype repositories, automation scripts, and developer tooling experiments |
+| **[ParkingPet](https://github.com/Parkingpet)** | Portfolio, DevOps & AI tooling | React 18 + Vite 8 + `motion/react` portfolio (`parkingpet.github.io`), **Termix** self-hosted SSH/desktop control plane, **heretic_onTAP**, **archifyHazForked** |
+| **[Teckguy](https://teckguy.com)** | Tech Support Terminal (`teckguy.com`) | Online IT consulting & remote support portal with Stripe checkout, structured 24/7 support tiers, live client diagnostics, VoIP/network & voice-intake workflows |
+| **[RevisionFX.tech](https://github.com/endorfinized)** | Cross-platform systems tooling (`endorfinized`) | **Win-Debloat-Tools** (Windows 10+ hardening), **drivemap** (macOS wake drive mapper), **alpine-python** Docker image, **archify4moose** |
+| **[Pleynice](https://github.com/pleynice)** | AI & systems R&D (`Pleynice`) | **gpu-unlock** (up to 2× GeForce 20/30/40 AI tensor speed), **VoiceStudio** (local 646-language voice cloning/dubbing), **rea** (agent reverse engineering), **archify** |
 
 <details>
 <summary>Codex &amp; AI project tracks (10 recurring streams)</summary>
