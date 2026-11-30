@@ -8,11 +8,9 @@
 
 **Oakland / San Francisco, CA** · [Live Portfolio](https://parkingpet.github.io/) · [DevOps Toolkit](https://parkingpet.github.io/#tools) · [Prompts](https://parkingpet.github.io/prompts) · [LinkedIn](https://www.linkedin.com/in/mustafa-mclinn-a55a9a9) · [Resume PDF](https://parkingpet.github.io/Mustafa_McLinn_Resume_2025.pdf) · [mustafa.mclinn@outlook.com](mailto:mustafa.mclinn@outlook.com)
 
-![Experience](https://img.shields.io/badge/Experience-25%2B_Years-38bdf8?style=flat-square) ![AWS](https://img.shields.io/badge/AWS-Cloud-FF9900?logo=amazon-aws&logoColor=white&style=flat-square) ![Docker](https://img.shields.io/badge/Docker-Containers-2496ED?logo=docker&logoColor=white&style=flat-square) ![Kubernetes](https://img.shields.io/badge/Kubernetes-Orchestration-326CE5?logo=kubernetes&logoColor=white&style=flat-square) ![Python](https://img.shields.io/badge/Python-Automation-3776AB?logo=python&logoColor=white&style=flat-square) ![Linux](https://img.shields.io/badge/Linux-Systems-FCC624?logo=linux&logoColor=black&style=flat-square)
+> **Contents:** [Overview & Stack](#overview--technical-stack) · [Portfolio Map](#portfolio-map) · [Projects](#projects) · [Experience](#professional-experience) · [Clients & Education](#clients--education) · [DevOps Toolkit](#devops-toolkit) · [MCP & Agent Skills](#mcp-servers--agent-skills) · [Local Development](#architecture--local-development)
 
-[![ParkingPet live portfolio preview](docs/assets/portfolio-preview.svg)](https://parkingpet.github.io/)
-
-> **Jump to:** [Overview & Stack](#overview--technical-stack) · [Portfolio Map](#portfolio-map) · [Projects](#projects) · [Experience](#professional-experience) · [Clients & Education](#clients--education) · [DevOps Toolkit](#devops-toolkit) · [MCP & Skills](#mcp-servers--agent-skills) · [Local Dev](#architecture--local-development)
+---
 
 ## Overview & Technical Stack
 
@@ -30,20 +28,18 @@ Infrastructure architect and independent consultant with 25+ years of experience
 
 | Section | Live Route | Source | Highlights |
 | :--- | :--- | :--- | :--- |
-| **Hero & Motion** | [`/`](https://parkingpet.github.io/) | [Header.jsx](src/components/header/Header.jsx) · [MotionSystem.jsx](src/components/motion/MotionSystem.jsx) | Encrypted-to-decrypted ASCII hero, `layoutId` nav pills, 3D spinning panels, motion toggle |
+| **Hero & Motion** | [`/`](https://parkingpet.github.io/) | [Header.jsx](src/components/header/Header.jsx) · [MotionSystem.jsx](src/components/motion/MotionSystem.jsx) | Encrypted-to-decrypted ASCII hero, spinning nav tiles, motion toggle |
 | **Summary & Skills** | [`/#summary`](https://parkingpet.github.io/#summary) · [`/#skills`](https://parkingpet.github.io/#skills) | [Summary.jsx](src/components/summary/Summary.jsx) · [Skills.jsx](src/components/skills/Skills.jsx) | Executive profile, 20 core competencies, categorized technical grid |
-| **Projects & Clients** | [`/#projects`](https://parkingpet.github.io/#projects) · [`/#clients`](https://parkingpet.github.io/#clients) | [Projects.jsx](src/components/projects/Projects.jsx) · [Clients.jsx](src/components/clients/Clients.jsx) | Engineering tracks and alphabetical client engagement directory |
+| **Projects & Clients** | [`/#projects`](https://parkingpet.github.io/#projects) · [`/#clients`](https://parkingpet.github.io/#clients) | [Projects.jsx](src/components/projects/Projects.jsx) · [Clients.jsx](src/components/clients/Clients.jsx) | Stacked project cards and alphabetical client directory with date pills |
 | **Experience & Edu** | [`/#experience`](https://parkingpet.github.io/#experience) · [`/#education`](https://parkingpet.github.io/#education) | [Experience.jsx](src/components/experience/Experience.jsx) · [Education.jsx](src/components/education/Education.jsx) | Career timeline across enterprise, cloud, healthcare, and consulting |
-| **DevOps Toolkit** | [`/#tools`](https://parkingpet.github.io/#tools) | [Tools.jsx](src/components/tools/Tools.jsx) | 17 interactive utilities with orbital radar/waveform workbench graphic & 3D tab flips |
-| **MCP & Prompts** | [`/#mcp-servers`](https://parkingpet.github.io/#mcp-servers) · [`/prompts`](https://parkingpet.github.io/prompts) | [MCPServers.jsx](src/components/mcp/MCPServers.jsx) · [Prompts.jsx](src/Prompts.jsx) | Expandable MCP directory, agent skills links, and local DevOps prompt vault |
+| **DevOps Toolkit** | [`/#tools`](https://parkingpet.github.io/#tools) | [Tools.jsx](src/components/tools/Tools.jsx) | 17 interactive browser utilities with orbital radar/waveform workbench |
+| **MCP & Prompts** | [`/#mcp-servers`](https://parkingpet.github.io/#mcp-servers) · [`/prompts`](https://parkingpet.github.io/prompts) | [MCPServers.jsx](src/components/mcp/MCPServers.jsx) · [Prompts.jsx](src/Prompts.jsx) | Expandable MCP directory, workspace skills, and DevOps prompt vault |
 
 ## Projects
 
-![Four project tracks connecting ParkingPet, Teckguy, RevisionFX.tech and Pleynice](docs/assets/project-atlas.svg)
-
 | Project | Focus | Key Engineering Work |
 | :--- | :--- | :--- |
-| **[ParkingPet](https://github.com/Parkingpet)** | Smart parking concept & live portfolio | React + Vite 8 + `motion/react` spring UI, live SVG telemetry, scroll progress bar, `prefers-reduced-motion` + Pause Motion control, 17 DevOps tools, GitHub Pages CI/CD |
+| **[ParkingPet](https://github.com/Parkingpet)** | Smart parking concept & live portfolio | React + Vite 8 + `motion/react`, flat spinning digital moose loader, 17 DevOps tools, browser telemetry footer, GitHub Pages CI/CD |
 | **[Teckguy](https://teckguy.com)** | SMB & independent IT consulting | Endpoint/network troubleshooting, business VoIP/phone systems, Vapi voice assistant intake & scheduling workflows |
 | **[RevisionFX.tech](https://github.com/endorfinized)** | VFX plugin support & tooling | Cross-platform (Win/macOS/Linux) diagnostic utilities for host applications, CUDA GPU troubleshooting, customer support docs |
 | **[Pleynice](https://github.com/pleynice)** | Personal R&D & experiments | Prototype repositories, automation scripts, and developer tooling experiments |
@@ -80,7 +76,7 @@ Infrastructure architect and independent consultant with 25+ years of experience
 | **Earlier Roles** | Banking, Retail, Telecom, VFX | 2000 – 2011 | First Republic Bank (SCCM/AD), Concord Feed & Fuel (sole IT/XenApp/RedHat), UCSF Poison Control, SnoCap, Ticket Planet, Dimension 7 |
 
 <details>
-<summary>Expand detailed responsibilities by role</summary>
+<summary>Detailed responsibilities by role</summary>
 
 - **Teckguy (1995–Present):** Managed mixed Windows/macOS/Linux estates, switches/routers, hybrid failover backups, cPanel/WordPress, ticketing/NAS/streaming, and CI/CD + LLM stacks.
 - **Flo.Solutions (2024):** Connected HaloPSA/RMM pipelines, automated M365 tenant administration via Graph API, and built PowerShell client reporting.
@@ -100,8 +96,6 @@ Infrastructure architect and independent consultant with 25+ years of experience
 | **Dr. Rathod Dental** | 2019–25 | Dentrix, X-ray, Server 2022, backups | **Osha Neumann** | 1999–23 | 20+ yrs personal IT & voice-to-text tooling |
 | **Eastside Arts Alliance** | 2019 | Endpoints, printers, Office & email | **Poor Magazine** | 2019–20 | Radio station, remote studio, NAS & streaming |
 | **Flo.Solutions** | 2024–25 | HaloPSA API & M365 Graph automation | **RevisionFX** | 2004–24 | Hardware/production labs & dev support |
-
-![Remote studio streaming signal path](docs/assets/studio-signal.svg)
 
 | Institution | Focus | Years |
 | :--- | :--- | :--- |
@@ -167,11 +161,13 @@ Verify with `$text-budget Measure café against an 8-byte budget.` → **4 code 
 
 ## Architecture & Local Development
 
-```text
-Push to main ──▶ GitHub Actions (Vite 8 + React + motion/react) ──▶ dist/ artifact ──▶ GitHub Pages (parkingpet.github.io)
-
-Root layout:  src/ (React UI) · public/ (static assets, robots.txt, .nojekyll) · docs/ (guides, AAR & diagrams) · config/ (cPanel/env) · tests/
-```
+| Path | Role |
+| :--- | :--- |
+| `src/` | React 18 UI, motion system, DevOps tools, MCP directory, and Prompts page |
+| `public/` | Static assets (`favicon.svg`, `digital-moose.svg`, resume downloads, `robots.txt`, `.nojekyll`) |
+| `docs/` | Architecture guides, audit report, After Action Report, and diagram sources |
+| `config/` | Environment template (`.env.example`) and optional legacy server/API configs |
+| `tests/` | Automated adversarial, triad, and end-to-end verification suites |
 
 Requires **Node.js 24+** and **pnpm 10.23.0**:
 
