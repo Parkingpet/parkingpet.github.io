@@ -482,6 +482,20 @@ pre[class] {
   }
 }
 
+@keyframes mooseSpin {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+.moose-loader-spin {
+  animation: mooseSpin 1.35s linear infinite;
+  will-change: transform;
+}
+
 @keyframes orbitCW {
   from {
     transform: rotate(0deg);
