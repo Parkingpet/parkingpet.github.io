@@ -56,12 +56,12 @@ This operation modernized the ParkingPet portfolio and Prompt Repository web app
 
 To keep the repository root strictly minimal (**8 essential files**: `.gitignore`, `index.html`, `LICENSE`, `package.json`, `pnpm-lock.yaml`, `README.md`, `skills-lock.json`, `vite.config.js`):
 
-- **Moved to `docs/`**: `COMPONENT_STRUCTURE.md`, `CORE_AUDIT_REPORT.md`, `CPANEL_DEPLOYMENT.md`, `DESIGN_SYSTEM.md`, `DEVOPS_KNOWLEDGE_BASE.md`, `GRAPHQL_EXAMPLES.md`, `REFACTORING_SUMMARY.md`, `VSCODE_PLUGIN_GUIDE.md`, `link-test-results.md`, plus this `AFTER_ACTION_REPORT.md`.
+- **Moved to `docs/`**: `COMPONENT_STRUCTURE.md`, `CORE_AUDIT_REPORT.md`, `DESIGN_SYSTEM.md`, `DEVOPS_KNOWLEDGE_BASE.md`, `GRAPHQL_EXAMPLES.md`, `REFACTORING_SUMMARY.md`, `VSCODE_PLUGIN_GUIDE.md`, `link-test-results.md`, plus this `AFTER_ACTION_REPORT.md` (removed legacy `CPANEL_DEPLOYMENT.md`).
 - **Moved to `docs/assets/`**: `portfolio-preview.svg`, `project-atlas.svg`, `project-atlas.architecture.json`, `studio-signal.svg`.
-- **Moved to `config/`**: `.htaccess`, `.env.example`, and `api/` (updated `docs/CPANEL_DEPLOYMENT.md` to reference `config/.htaccess` and `config/api/`).
+- **Moved to `config/`**: `.htaccess`, `.env.example`, and `api/`.
 - **Moved to `public/`**: `robots.txt` and `.nojekyll` (automatically copied into `dist/` by Vite).
 - **Removed root duplicates**: `favicon.svg`, `favicon-16x16.png`, `favicon-32x32.png`, `manifest.json` (already canonically served from `public/`), and stale `package-lock.json` (`pnpm-lock.yaml` is the active lockfile).
-- **Updated references**: Updated all image and document paths in `README.md` and `docs/CPANEL_DEPLOYMENT.md`.
+- **Updated references**: Updated all image and document paths in `README.md`.
 
 ---
 
