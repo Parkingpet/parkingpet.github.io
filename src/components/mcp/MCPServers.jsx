@@ -84,7 +84,6 @@ export default function MCPServers() {
             ▼
           </button>
           <div style={styles.titleWrap}>
-            <span style={styles.badge} translate="no">MCP</span>
             <KineticText text="MCP Servers" as="h2" mode="decode" style={styles.title} />
           </div>
         </div>
