@@ -1,10 +1,10 @@
 ```text
-  ╭───────────────────────────────────────────────────────────╮
-  │   ╱╲ ╱╲  ╷  ╷  ╭──  ──┬──  ╱╲  ╭──  ╱╲                    │
-  │  ╱  V  ╲ │  │  ╰─╮    │   ╱──╲ ├── ╱──╲   ·  M c L I N N  │
-  │  ╵     ╵ ╰──╯  ──╯    ╵   ╵  ╵ ╵   ╵  ╵                   │
-  ╰───────────────────────────────────────────────────────────╯
-          hybrid cloud · kubernetes · iac · ai & mcp
+         ╲  ╱        ╲  ╱
+        ╲ ╲╱ ╱      ╲ ╲╱ ╱
+         ╲  ╱────────╲  ╱
+           ╱  ◉    ◉  ╲
+           │    ▾▾    │     parkingpet // systems & cloud
+            ╲________╱
 ```
 
 ##### Mustafa “Moose” McLinn — Systems Engineer & Infrastructure Architect
