@@ -1,7 +1,15 @@
 import React from 'react';
-import { motion } from 'motion/react';
 import { resumeData } from '../../resumeData';
-import { KineticText, SPRING_SPIN } from '../motion/MotionSystem';
+import { KineticText } from '../motion/MotionSystem';
+
+function parseEducationEntry(entry) {
+  const lastComma = entry.lastIndexOf(',');
+  if (lastComma === -1) return { label: entry, date: '' };
+  return {
+    label: entry.slice(0, lastComma).trim(),
+    date: entry.slice(lastComma + 1).trim()
+  };
+}
 
 export default function Education() {
   return (
@@ -10,15 +18,19 @@ export default function Education() {
         <KineticText text="Education" as="h2" mode="decode" style={styles.title} />
       </div>
       <div style={styles.educationList}>
-        {resumeData.education.map((item, index) => (
-          <div
-            key={item}
-            className="motion-card"
-            style={styles.educationItem}
-          >
-            <KineticText text={item} as="div" mode="words" delay={index * 0.04} style={styles.educationText} />
-          </div>
-        ))}
+        {resumeData.education.map((item, index) => {
+          const { label, date } = parseEducationEntry(item);
+          return (
+            <div key={item} className="motion-card" style={styles.educationItem}>
+              <KineticText text={label} as="div" mode="words" delay={index * 0.04} style={styles.educationText} />
+              {date && (
+                <small className="tabular-nums" style={styles.datePill}>
+                  {date}
+                </small>
+              )}
+            </div>
+          );
+        })}
       </div>
     </div>
   );
@@ -34,17 +46,6 @@ const styles = {
     gap: '10px',
     marginBottom: '12px'
   },
-  badge: {
-    display: 'inline-block',
-    background: 'rgba(0, 217, 255, 0.1)',
-    color: '#00d9ff',
-    border: '1px solid rgba(56, 189, 248, 0.3)',
-    padding: '4px 8px',
-    fontFamily: 'var(--font-mono)',
-    fontSize: '11px',
-    fontWeight: 700,
-    borderRadius: '6px'
-  },
   title: {
     color: '#00d9ff',
     margin: 0,
@@ -57,11 +58,25 @@ const styles = {
     gap: '10px'
   },
   educationItem: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: '12px',
     padding: '12px 14px'
   },
   educationText: {
     color: '#e2e8f0',
     fontSize: '14px',
     lineHeight: 1.45
+  },
+  datePill: {
+    color: '#7dd3fc',
+    fontWeight: 600,
+    whiteSpace: 'nowrap',
+    marginLeft: 'auto',
+    padding: '3px 9px',
+    borderRadius: '999px',
+    background: 'rgba(56, 189, 248, 0.1)',
+    border: '1px solid rgba(56, 189, 248, 0.24)'
   }
 };
