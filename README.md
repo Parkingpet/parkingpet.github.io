@@ -13,62 +13,81 @@
   <a href="mailto:mustafa.mclinn@outlook.com">Email</a>
 </p>
 
-> **Contents:** [About & Core Stack](#about--core-stack) · [Research & Development](#research--development) · [Professional Experience](#professional-experience) · [Selected Projects](#selected-projects) · [Clients & Education](#clients--education) · [Interactive Portfolio & Toolkit](#interactive-portfolio--toolkit) · [MCP Servers & Agent Skills](#mcp-servers--agent-skills)
+> **Contents:** [About & Career Arc](#about--career-arc) · [Core Technical Stack](#core-technical-stack) · [Research & Development](#research--development) · [Professional Experience](#professional-experience) · [Selected Projects](#selected-projects) · [Clients & Education](#clients--education) · [Interactive Portfolio & DevOps Workbench](#interactive-portfolio--devops-workbench) · [MCP Servers & Agent Skills](#mcp-servers--agent-skills)
 
 ---
 
-## About & Core Stack
+## About & Career Arc
 
-Systems engineer, infrastructure architect, and independent consultant with **25+ years of hands-on experience**. My career started in San Francisco film visual effects — supporting studios including **Giant Killer Robots** (*The Matrix* films) and other feature productions with Maya, After Effects, NewTek Video Toaster, and Pixar's RenderMan on SGI IRIX — then moved into enterprise messaging (**Microsoft Exchange 5.5**) and evolved into large-scale **DevOps, hybrid cloud, and infrastructure delivery**.
+I am a **Systems Engineer, Infrastructure Architect, and Independent Consultant** based in the **Oakland / San Francisco Bay Area** with **25+ years of hands-on production experience**. My work sits at the intersection of high-reliability infrastructure, cross-platform automation, enterprise operations, and applied hardware/software R&D.
 
-Key highlights include **4,500+ zero-downtime live Linux upgrades**, 24/7 global VFX and cloud operations, MSP automation (HaloPSA + Microsoft Graph API), healthcare NOC engineering, multi-user **JupyterHub** workspaces, quantized INT8 **Google Coral Edge TPU** inference, community radio studio builds, and independent **Research & Development**.
+My career began in **San Francisco feature-film visual effects**, where I administered Silicon Graphics (SGI) workstations, networked CG render farms, Autodesk Maya, Adobe After Effects, NewTek Video Toaster, and **Pixar's RenderMan on SGI IRIX** — supporting production studios including **Giant Killer Robots** on *The Matrix* films and numerous other feature productions. From there, I moved into enterprise messaging (**Microsoft Exchange 5.5**) and progressively into large-scale **DevOps, hybrid cloud architecture, and infrastructure delivery**.
 
-| Domain | Technologies & Capabilities |
+Across enterprise, healthcare, finance, MSP, and startup environments, my focus has consistently been on **zero-downtime reliability, clean automation, and practical problem-solving**:
+
+- **4,500+ zero-downtime live CentOS upgrades** executed across global Chef-managed production nodes at Workday, including rapid DirtyCow vulnerability remediation across datacenters.
+- **20 years of 24/7 global systems and Tier I–II engineering** at RevisionFX supporting 40+ VFX plugins across 15+ host applications, AWS blue-green deployments, and CUDA/hardware diagnostics.
+- **MSP & Microsoft 365 automation** connecting HaloPSA, RMM tooling, PowerShell, and the **Microsoft Graph API** for automated tenant, user, and license management.
+- **24/7 healthcare LAN/NOC engineering** at John Muir Health supporting Cisco VLAN/wireless security, SNMP/NetFlow telemetry, and Level III Active Directory / Exchange / Epic escalations.
+- **On-device ML & independent R&D** spanning multi-user **JupyterHub** workspaces, **Google Coral Edge TPU** quantized INT8 TensorFlow Lite inference, NVIDIA CUDA tensor acceleration, and multiplatform research into **laser technology and gravitational science**.
+
+---
+
+## Core Technical Stack
+
+Every domain below reflects production systems I have architected, automated, migrated, or supported directly in the field:
+
+| Domain | Technologies, Platforms & Capabilities |
 | :--- | :--- |
-| **Cloud & Virtualization** | AWS (EC2, S3, IAM, CloudFront, Route 53), GCP, Azure, VMware ESXi, Hyper-V, Proxmox, Blue-Green Deployments |
-| **DevOps, Containers & IaC** | Terraform, Ansible, Chef (Cookbooks, Knife), Docker, Kubernetes, OpenShift, GitHub Actions, GitLab CI/CD, Jenkins, Gerrit |
-| **ML, Edge TPU & Local Models** | JupyterHub, Google Coral Edge TPU (quantized INT8 TensorFlow Lite / Coral Tensor vision & classification models), NVIDIA CUDA (FP16/BF16/TF32 transformer compute), local LLMs, neural TTS/voice-cloning & ASR models |
-| **Research & Development** | Multiplatform systems R&D, laser technology & gravitational science research, GPU tensor acceleration, local model weight steering, edge-hardware prototyping |
-| **Systems & Scripting** | Linux (CentOS, Red Hat, Ubuntu, CoreOS, Alpine), Windows Server (2000–2022), macOS, SGI IRIX · Python, PowerShell, Bash/Zsh, Ruby, Node.js, TypeScript/React, SQL |
-| **Enterprise, MSP & Messaging** | Active Directory, GPO, Microsoft 365, Entra ID, Microsoft Exchange (5.5–Online), Microsoft Graph API, HaloPSA, RMM, SCCM, Citrix XenApp |
-| **Networking & Security** | LAN/WAN, Cisco, HP, VLANs, VPN, Firewalls, DNS/DHCP, SNMP, NetFlow, SIP/VoIP (Arc SoftSwitch), IDF/MDF & Cat6a · IAM, MFA/2FA, PKI, Hardening |
-| **Data, Observability & VFX** | PostgreSQL, MySQL, MSSQL, NoSQL · Splunk, Prometheus, Grafana, ZooKeeper, Kafka · Pixar RenderMan (IRIX), Maya, After Effects, Video Toaster, Render Farms |
+| **Cloud & Virtualization** | AWS (EC2, S3, IAM, CloudFront, Route 53), Google Cloud Platform (GCP), Microsoft Azure, VMware ESXi, Hyper-V, Proxmox VE, hybrid cloud migrations, zero-downtime blue-green deployments |
+| **DevOps, Containers & IaC** | Terraform, OpenTofu, Ansible, Chef (Cookbooks, Knife), Docker, Podman, Kubernetes, OpenShift, GitHub Actions, GitLab CI/CD, Jenkins, Gerrit, automated rolling upgrades |
+| **ML, Edge TPU & Local Models** | JupyterHub (multi-user Python notebook workspaces), Google Coral Edge TPU (quantized INT8 TensorFlow Lite / Coral Tensor vision & classification models), NVIDIA CUDA (FP16/BF16/TF32 transformer & matrix compute), local LLMs, neural TTS / voice-cloning & ASR speech models |
+| **Research & Development** | Independent multiplatform systems R&D, laser technology & gravitational science research, GPU tensor acceleration, training-free LLM weight steering, runtime reverse-engineering workflows, edge-hardware prototyping |
+| **Operating Systems & Scripting** | Linux (CentOS, Red Hat, Ubuntu, CoreOS, Alpine), Windows Server (2000–2022), Windows 10/11, macOS, SGI IRIX · Python, PowerShell, Bash / Zsh, Ruby, Node.js, TypeScript / React, SQL, REST & Microsoft Graph APIs |
+| **Enterprise, MSP & Identity** | Active Directory, Group Policy (GPO), Microsoft 365, Entra ID, Microsoft Exchange (5.5 through Exchange Online), Microsoft Graph API, HaloPSA, RMM automation, SCCM, Citrix XenApp, Dentrix |
+| **Networking & Security** | LAN/WAN architecture, Cisco switches/routers/wireless, HP networking, VLAN segmentation, VPN, firewalls, DNS/DHCP, SNMP, NetFlow, packet capture, SIP/VoIP (Arc SoftSwitch), IDF/MDF & Cat6a cabling · IAM, MFA/2FA, PKI, hardening, disaster recovery |
+| **Data, Observability & VFX** | PostgreSQL, MySQL, MSSQL, NoSQL, Redis · Splunk (forwarders, indexers, search heads), Prometheus, Grafana, ZooKeeper, Kafka · Pixar RenderMan (SGI IRIX), Maya, After Effects, NewTek Video Toaster, render farms, radio/NAS studios |
 
 ---
 
 ## Research & Development
 
-Outside of production infrastructure delivery, I run ongoing independent R&D across hardware, applied physics, and local machine-learning systems:
+Alongside client infrastructure and enterprise delivery, I maintain active independent R&D tracks focused on cross-platform hardware, applied physics, and local machine-learning workloads:
 
-- **Multiplatform Systems, Laser Technology & Gravitational Science:** Exploratory cross-platform technology research investigating multiplatform hardware/software instrumentation, laser technology, and gravitational science concepts.
-- **Edge Hardware & Quantized Models:** Prototyping on-device computer-vision and classification pipelines using quantized INT8 TensorFlow Lite models on **Google Coral Edge TPU**, backed by multi-user **JupyterHub** Python notebook environments.
-- **GPU Tensor Acceleration & Local Models:** Unlocking FP16/BF16/TF32 tensor throughput on consumer NVIDIA GPUs (`gpu-unlock`), training-free LLM weight steering (`heretic_onTAP`), fully local 646-language neural TTS/voice-cloning & ASR (`VoiceStudio`), and runtime reverse-engineering workflows (`rea`).
+1. **Multiplatform Systems, Laser Technology & Gravitational Science**
+   Independent exploratory technology research investigating multiplatform hardware/software instrumentation, laser technology, and gravitational science concepts across heterogeneous compute environments.
+2. **Edge TPU Hardware & Quantized Models**
+   Prototyping low-power, on-device computer-vision and classification pipelines using **quantized INT8 TensorFlow Lite (Coral Tensor)** models on **Google Coral Edge TPU** hardware, paired with multi-user **JupyterHub** Python notebook workspaces for experimentation and reproducibility.
+3. **GPU Tensor Compute & Local Neural Models**
+   Exploring low-level GPU optimization and local-first model execution — including unlocking full **FP16/BF16/TF32** tensor throughput on NVIDIA GeForce 20/30/40 GPUs (`gpu-unlock`), training-free LLM weight steering (`heretic_onTAP`), fully local 646-language neural TTS/voice-cloning & ASR transcription (`VoiceStudio`), and TypeScript runtime reverse-engineering agents (`rea`).
 
 ---
 
 ## Professional Experience
 
+A summary of my career from San Francisco film VFX pipelines to global cloud and enterprise infrastructure:
+
 | Organization | Role | Period | Key Impact |
 | :--- | :--- | :--- | :--- |
-| **Teckguy** | Independent Consultant · SysAdmin & IT | 1995 – Present | Multi-sector IT consulting (healthcare, legal, arts, MSP), AD/GPO, ESXi/Hyper-V/Proxmox, HaloPSA & Graph API automation |
-| **Flo.Solutions** | MSP Consultant · HaloPSA & Automation | 2024 | HaloPSA/RMM workflows, Microsoft Graph API user & license provisioning, PowerShell ticketing and asset scripts |
-| **RevisionFX** | Systems Administrator · Tier I–II | Feb 2004 – Feb 2024 | 24/7 global support (40+ plugins, 15+ apps), zero-downtime AWS blue-green deploys, CUDA/hardware diagnostics, Python/PowerShell tooling |
-| **Insight Engines** | DevOps · Knowledge Engineer | Jan 2019 – Apr 2019 | Rebuilt CoreOS Docker containers with Ansible on GCP, GitLab CI/CD, Kubernetes manifests, cloud cost reduction |
-| **Splunk** | Systems Engineer | Mar 2018 – May 2018 | 24/7 Splunk Cloud operations, AWS EC2 stack rebuilds and tuning, forwarders/indexers/search heads, Bash/Ruby/Node.js automation |
-| **Workday** | Systems Engineer | May 2016 – Aug 2017 | 4,500+ zero-downtime CentOS live upgrades across global Chef nodes, DirtyCow remediation, ZooKeeper/Kafka/Docker operations |
-| **John Muir Health** | LAN Engineer | Mar 2015 – Mar 2016 | 24/7 healthcare LAN/NOC, Cisco VLAN/wireless security, L3 O365/AD/Epic escalations, PowerShell/Azure onboarding |
-| **Earlier Roles** | Banking, Retail, Telecom & VFX | 2000 – 2011 | First Republic Bank (SCCM/AD), Concord Feed & Fuel (sole IT, XenApp, Red Hat), UCSF Poison Control, SnoCap, Ticket Planet, Dimension 7 |
-| **San Francisco VFX & Film Production** | Visual Effects Systems Administrator *(Career Origin)* | Early Career | Supported film VFX studios including **Giant Killer Robots** (*The Matrix* films) and numerous feature productions (Maya, After Effects, Video Toaster, Pixar's RenderMan on SGI IRIX), later transitioning into **Microsoft Exchange 5.5** support and enterprise DevOps & Infrastructure Delivery |
+| **Teckguy** | Independent Consultant · SysAdmin & IT | 1995 – Present | Multi-sector IT consulting (healthcare, legal, arts, MSP), AD/GPO, ESXi/Hyper-V/Proxmox, HaloPSA & Microsoft Graph API automation, hybrid failover backups |
+| **Flo.Solutions** | MSP Consultant · HaloPSA & Automation | 2024 | HaloPSA/RMM pipeline integration, Microsoft Graph API user & license provisioning, PowerShell ticketing, asset tracking, and automated client reporting |
+| **RevisionFX** | Systems Administrator · Tier I–II | Feb 2004 – Feb 2024 | 24/7 global support (40+ plugins, 15+ host apps across Japan, Russia, India & global studios), zero-downtime AWS blue-green deploys, CUDA/hardware diagnostics, Python/PowerShell tooling |
+| **Insight Engines** | DevOps · Knowledge Engineer | Jan 2019 – Apr 2019 | Rebuilt CoreOS Docker containers with Ansible on GCP, authored GitLab CI/CD pipelines and Kubernetes manifests, audited cloud spend and pruned build artifacts |
+| **Splunk** | Systems Engineer | Mar 2018 – May 2018 | 24/7 Splunk Cloud operations across global time zones, AWS EC2 stack rebuilds and tuning, forwarders/indexers/search heads, Bash/Ruby/Node.js automation |
+| **Workday** | Systems Engineer | May 2016 – Aug 2017 | Executed **4,500+ zero-downtime CentOS live upgrades** across global Chef nodes, led DirtyCow vulnerability remediation, managed ZooKeeper/Kafka/Docker and Gerrit/Jenkins rollouts |
+| **John Muir Health** | LAN Engineer | Mar 2015 – Mar 2016 | 24/7 healthcare LAN/NOC uptime, Cisco VLAN/wireless security, L3 Office 365/Exchange/AD/Epic escalations, PowerShell/Azure onboarding, SNMP/NetFlow monitoring |
+| **Earlier Enterprise Roles** | Banking, Retail, Telecom & VFX | 2000 – 2011 | First Republic Bank (Tier III SCCM/AD), Concord Feed & Fuel (sole IT owner, Citrix XenApp, Red Hat POS), UCSF Poison Control, SnoCap (Napster DRM), Ticket Planet, Dimension 7 |
+| **San Francisco VFX & Film Production** | Visual Effects Systems Administrator *(Career Origin)* | Early Career | Supported film VFX studios including **Giant Killer Robots** (*The Matrix* films) and numerous feature productions (Maya, After Effects, Video Toaster, Pixar's RenderMan on SGI IRIX), later transitioning into **Microsoft Exchange 5.5** support and modern DevOps & Infrastructure Delivery |
 
 <details>
-<summary>Detailed responsibilities by role</summary>
+<summary>Expand detailed responsibilities and technical highlights by role</summary>
 
-- **Teckguy (1995–Present):** Managed mixed Windows/macOS/Linux estates, switches and routers, hybrid failover backups, cPanel/WordPress, ticketing/NAS/streaming, and CI/CD + LLM stacks.
-- **Flo.Solutions (2024):** Connected HaloPSA/RMM pipelines, automated M365 tenant administration via Graph API, and built PowerShell client reporting.
-- **RevisionFX (2004–2024):** Administered EC2, S3, CloudFront, Route 53, and Microsoft 365; authored Python log/migration scripts and automated chat/LLM support-triage prototypes across global regions.
-- **Workday (2016–2017):** Authored Chef cookbooks and Knife workflows, produced self-service upgrade videos, and coordinated global datacenter rollouts via Gerrit and Jenkins.
-- **John Muir Health (2015–2016):** Monitored enterprise networks with SNMP, NetFlow, and packet capture while maintaining patient-safety uptime targets.
-- **San Francisco VFX & Film Production (Career Origin):** Began career as a visual effects administrator for San Francisco film production and VFX studios — including supporting **Giant Killer Robots** on *The Matrix* films and numerous other feature productions — maintaining SGI workstations, Maya, After Effects, NewTek Video Toaster, and Pixar's RenderMan on SGI IRIX before expanding into Microsoft Exchange 5.5 enterprise messaging and modern DevOps & Infrastructure Delivery.
+- **Teckguy (1995–Present):** Architected and maintained mixed Windows, macOS, and Linux estates across healthcare, legal, insurance, arts, nonprofit, and MSP clients; managed switches, routers, Active Directory, Group Policy, DNS/DHCP, PKI certificates, VMware ESXi/Hyper-V/Proxmox clusters, cPanel/WordPress, NAS/streaming studios, and CI/CD + local LLM stacks.
+- **Flo.Solutions (2024):** Connected HaloPSA and RMM workflows for managed service operations, automated Microsoft 365 tenant administration and license lifecycles via Microsoft Graph API, and authored PowerShell client reporting and ticketing scripts.
+- **RevisionFX (2004–2024):** Administered AWS production infrastructure (EC2, S3, CloudFront, Route 53) and Microsoft 365; diagnosed complex CUDA GPU and workstation conflicts; built Python log/migration utilities and automated chat/LLM support-triage prototypes for global customers.
+- **Workday (2016–2017):** Authored Chef cookbooks and Knife bootstrapping workflows, created self-service upgrade video documentation that reduced support volume, and coordinated global datacenter upgrades via Gerrit and Jenkins.
+- **John Muir Health (2015–2016):** Monitored mission-critical hospital networks with SNMP, NetFlow, and packet capture while maintaining strict patient-safety uptime targets and automating staff/student onboarding with PowerShell and Azure.
+- **San Francisco VFX & Film Production (Career Origin):** Started career administering visual effects infrastructure for a small San Francisco movie production studio and supporting VFX studios including **Giant Killer Robots** (*The Matrix* films) — maintaining Silicon Graphics workstations, Maya, After Effects, NewTek Video Toaster, and Pixar's RenderMan on SGI IRIX before expanding into Microsoft Exchange 5.5 enterprise messaging and modern DevOps & Infrastructure Delivery.
 
 </details>
 
@@ -76,15 +95,17 @@ Outside of production infrastructure delivery, I run ongoing independent R&D acr
 
 ## Selected Projects
 
+Public repositories, consulting portals, and R&D work across my GitHub organizations:
+
 | Project | Focus | Engineering Highlights |
 | :--- | :--- | :--- |
-| **[ParkingPet](https://github.com/Parkingpet)** | Portfolio, DevOps & LLM Tooling | React 18 + Vite 8 + `motion/react` portfolio (`parkingpet.github.io`), **Termix** self-hosted SSH/desktop control plane, **heretic_onTAP** (training-free LLM weight steering), **archifyHazForked** |
-| **[Teckguy](https://teckguy.com)** | Tech Support Portal (`teckguy.com`) | Online IT consulting and remote support portal with Stripe checkout, 24/7 support tiers, live client diagnostics, and VoIP/voice-intake workflows |
-| **[RevisionFX.tech](https://github.com/endorfinized)** | Cross-Platform Systems Tooling (`endorfinized`) | **Win-Debloat-Tools** (Windows 10+ hardening), **drivemap** (macOS wake drive mapper), **alpine-python** Docker image, **archify4moose** |
-| **[Pleynice](https://github.com/pleynice)** | Edge ML, Tensor Compute & Systems R&D (`Pleynice`) | **gpu-unlock** (up to 2× FP16/BF16/TF32 tensor throughput on GeForce 20/30/40 GPUs), **VoiceStudio** (local neural TTS, voice-cloning & ASR models across 646 languages), **JupyterHub** multi-user notebook workspaces & **Google Coral Edge TPU** quantized INT8 TensorFlow Lite inference, **rea** (runtime reverse-engineering agents), and independent multiplatform technology research spanning laser technology & gravitational science |
+| **[ParkingPet](https://github.com/Parkingpet)** | Portfolio, DevOps Workbench & LLM Tooling | Interactive React 18 + Vite 8 + `motion/react` portfolio (`parkingpet.github.io`) with 21 browser DevOps tools, **Termix** self-hosted SSH/desktop control plane, **heretic_onTAP** (training-free LLM weight steering), and **archifyHazForked** |
+| **[Teckguy](https://teckguy.com)** | Tech Support Terminal (`teckguy.com`) | Online IT consulting and remote support portal with Stripe checkout, structured 24/7 support tiers, live browser/platform client diagnostics, and VoIP/voice-intake scheduling workflows |
+| **[RevisionFX.tech](https://github.com/endorfinized)** | Cross-Platform Systems Tooling (`endorfinized`) | **Win-Debloat-Tools** (Windows 10+ privacy hardening & responsiveness), **drivemap** (macOS wake-triggered network drive mapper), **alpine-python** minimal Docker image, and **archify4moose** |
+| **[Pleynice](https://github.com/pleynice)** | Edge ML, Tensor Compute & Systems R&D (`Pleynice`) | **gpu-unlock** (up to 2× FP16/BF16/TF32 tensor throughput on GeForce 20/30/40 GPUs), **VoiceStudio** (local 646-language neural TTS, voice-cloning & ASR models), **JupyterHub** workspaces & **Google Coral Edge TPU** quantized INT8 TFLite inference, **rea** (runtime reverse-engineering agents), and independent multiplatform laser/gravitational technology research |
 
 <details>
-<summary>Codex &amp; LLM engineering tracks (10 recurring streams)</summary>
+<summary>Additional recurring engineering &amp; design tracks (10 streams)</summary>
 
 | # | Track | Engineering & Design Work |
 | ---: | :--- | :--- |
@@ -105,11 +126,13 @@ Outside of production infrastructure delivery, I run ongoing independent R&D acr
 
 ## Clients & Education
 
-### Client Engagements
+### Long-Term Client Engagements
+
+Many of these partnerships span 10 to 20+ years, reflecting ongoing trust across infrastructure refreshes, compliance, and day-to-day reliability:
 
 | Client | Years | Engagement | Client | Years | Engagement |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Charles Bonner Law** | 2004–2005 | Litigation & arbitration tech support | **LANgineers** | 2014 | Arc SoftSwitch SIP (40+ clients, 400+ phones) |
+| **Charles Bonner Law** | 2004–2005 | Litigation & arbitration tech support | **LANgineers** | 2014 | Arc SoftSwitch SIP (40+ clients, 400+ VoIP phones) |
 | **David Quan Insurance** | 2012–2014 | Infrastructure, Office & email | **LMI** | 2012 | Small-business technical support |
 | **Dr. Cox Dental** | 1999–2019 | Dentrix DB & digital X-ray (20 yrs) | **Lumibuild** | 2025 | 6-building IDF/MDF, racks & Cat6a for Meter |
 | **Dr. Rathod Dental** | 2019–2025 | Dentrix, X-ray, Server 2022, backups | **Osha Neumann** | 1999–2023 | 20+ yrs personal IT & voice-to-text tooling |
@@ -128,28 +151,32 @@ Outside of production infrastructure delivery, I run ongoing independent R&D acr
 
 ---
 
-## Interactive Portfolio & Toolkit
+## Interactive Portfolio & DevOps Workbench
+
+The live site at **[parkingpet.github.io](https://parkingpet.github.io/)** is more than a static résumé — it includes an interactive dark/light green & red-trim UI with a shared-element moose emblem loader, per-letter animated ASCII hero, sticky scroll-spy navigation, color-coded skill domain filters, an interactive career timeline rail, and a **21-tool client-side DevOps workbench** with 1-click sample inputs and copyable syntax decks.
 
 ### Site Map
 
 | Section | Live Route | Source | Highlights |
 | :--- | :--- | :--- | :--- |
-| **Hero & Motion** | [`/`](https://parkingpet.github.io/) | [Header.jsx](src/components/header/Header.jsx) · [MotionSystem.jsx](src/components/motion/MotionSystem.jsx) | Encrypted-to-decrypted ASCII hero, spinning nav tiles, motion toggle |
-| **Summary & Skills** | [`/#summary`](https://parkingpet.github.io/#summary) · [`/#skills`](https://parkingpet.github.io/#skills) | [Summary.jsx](src/components/summary/Summary.jsx) · [Skills.jsx](src/components/skills/Skills.jsx) | Executive profile, 20 core competencies, categorized technical grid |
-| **Projects & Clients** | [`/#projects`](https://parkingpet.github.io/#projects) · [`/#clients`](https://parkingpet.github.io/#clients) | [Projects.jsx](src/components/projects/Projects.jsx) · [Clients.jsx](src/components/clients/Clients.jsx) | Stacked project cards and alphabetical client directory with date pills |
-| **Experience & Edu** | [`/#experience`](https://parkingpet.github.io/#experience) · [`/#education`](https://parkingpet.github.io/#education) | [Experience.jsx](src/components/experience/Experience.jsx) · [Education.jsx](src/components/education/Education.jsx) | Career timeline across enterprise, cloud, healthcare, and consulting |
-| **DevOps Toolkit** | [`/#tools`](https://parkingpet.github.io/#tools) | [Tools.jsx](src/components/tools/Tools.jsx) | 21 interactive browser utilities with orbital radar/waveform workbench |
+| **Hero & Sticky Nav** | [`/`](https://parkingpet.github.io/) | [Header.jsx](src/components/header/Header.jsx) · [StickyNav.jsx](src/components/header/StickyNav.jsx) | Shared-element moose logo glide, per-letter ASCII decrypt, signal motion graphic, scroll-spy bar |
+| **Summary & Skills** | [`/#summary`](https://parkingpet.github.io/#summary) · [`/#skills`](https://parkingpet.github.io/#skills) | [Summary.jsx](src/components/summary/Summary.jsx) · [Skills.jsx](src/components/skills/Skills.jsx) | Executive profile, 22 core competencies, 4 color-coded skill domain tiers with filter tabs & chips |
+| **Projects & Clients** | [`/#projects`](https://parkingpet.github.io/#projects) · [`/#clients`](https://parkingpet.github.io/#clients) | [Projects.jsx](src/components/projects/Projects.jsx) · [Clients.jsx](src/components/clients/Clients.jsx) | Stacked project cards and alphabetical client directory with tenure pills |
+| **Experience & Edu** | [`/#experience`](https://parkingpet.github.io/#experience) · [`/#education`](https://parkingpet.github.io/#education) | [Experience.jsx](src/components/experience/Experience.jsx) · [Education.jsx](src/components/education/Education.jsx) | Interactive collapsible timeline rail across VFX, enterprise, cloud, and consulting |
+| **DevOps Workbench** | [`/#tools`](https://parkingpet.github.io/#tools) | [Tools.jsx](src/components/tools/Tools.jsx) · [toolPresets.js](src/components/tools/toolPresets.js) | 21 interactive utilities with 1-click samples, syntax decks, orbital radar graphic & modern Quick Links |
 | **MCP & Prompts** | [`/#mcp-servers`](https://parkingpet.github.io/#mcp-servers) · [`/prompts`](https://parkingpet.github.io/prompts) | [MCPServers.jsx](src/components/mcp/MCPServers.jsx) · [Prompts.jsx](src/Prompts.jsx) | Expandable MCP directory, workspace skills, and DevOps prompt vault |
 
-### Browser DevOps Utilities
+### Built-In Browser DevOps Utilities (21 Tools)
 
-| Utility | Actions | Utility | Actions |
+Every utility runs 100% locally in your browser with zero server round-trips, 1-click sample payloads, and instant Copy/Clear controls:
+
+| Utility | Capabilities & Syntax Choices | Utility | Capabilities & Syntax Choices |
 | :--- | :--- | :--- | :--- |
-| **Base64 / URL** | UTF-8 Encode · Decode | **MAC / IP / Subnet** | Colon/Hyphen/Dot · Binary/Hex/Dec · CIDR Calc |
-| **JSON / YAML** | Format · Minify · YAML ↔ JSON | **Cron / Chmod / HTTP** | 5-Field Parser · Octal ↔ Symbolic · Status Lookup |
-| **JWT / Hash / Secrets** | Header+Payload+Expiry · SHA-256/512/1 · 256-bit Keys | **CLI & Infra Refs** | Docker · Kubectl · Terraform · AWS · Ports · CIDR · SSL |
-| **Regex / Sed / Awk** | Test · Match · Find/Replace · Extract · Count | **MS Admin** | AD · Microsoft Graph · Exchange Online · PowerShell |
-| **Timestamp / UUID** | Unix ↔ UTC/Local · Bulk v4 UUIDs | **Downloads** | [PDF](https://parkingpet.github.io/Mustafa_McLinn_Resume_2025.pdf) · [TXT](https://parkingpet.github.io/resume.txt) · [Cheat Sheet](https://parkingpet.github.io/devops_cheatsheet.txt) · [Visitor Diagnostics](https://parkingpet.github.io/visitor.html) |
+| **Base64 / URL** | UTF-8 Encode · Decode · Query string samples | **MAC / IP / Subnet** | Colon/Hyphen/Dot · Binary/Hex/Dec · CIDR Subnet Calc |
+| **JSON / YAML** | Format · Minify · Bidirectional YAML ↔ JSON | **Cron / Chmod / HTTP** | 5-Field Parser + Syntax Guide · Octal ↔ Symbolic · Status Lookup |
+| **JWT / Hash / Secrets** | Header + Payload + Expiry Check · SHA-256/512/1 · 256-bit Keys | **CLI Reference Decks** | Docker · Kubectl · Terraform/OpenTofu · AWS · GCP/Azure · Git · Linux · Net · Ansible · Python/uv |
+| **Regex / Sed / Awk** | Test · Match · Regex/Sed/Awk Syntax Refs · Find/Replace · Sort/Dedup | **Infra & MS Admin** | Ports · CIDR · SSL · SSH Tunnels · UFW/nftables · Nginx · AD · Graph · Exchange Online · Entra/Intune |
+| **Timestamp / UUID** | Unix ↔ UTC/Local · Bulk v4 UUIDs | **Downloads** | [Resume PDF](https://parkingpet.github.io/Mustafa_McLinn_Resume_2025.pdf) · [Resume TXT](https://parkingpet.github.io/resume.txt) · [DevOps Cheat Sheet](https://parkingpet.github.io/devops_cheatsheet.txt) · [Visitor Diagnostics](https://parkingpet.github.io/visitor.html) |
 
 <details>
 <summary>Cloud consoles &amp; modern platform quick links</summary>

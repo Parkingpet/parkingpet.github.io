@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { resumeData } from '../../resumeData';
 import { DevToolsMotionGraphic, KineticText, SPRING_SPIN } from '../motion/MotionSystem';
 import { CLI_INSTALL_COMMANDS, QUICK_LINK_GROUPS } from './quickLinksData';
+import { CLI_SYNTAX_DECKS, INFRA_SYNTAX_DECKS, MSADMIN_SYNTAX_DECKS, TOOL_SAMPLES } from './toolPresets';
 
 const HTTP_STATUS_MAP = {
   200: ['OK', 'Request succeeded normally.'],
@@ -221,6 +222,15 @@ export default function Tools() {
         '0 0 * * *      → Daily at 00:00 UTC\n' +
         '0 9 * * 1-5    → Weekdays at 09:00\n' +
         '0 2 * * 0      → Weekly on Sunday at 02:00'
+      ),
+      syntaxGuide: () => setOutput(
+        '┌───────── minute (0 - 59)\n' +
+        '│ ┌─────── hour (0 - 23)\n' +
+        '│ │ ┌───── day of month (1 - 31)\n' +
+        '│ │ │ ┌─── month (1 - 12)\n' +
+        '│ │ │ │ ┌─ day of week (0 - 6, Sun = 0)\n' +
+        '* * * * *\n\n' +
+        'Operators: * (any)  , (list)  - (range)  / (step)'
       )
     },
     chmod: {
@@ -388,7 +398,13 @@ export default function Tools() {
           const matches = target.match(regex);
           setOutput(matches ? matches.join('\n') : 'No matches');
         } catch (e) { setOutput(`Error: ${e.message}`); }
-      }
+      },
+      syntaxRef: () => setOutput(
+        'Flags: g (global) · i (case-insensitive) · m (multiline)\n' +
+        '\\d (digit)  \\w (word)  \\s (whitespace)  \\b (word boundary)\n' +
+        '^ (start)   $ (end)    + (1+)  * (0+)  ? (optional)  {n,m}\n' +
+        '(?:...) non-capturing group · (?=...) positive lookahead'
+      )
     },
     mac: {
       name: 'MAC Format',
@@ -453,29 +469,47 @@ export default function Tools() {
         const lines = input.split('\n').filter((l) => l.trim());
         const words = input.split(/\s+/).filter(Boolean).length;
         setOutput(`Non-empty lines: ${lines.length}\nWords:           ${words}\nCharacters:      ${input.length}`);
-      }
+      },
+      sortDedup: () => {
+        const unique = Array.from(new Set(input.split('\n').map((l) => l.trim()).filter(Boolean))).sort();
+        setOutput(unique.join('\n'));
+      },
+      sedSyntax: () => setOutput(
+        "# Common sed CLI Syntax\nsed 's/old/new/g' file.txt             # Replace all occurrences\nsed -i.bak 's/foo/bar/g' file.txt      # In-place edit with backup\nsed '/^#/d; /^$/d' config.conf         # Strip comments & blank lines\nsed -n '10,25p' app.log                # Print lines 10 through 25"
+      ),
+      awkSyntax: () => setOutput(
+        "# Common awk CLI Syntax\nawk -F',' '{print $1, $3}' data.csv    # Print columns 1 and 3\nawk '$3 > 500 {print $0}' access.log   # Filter by numeric column\nawk '{count[$1]++} END {for (k in count) print count[k], k}' log | sort -nr"
+      )
     },
     cli: {
       name: 'CLI Refs',
-      docker: () => setOutput('docker ps -a\ndocker compose up -d --build\ndocker logs -f --tail 100 <container>'),
-      kubectl: () => setOutput('kubectl get pods -A\nkubectl describe pod <name>\nkubectl logs -f deploy/<name>'),
-      terraform: () => setOutput('terraform init -upgrade\nterraform plan -out=tfplan\nterraform apply tfplan'),
-      aws: () => setOutput('aws sts get-caller-identity\naws s3 ls\naws ec2 describe-instances --output table'),
-      git: () => setOutput('git status -sb\ngit log --oneline --graph -n 15\ngit switch -c feature/name')
+      docker: () => setOutput(CLI_SYNTAX_DECKS.docker),
+      kubectl: () => setOutput(CLI_SYNTAX_DECKS.kubectl),
+      terraform: () => setOutput(CLI_SYNTAX_DECKS.terraform),
+      aws: () => setOutput(CLI_SYNTAX_DECKS.aws),
+      gcpAzure: () => setOutput(CLI_SYNTAX_DECKS.gcpAzure),
+      git: () => setOutput(CLI_SYNTAX_DECKS.git),
+      linux: () => setOutput(CLI_SYNTAX_DECKS.linux),
+      network: () => setOutput(CLI_SYNTAX_DECKS.network),
+      ansible: () => setOutput(CLI_SYNTAX_DECKS.ansible),
+      pythonUv: () => setOutput(CLI_SYNTAX_DECKS.pythonUv)
     },
     infrastructure: {
       name: 'Infra Refs',
-      ports: () => setOutput('SSH: 22 | DNS: 53 | HTTP: 80 | HTTPS: 443\nPostgreSQL: 5432 | Redis: 6379 | MongoDB: 27017\nPrometheus: 9090 | Grafana: 3000 | K8s API: 6443'),
-      cidr: () => setOutput('10.0.0.0/8     (RFC 1918 Private)\n172.16.0.0/12  (RFC 1918 Private)\n192.168.0.0/16 (RFC 1918 Private)\n100.64.0.0/10  (CGNAT / Tailscale)'),
-      dns: () => setOutput('1.1.1.1        Cloudflare DNS\n8.8.8.8        Google Public DNS\n9.9.9.9        Quad9 Security DNS'),
-      ssl: () => setOutput('openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365 -nodes\nopenssl s_client -connect example.com:443 -servername example.com </dev/null')
+      ports: () => setOutput(INFRA_SYNTAX_DECKS.ports),
+      cidr: () => setOutput(INFRA_SYNTAX_DECKS.cidr),
+      ssl: () => setOutput(INFRA_SYNTAX_DECKS.ssl),
+      sshTunnels: () => setOutput(INFRA_SYNTAX_DECKS.sshTunnels),
+      firewall: () => setOutput(INFRA_SYNTAX_DECKS.firewall),
+      nginxProxy: () => setOutput(INFRA_SYNTAX_DECKS.nginxProxy)
     },
     msadmin: {
       name: 'MS Admin',
-      adcommands: () => setOutput('Get-ADUser -Filter * -Properties LastLogonDate\nGet-ADGroupMember -Identity "Domain Admins"\nSearch-ADAccount -LockedOut'),
-      graph: () => setOutput('Connect-MgGraph -Scopes "User.Read.All","Directory.Read.All"\nGet-MgUser -All | Select DisplayName,UserPrincipalName\nGet-MgSubscribedSku'),
-      exchange: () => setOutput('Connect-ExchangeOnline\nGet-EXOMailbox -ResultSize Unlimited\nGet-MessageTrace -StartDate (Get-Date).AddDays(-2) -EndDate (Get-Date)'),
-      powershell: () => setOutput('Test-NetConnection -ComputerName host -Port 443\nGet-Service | Where-Object Status -eq Running\nGet-EventLog -LogName System -Newest 25')
+      adcommands: () => setOutput(MSADMIN_SYNTAX_DECKS.adcommands),
+      graph: () => setOutput(MSADMIN_SYNTAX_DECKS.graph),
+      exchange: () => setOutput(MSADMIN_SYNTAX_DECKS.exchange),
+      entraIntune: () => setOutput(MSADMIN_SYNTAX_DECKS.entraIntune),
+      powershell: () => setOutput(MSADMIN_SYNTAX_DECKS.powershell)
     },
     downloads: { name: 'Downloads' },
     contact: {
@@ -583,6 +617,25 @@ export default function Tools() {
 
         {!isCollapsed && (
           <>
+            {needsInput && TOOL_SAMPLES[activeTab] && (
+              <div style={styles.samplesRow}>
+                <span style={styles.samplesLabel}>Samples:</span>
+                {TOOL_SAMPLES[activeTab].map((sample) => (
+                  <button
+                    key={sample.label}
+                    type="button"
+                    onClick={() => {
+                      setInput(sample.value);
+                      setPulseCount((c) => c + 1);
+                    }}
+                    style={styles.samplePill}
+                  >
+                    + {sample.label}
+                  </button>
+                ))}
+              </div>
+            )}
+
             {needsInput && (
               <textarea
                 value={input}
@@ -803,6 +856,30 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     gap: '6px'
+  },
+  samplesRow: {
+    display: 'flex',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: '6px'
+  },
+  samplesLabel: {
+    fontSize: '11px',
+    fontFamily: 'var(--font-mono)',
+    color: '#86a896',
+    textTransform: 'uppercase',
+    letterSpacing: '0.06em'
+  },
+  samplePill: {
+    padding: '3px 9px',
+    borderRadius: '999px',
+    background: 'rgba(11, 36, 23, 0.85)',
+    border: '1px solid rgba(74, 222, 128, 0.34)',
+    color: '#bbf7d0',
+    fontSize: '11.5px',
+    fontWeight: 600,
+    cursor: 'pointer',
+    transition: 'border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease'
   },
   toolTitle: {
     margin: 0,
