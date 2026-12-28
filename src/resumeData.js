@@ -17,7 +17,7 @@ export const resumeData = {
   },
   
   summary: [
-    "Infrastructure architect specializing in enterprise-scale hybrid cloud environments (AWS, GCP, Azure) — rooted in an early career as a visual effects systems administrator in San Francisco supporting Pixar's RenderMan on SGI IRIX workstations. Expert in infrastructure-as-code (Terraform, Ansible, Chef), containerization (Docker, Kubernetes), and CI/CD pipeline design. Proficient in multi-cloud orchestration, zero-downtime deployments, and infrastructure consolidation strategies applicable to post-acquisition technical integration and platform rationalization.",
+    "Infrastructure architect specializing in enterprise-scale hybrid cloud environments (AWS, GCP, Azure) — rooted in an early career as a San Francisco visual effects systems administrator supporting film studios including Giant Killer Robots (The Matrix films) and numerous feature productions with Pixar's RenderMan on SGI IRIX, before expanding into Microsoft Exchange 5.5 enterprise messaging and modern DevOps & Infrastructure Delivery. Expert in infrastructure-as-code (Terraform, Ansible, Chef), containerization (Docker, Kubernetes), and CI/CD pipeline design.",
     "Technical depth spans configuration management, container orchestration, infrastructure automation, multi-user JupyterHub notebook environments, on-device quantized INT8 TensorFlow Lite inference on Google Coral Edge TPU, and cross-platform systems integration. Experienced with infrastructure migrations, multi-environment deployments, technical due diligence, and cost optimization through resource consolidation. Strong foundation in scripting (Bash, PowerShell, Python), network architecture, security hardening, and translating infrastructure requirements into scalable, maintainable solutions—critical for M&A technical integration and operational excellence."
   ],
 
@@ -245,13 +245,14 @@ export const resumeData = {
       ]
     },
     {
-      company: "San Francisco Film Production Studio",
+      company: "San Francisco VFX & Film Production Studios",
       title: "Visual Effects Systems Administrator (Career Origin)",
       date: "Early Career",
       achievements: [
-        "Started career as a visual effects administrator for a small movie production company in San Francisco",
+        "Started career as a visual effects systems administrator for a small San Francisco movie production studio, later supporting VFX companies including Giant Killer Robots on The Matrix films and numerous other feature productions",
         "Administered Silicon Graphics (SGI) workstations, networked CG pipelines, Autodesk Maya, Adobe After Effects, and NewTek Video Toaster environments",
-        "Supported Pixar's RenderMan rendering pipeline on SGI IRIX machines for film production workloads"
+        "Supported Pixar's RenderMan rendering pipeline on SGI IRIX machines for high-throughput feature-film visual effects",
+        "Transitioned from film VFX infrastructure into enterprise messaging (Microsoft Exchange 5.5 support) and progressively into large-scale DevOps and Infrastructure Delivery"
       ]
     }
   ],

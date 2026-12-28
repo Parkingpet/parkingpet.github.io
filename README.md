@@ -19,7 +19,7 @@
 
 ## About & Core Stack
 
-Infrastructure architect and independent consultant with 25+ years of experience — starting as a visual effects systems administrator in San Francisco supporting Pixar's RenderMan on SGI IRIX workstations, and spanning hybrid cloud (AWS, GCP, Azure), infrastructure-as-code (Terraform, Ansible, Chef), container orchestration (Docker, Kubernetes), machine-learning compute (JupyterHub, Google Coral Edge TPU running quantized INT8 TensorFlow Lite models, NVIDIA CUDA), and enterprise IT operations. Highlights include 4,500+ zero-downtime live Linux upgrades, 24/7 global VFX and cloud operations, MSP automation (HaloPSA + Microsoft Graph API), healthcare NOC engineering, on-device Edge TPU inference prototyping, and community radio studio builds.
+Infrastructure architect and independent consultant with 25+ years of experience — starting in San Francisco film VFX (supporting studios including **Giant Killer Robots** on *The Matrix* films and numerous other feature productions with Maya, After Effects, Video Toaster, and Pixar's RenderMan on SGI IRIX), transitioning into enterprise messaging (**Microsoft Exchange 5.5**), and evolving into modern **DevOps & Infrastructure Delivery** across hybrid cloud (AWS, GCP, Azure), infrastructure-as-code (Terraform, Ansible, Chef), container orchestration (Docker, Kubernetes), and machine-learning compute (JupyterHub, Google Coral Edge TPU running quantized INT8 TensorFlow Lite models, NVIDIA CUDA). Highlights include 4,500+ zero-downtime live Linux upgrades, 24/7 global VFX and cloud operations, MSP automation (HaloPSA + Microsoft Graph API), healthcare NOC engineering, on-device Edge TPU inference prototyping, and community radio studio builds.
 
 | Domain | Technologies & Capabilities |
 | :--- | :--- |
@@ -44,7 +44,7 @@ Infrastructure architect and independent consultant with 25+ years of experience
 | **Workday** | Systems Engineer | May 2016 – Aug 2017 | 4,500+ zero-downtime CentOS live upgrades across global Chef nodes, DirtyCow remediation, ZooKeeper/Kafka/Docker operations |
 | **John Muir Health** | LAN Engineer | Mar 2015 – Mar 2016 | 24/7 healthcare LAN/NOC, Cisco VLAN/wireless security, L3 O365/AD/Epic escalations, PowerShell/Azure onboarding |
 | **Earlier Roles** | Banking, Retail, Telecom & VFX | 2000 – 2011 | First Republic Bank (SCCM/AD), Concord Feed & Fuel (sole IT, XenApp, Red Hat), UCSF Poison Control, SnoCap, Ticket Planet, Dimension 7 |
-| **San Francisco Film Production** | Visual Effects Systems Administrator *(Career Origin)* | Early Career | Started in film VFX administering Maya, After Effects, NewTek Video Toaster, and SGI workstations; supported Pixar's RenderMan on SGI IRIX machines |
+| **San Francisco VFX & Film Production** | Visual Effects Systems Administrator *(Career Origin)* | Early Career | Supported film VFX studios including **Giant Killer Robots** (*The Matrix* films) and numerous feature productions (Maya, After Effects, Video Toaster, Pixar's RenderMan on SGI IRIX), later transitioning into **Microsoft Exchange 5.5** support and enterprise DevOps & Infrastructure Delivery |
 
 <details>
 <summary>Detailed responsibilities by role</summary>
@@ -54,7 +54,7 @@ Infrastructure architect and independent consultant with 25+ years of experience
 - **RevisionFX (2004–2024):** Administered EC2, S3, CloudFront, Route 53, and Microsoft 365; authored Python log/migration scripts and automated chat/LLM support-triage prototypes across global regions.
 - **Workday (2016–2017):** Authored Chef cookbooks and Knife workflows, produced self-service upgrade videos, and coordinated global datacenter rollouts via Gerrit and Jenkins.
 - **John Muir Health (2015–2016):** Monitored enterprise networks with SNMP, NetFlow, and packet capture while maintaining patient-safety uptime targets.
-- **San Francisco Film Production (Career Origin):** Began career as a visual effects administrator for a small San Francisco movie production company, maintaining SGI workstations, Maya, After Effects, NewTek Video Toaster, and Pixar's RenderMan on SGI IRIX machines.
+- **San Francisco VFX & Film Production (Career Origin):** Began career as a visual effects administrator for San Francisco film production and VFX studios — including supporting **Giant Killer Robots** on *The Matrix* films and numerous other feature productions — maintaining SGI workstations, Maya, After Effects, NewTek Video Toaster, and Pixar's RenderMan on SGI IRIX before expanding into Microsoft Exchange 5.5 enterprise messaging and modern DevOps & Infrastructure Delivery.
 
 </details>
 
