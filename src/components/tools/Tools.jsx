@@ -2,11 +2,66 @@ import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { resumeData } from '../../resumeData';
 import { DevToolsMotionGraphic, KineticText, SPRING_SPIN } from '../motion/MotionSystem';
+import { CLI_INSTALL_COMMANDS, QUICK_LINK_GROUPS } from './quickLinksData';
+
+const HTTP_STATUS_MAP = {
+  200: ['OK', 'Request succeeded normally.'],
+  201: ['Created', 'Resource successfully created (typical for POST).'],
+  204: ['No Content', 'Succeeded with empty response body (common for DELETE/PUT).'],
+  301: ['Moved Permanently', 'Permanent redirect; browsers and CDNs cache aggressively.'],
+  302: ['Found', 'Temporary redirect; check Location header.'],
+  304: ['Not Modified', 'Cached copy still valid (ETag / If-Modified-Since matched).'],
+  400: ['Bad Request', 'Malformed payload, invalid JSON, or missing required parameter.'],
+  401: ['Unauthorized', 'Missing or expired authentication token / credentials.'],
+  403: ['Forbidden', 'Authenticated, but IAM/RBAC/WAF policy denies access.'],
+  404: ['Not Found', 'Route or resource missing; verify ingress/rewrite rules.'],
+  408: ['Request Timeout', 'Client took too long to send the request.'],
+  409: ['Conflict', 'State or version conflict (duplicate key or stale ETag).'],
+  418: ["I'm a Teapot", 'RFC 2324 Easter egg; occasionally used by WAFs to block bots.'],
+  422: ['Unprocessable Entity', 'Syntax valid, but schema or semantic validation failed.'],
+  429: ['Too Many Requests', 'Rate limit hit; inspect Retry-After header and backoff.'],
+  500: ['Internal Server Error', 'Unhandled backend exception; check application logs.'],
+  502: ['Bad Gateway', 'Upstream origin/pod returned invalid response or crashed.'],
+  503: ['Service Unavailable', 'Origin overloaded, draining, or failing health checks.'],
+  504: ['Gateway Timeout', 'Upstream did not respond before proxy/LB timeout.']
+};
+
+const TOOL_PLACEHOLDERS = {
+  base64: 'Enter UTF-8 text to encode or Base64 string to decode…',
+  json: '{"service":"api","replicas":3,"healthy":true}',
+  yaml: 'Paste simple key: value YAML (for YAML→JSON) or JSON object (for JSON→YAML)…',
+  timestamp: 'Enter Unix seconds (e.g. 1735689600) or ISO date (e.g. 2026-12-28T00:00:00Z)…',
+  uuid: 'Click Generate or Bulk5 to create cryptographically random v4 UUIDs…',
+  secret: 'Click Password32, HexKey256, or UrlToken to generate secure secrets…',
+  url: 'Enter URL or query text to encode/decode…',
+  sha256: 'Enter text to hash with SHA-256, SHA-512, or SHA-1…',
+  jwt: 'Paste a JWT (header.payload.signature) to inspect header, payload & expiry…',
+  cron: 'Enter 5-field cron (e.g. */15 9-17 * * 1-5) or click a preset…',
+  chmod: 'Enter octal (e.g. 755, 644, 600) or symbolic (e.g. rwxr-xr-x)…',
+  http: 'Enter HTTP status code (e.g. 429, 502, 304) or click a class preset…',
+  regex: 'Line 1: regex pattern\nLine 2: flags (e.g. gi)\nLine 3+: text to test…',
+  mac: 'Enter MAC address in any format (e.g. aa:bb:cc:dd:ee:ff or aabb.ccdd.eeff)…',
+  ip: 'Enter IPv4 address (e.g. 192.168.1.10)…',
+  subnet: 'Enter IPv4 CIDR block (e.g. 10.24.0.0/22 or 192.168.1.0/24)…',
+  sedawk: 'Line 1: pattern / delimiter / op\nLine 2: replacement / field#\nLine 3+: text…'
+};
+
+function describeCronField(val, unit, names) {
+  if (val === '*') return `every ${unit}`;
+  if (val.startsWith('*/')) return `every ${val.slice(2)} ${unit}s`;
+  if (names && names[val]) return names[val];
+  if (val.includes('-')) {
+    const [a, b] = val.split('-');
+    return `${names?.[a] || a} through ${names?.[b] || b}`;
+  }
+  return `${unit} ${val}`;
+}
 
 export default function Tools() {
   const [activeTab, setActiveTab] = useState('base64');
   const [input, setInput] = useState('');
   const [output, setOutput] = useState('');
+  const [copiedId, setCopiedId] = useState('');
   const [pulseCount, setPulseCount] = useState(0);
   const [collapsedTools, setCollapsedTools] = useState({});
   const [collapsedLinks, setCollapsedLinks] = useState({
@@ -15,363 +70,418 @@ export default function Tools() {
     azure: true,
     aws: true,
     gcp: true,
-    docs: true,
-    testing: true,
-    registries: true,
     cliCurls: true
   });
+
+  const copyText = (text, id) => {
+    if (!text) return;
+    navigator.clipboard?.writeText(text).then(() => {
+      setCopiedId(id);
+      setTimeout(() => setCopiedId((prev) => (prev === id ? '' : prev)), 1600);
+    }).catch(() => {});
+  };
+
+  const hashWith = async (algo) => {
+    try {
+      const data = new TextEncoder().encode(input);
+      const buf = await crypto.subtle.digest(algo, data);
+      const hex = Array.from(new Uint8Array(buf))
+        .map((b) => b.toString(16).padStart(2, '0'))
+        .join('');
+      setOutput(`${algo}: ${hex}`);
+    } catch {
+      setOutput(`Error generating ${algo} hash`);
+    }
+  };
 
   const tools = {
     base64: {
       name: 'Base64',
-      encode: () => { if (input.length > 5000) { setOutput('Error: Input too long'); return; } setOutput(btoa(input)); },
+      encode: () => {
+        if (input.length > 10000) { setOutput('Error: Input too long'); return; }
+        try {
+          const bytes = new TextEncoder().encode(input);
+          let binary = '';
+          bytes.forEach((b) => { binary += String.fromCharCode(b); });
+          setOutput(btoa(binary));
+        } catch { setOutput('Error encoding Base64'); }
+      },
       decode: () => {
-        if (input.length > 7000) { setOutput('Error: Input too long'); return; }
-        try { setOutput(atob(input)) } catch { setOutput('Invalid base64') }
+        if (input.length > 14000) { setOutput('Error: Input too long'); return; }
+        try {
+          const binary = atob(input.trim());
+          const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+          setOutput(new TextDecoder().decode(bytes));
+        } catch { setOutput('Invalid Base64 string'); }
       }
     },
     json: {
       name: 'JSON',
       format: () => {
-        if (input.length > 10000) { setOutput('Error: Input too long'); return; }
-        try { setOutput(JSON.stringify(JSON.parse(input), null, 2)) } 
-        catch { setOutput('Invalid JSON') }
+        if (input.length > 25000) { setOutput('Error: Input too long'); return; }
+        try { setOutput(JSON.stringify(JSON.parse(input), null, 2)); }
+        catch (e) { setOutput(`Invalid JSON: ${e.message}`); }
       },
       minify: () => {
-        if (input.length > 10000) { setOutput('Error: Input too long'); return; }
-        try { setOutput(JSON.stringify(JSON.parse(input))) } 
-        catch { setOutput('Invalid JSON') }
+        if (input.length > 25000) { setOutput('Error: Input too long'); return; }
+        try { setOutput(JSON.stringify(JSON.parse(input))); }
+        catch (e) { setOutput(`Invalid JSON: ${e.message}`); }
       }
     },
-    timestamp: {
-      name: 'Timestamp',
-      toDate: () => { if (input.length > 50) { setOutput('Error: Input too long'); return; } setOutput(new Date(parseInt(input) * 1000).toISOString()); },
-      toUnix: () => { if (input.length > 50) { setOutput('Error: Input too long'); return; } setOutput(Math.floor(new Date(input).getTime() / 1000).toString()); },
-      now: () => setOutput(Math.floor(Date.now() / 1000).toString())
-    },
-    uuid: {
-      name: 'UUID',
-      generate: () => setOutput(crypto.randomUUID())
-    },
-    url: {
-      name: 'URL',
-      encode: () => { if (input.length > 5000) { setOutput('Error: Input too long'); return; } setOutput(encodeURIComponent(input)); },
-      decode: () => {
-        if (input.length > 5000) { setOutput('Error: Input too long'); return; }
-        try { setOutput(decodeURIComponent(input)) } 
-        catch { setOutput('Invalid URL encoding') }
-      }
-    },
-    sha256: {
-      name: 'SHA-256',
-      hash: async () => {
+    yaml: {
+      name: 'YAML ↔ JSON',
+      yamlToJson: () => {
         try {
-          const encoder = new TextEncoder();
-          const data = encoder.encode(input);
-          const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-          const hashArray = Array.from(new Uint8Array(hashBuffer));
-          const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-          setOutput(hashHex);
-        } catch { setOutput('Error generating hash') }
-      }
-    },
-    regex: {
-      name: 'Regex',
-      test: () => {
-        try {
-          if (input.length > 1024) throw new Error('Input too long');
-          const [pattern, flags] = input.split('\n');
-          if (pattern.length > 128) throw new Error('Pattern too long');
-          const regex = new RegExp(pattern, flags || '');
-          setOutput(regex.test(input) ? 'Match found' : 'No match');
-        } catch (e) { setOutput('Error: ' + e.message) }
+          if (input.length > 4096) throw new Error('Input too long');
+          const obj = {};
+          input.split('\n').forEach((line) => {
+            const trimmed = line.trim();
+            if (!trimmed || trimmed.startsWith('#')) return;
+            const colonIndex = trimmed.indexOf(':');
+            if (colonIndex !== -1) {
+              const key = trimmed.slice(0, colonIndex).trim();
+              let val = trimmed.slice(colonIndex + 1).trim();
+              if (val === 'true') val = true;
+              else if (val === 'false') val = false;
+              else if (/^-?\d+(\.\d+)?$/.test(val)) val = Number(val);
+              if (key) obj[key] = val;
+            }
+          });
+          setOutput(JSON.stringify(obj, null, 2));
+        } catch (e) { setOutput(`Error: ${e.message}`); }
       },
-      match: () => {
+      jsonToYaml: () => {
         try {
-          if (input.length > 1024) throw new Error('Input too long');
-          const [pattern, flags] = input.split('\n');
-          if (pattern.length > 128) throw new Error('Pattern too long');
-          const regex = new RegExp(pattern, flags || 'g');
-          const matches = input.match(regex);
-          setOutput(matches ? matches.join('\n') : 'No matches');
-        } catch (e) { setOutput('Error: ' + e.message) }
+          const parsed = JSON.parse(input);
+          const toYaml = (val, indent = 0) => {
+            const pad = '  '.repeat(indent);
+            if (Array.isArray(val)) {
+              return val.map((item) => `${pad}- ${typeof item === 'object' && item !== null ? '\n' + toYaml(item, indent + 1) : item}`).join('\n');
+            }
+            if (typeof val === 'object' && val !== null) {
+              return Object.entries(val)
+                .map(([k, v]) => (typeof v === 'object' && v !== null ? `${pad}${k}:\n${toYaml(v, indent + 1)}` : `${pad}${k}: ${v}`))
+                .join('\n');
+            }
+            return `${pad}${val}`;
+          };
+          setOutput(toYaml(parsed));
+        } catch (e) { setOutput(`Invalid JSON: ${e.message}`); }
       }
     },
     jwt: {
       name: 'JWT Decoder',
       decode: () => {
         try {
-          const parts = input.split('.');
-          if (parts.length !== 3) throw new Error('Invalid JWT');
-          const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
-          const pad = base64.length % 4;
-          const padded = pad ? base64 + '='.repeat(4 - pad) : base64;
-          const payload = JSON.parse(atob(padded));
-          setOutput(JSON.stringify(payload, null, 2));
-        } catch { setOutput('Invalid JWT token') }
-      }
-    },
-    yaml: {
-      name: 'YAML to JSON',
-      convert: () => {
-        try {
-          if (input.length > 2048) throw new Error('Input too long');
-          const lines = input.split('\n');
-          const obj = {};
-          lines.forEach(line => {
-            const colonIndex = line.indexOf(':');
-            if (colonIndex !== -1) {
-              const key = line.slice(0, colonIndex).trim();
-              const value = line.slice(colonIndex + 1).trim();
-              if (key) obj[key] = value;
-            }
-          });
-          setOutput(JSON.stringify(obj, null, 2));
-        } catch (e) { setOutput('Error: ' + e.message) }
-      }
-    },
-    mac: {
-      name: 'MAC Formatter',
-      colon: () => {
-        if (input.length > 1000) { setOutput('Error: Input too long'); return; }
-        const clean = input.replace(/[^a-fA-F0-9]/g, '');
-        if (clean.length !== 12) { setOutput('Invalid MAC address length'); return; }
-        setOutput(clean.match(/.{1,2}/g).join(':').toUpperCase());
-      },
-      hyphen: () => {
-        if (input.length > 1000) { setOutput('Error: Input too long'); return; }
-        const clean = input.replace(/[^a-fA-F0-9]/g, '');
-        if (clean.length !== 12) { setOutput('Invalid MAC address length'); return; }
-        setOutput(clean.match(/.{1,2}/g).join('-').toUpperCase());
-      },
-      dot: () => {
-        if (input.length > 1000) { setOutput('Error: Input too long'); return; }
-        const clean = input.replace(/[^a-fA-F0-9]/g, '');
-        if (clean.length !== 12) { setOutput('Invalid MAC address length'); return; }
-        setOutput(clean.match(/.{1,4}/g).join('.').toLowerCase());
-      },
-      continuous: () => {
-        if (input.length > 1000) { setOutput('Error: Input too long'); return; }
-        const clean = input.replace(/[^a-fA-F0-9]/g, '');
-        if (clean.length !== 12) { setOutput('Invalid MAC address length'); return; }
-        setOutput(clean.toUpperCase());
-      }
-    },
-    ip: {
-      name: 'IP Converter',
-      binary: () => {
-        try {
-          if (input.length > 50) { setOutput('Error: Input too long'); return; }
-          const octets = input.split('.');
-          if (octets.length !== 4) throw new Error();
-          const isValid = (n) => /^\d+$/.test(n) && parseInt(n) >= 0 && parseInt(n) <= 255;
-          if (octets.some(n => !isValid(n))) throw new Error('Invalid octet');
-          const bin = octets.map(n => parseInt(n).toString(2).padStart(8, '0')).join('.');
-          setOutput(bin);
-        } catch { setOutput('Invalid IPv4 address') }
-      },
-      hex: () => {
-        try {
-          if (input.length > 50) { setOutput('Error: Input too long'); return; }
-          const octets = input.split('.');
-          if (octets.length !== 4) throw new Error();
-          const isValid = (n) => /^\d+$/.test(n) && parseInt(n) >= 0 && parseInt(n) <= 255;
-          if (octets.some(n => !isValid(n))) throw new Error('Invalid octet');
-          const hex = octets.map(n => parseInt(n).toString(16).padStart(2, '0')).join('.');
-          setOutput(hex.toUpperCase());
-        } catch { setOutput('Invalid IPv4 address') }
-      },
-      decimal: () => {
-        try {
-          if (input.length > 50) { setOutput('Error: Input too long'); return; }
-          const octets = input.split('.');
-          if (octets.length !== 4) throw new Error();
-          const isValid = (n) => /^\d+$/.test(n) && parseInt(n) >= 0 && parseInt(n) <= 255;
-          if (octets.some(n => !isValid(n))) throw new Error('Invalid octet');
-          let dec = 0;
-          for (let i = 0; i < 4; i++) {
-            dec += parseInt(octets[i]) * Math.pow(256, 3 - i);
+          const parts = input.trim().split('.');
+          if (parts.length !== 3) throw new Error('Expected 3 dot-separated segments');
+          const decodePart = (seg) => {
+            const b64 = seg.replace(/-/g, '+').replace(/_/g, '/');
+            const padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
+            return JSON.parse(atob(padded));
+          };
+          const header = decodePart(parts[0]);
+          const payload = decodePart(parts[1]);
+          let status = 'No exp claim';
+          if (typeof payload.exp === 'number') {
+            const expDate = new Date(payload.exp * 1000);
+            const expired = Date.now() > expDate.getTime();
+            status = `${expired ? 'EXPIRED' : 'VALID'} (${expDate.toISOString()})`;
           }
-          setOutput(dec.toString());
-        } catch { setOutput('Invalid IPv4 address') }
+          setOutput(
+            `Status: ${status}\n\nHeader:\n${JSON.stringify(header, null, 2)}\n\nPayload:\n${JSON.stringify(payload, null, 2)}`
+          );
+        } catch (e) { setOutput(`Invalid JWT token: ${e.message}`); }
       }
     },
-    cli: {
-      name: 'CLI Commands',
-      docker: () => setOutput('docker ps\ndocker build -t image:tag .\ndocker run -d image:tag'),
-      kubectl: () => setOutput('kubectl get pods\nkubectl apply -f deployment.yaml\nkubectl logs pod-name'),
-      git: () => setOutput('git clone <repo>\ngit checkout -b feature\ngit push origin feature'),
-      terraform: () => setOutput('terraform init\nterraform plan\nterraform apply'),
-      aws: () => setOutput('aws s3 ls\naws ec2 describe-instances\naws lambda list-functions')
+    cron: {
+      name: 'Cron Parser',
+      parse: () => {
+        const expr = input.trim();
+        const parts = expr.split(/\s+/);
+        if (parts.length !== 5) {
+          setOutput('Expected 5 space-separated fields: min hour dom month dow\nExample: */15 9-17 * * 1-5');
+          return;
+        }
+        const [min, hr, dom, mon, dow] = parts;
+        const days = { '0': 'Sun', '1': 'Mon', '2': 'Tue', '3': 'Wed', '4': 'Thu', '5': 'Fri', '6': 'Sat', '7': 'Sun' };
+        const months = { '1': 'Jan', '2': 'Feb', '3': 'Mar', '4': 'Apr', '5': 'May', '6': 'Jun', '7': 'Jul', '8': 'Aug', '9': 'Sep', '10': 'Oct', '11': 'Nov', '12': 'Dec' };
+        setOutput(
+          `Expression: ${expr}\n` +
+          `Minute:      ${describeCronField(min, 'minute')}\n` +
+          `Hour:        ${describeCronField(hr, 'hour')}\n` +
+          `Day/Month:   ${describeCronField(dom, 'day')}\n` +
+          `Month:       ${describeCronField(mon, 'month', months)}\n` +
+          `Day/Week:    ${describeCronField(dow, 'weekday', days)}`
+        );
+      },
+      presets: () => setOutput(
+        '*/5 * * * *    → Every 5 minutes\n' +
+        '0 * * * *      → Top of every hour\n' +
+        '0 0 * * *      → Daily at 00:00 UTC\n' +
+        '0 9 * * 1-5    → Weekdays at 09:00\n' +
+        '0 2 * * 0      → Weekly on Sunday at 02:00'
+      )
     },
-    infrastructure: {
-      name: 'Infrastructure',
-      ports: () => setOutput('HTTP: 80\nHTTPS: 443\nSSH: 22\nPostgreSQL: 5432\nMongoDB: 27017\nRedis: 6379'),
-      cidr: () => setOutput('10.0.0.0/8 - Private\n172.16.0.0/12 - Private\n192.168.0.0/16 - Private'),
-      dns: () => setOutput('8.8.8.8 - Google DNS\n1.1.1.1 - Cloudflare DNS\n208.67.222.222 - OpenDNS'),
-      ssl: () => setOutput('Generate: openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365')
+    chmod: {
+      name: 'Chmod Calc',
+      calculate: () => {
+        const val = input.trim();
+        const octalToSym = (d) => `${d & 4 ? 'r' : '-'}${d & 2 ? 'w' : '-'}${d & 1 ? 'x' : '-'}`;
+        if (/^[0-7]{3}$/.test(val)) {
+          const [u, g, o] = val.split('').map(Number);
+          const sym = `${octalToSym(u)}${octalToSym(g)}${octalToSym(o)}`;
+          setOutput(
+            `Octal:    ${val}\n` +
+            `Symbolic: -${sym}\n` +
+            `Owner:    ${octalToSym(u)} (${u})\n` +
+            `Group:    ${octalToSym(g)} (${g})\n` +
+            `Other:    ${octalToSym(o)} (${o})\n` +
+            `Command:  chmod ${val} <target>`
+          );
+          return;
+        }
+        const cleaned = val.replace(/^[-dl]/, '');
+        if (/^[r-][w-][x-][r-][w-][x-][r-][w-][x-]$/.test(cleaned)) {
+          const toOct = (tri) => (tri[0] === 'r' ? 4 : 0) + (tri[1] === 'w' ? 2 : 0) + (tri[2] === 'x' ? 1 : 0);
+          const u = toOct(cleaned.slice(0, 3));
+          const g = toOct(cleaned.slice(3, 6));
+          const o = toOct(cleaned.slice(6, 9));
+          setOutput(`Symbolic: -${cleaned}\nOctal:    ${u}${g}${o}\nCommand:  chmod ${u}${g}${o} <target>`);
+          return;
+        }
+        setOutput('Enter 3-digit octal (e.g. 755, 644, 600) or 9-char symbolic (e.g. rwxr-xr-x).');
+      },
+      common: () => setOutput(
+        '600 (-rw-------) → SSH private keys & secrets\n' +
+        '644 (-rw-r--r--) → Config files & web assets\n' +
+        '700 (drwx------) → Private directories (~/.ssh)\n' +
+        '755 (drwxr-xr-x) → Executables, scripts & public dirs'
+      )
+    },
+    secret: {
+      name: 'Secret Gen',
+      password32: () => {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*-_=+';
+        const bytes = new Uint8Array(32);
+        crypto.getRandomValues(bytes);
+        setOutput(Array.from(bytes, (b) => chars[b % chars.length]).join(''));
+      },
+      hexKey256: () => {
+        const bytes = new Uint8Array(32);
+        crypto.getRandomValues(bytes);
+        setOutput(Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join(''));
+      },
+      urlToken: () => {
+        const bytes = new Uint8Array(32);
+        crypto.getRandomValues(bytes);
+        let bin = '';
+        bytes.forEach((b) => { bin += String.fromCharCode(b); });
+        setOutput(btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''));
+      }
+    },
+    http: {
+      name: 'HTTP Status',
+      lookup: () => {
+        const code = parseInt(input.trim(), 10);
+        const found = HTTP_STATUS_MAP[code];
+        if (!found) {
+          setOutput('Unknown status code. Try 200, 204, 301, 304, 401, 403, 404, 429, 500, 502, 503, 504.');
+          return;
+        }
+        setOutput(`${code} ${found[0]}\n${found[1]}`);
+      },
+      errors4xx5xx: () => {
+        const list = [400, 401, 403, 404, 429, 500, 502, 503, 504]
+          .map((c) => `${c} ${HTTP_STATUS_MAP[c][0]} — ${HTTP_STATUS_MAP[c][1]}`)
+          .join('\n');
+        setOutput(list);
+      }
     },
     subnet: {
       name: 'Subnet Calc',
       calculate: () => {
         try {
-          const cidrPattern = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/;
-          const match = input.match(cidrPattern);
-          if (!match) {
-            setOutput('Invalid CIDR format. Use format: 192.168.1.0/24');
-            return;
-          }
-
+          const match = input.trim().match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/);
+          if (!match) { setOutput('Invalid CIDR format. Use format: 192.168.1.0/24'); return; }
           const octets = match.slice(1, 5).map(Number);
           const prefix = Number(match[5]);
-
-          if (octets.some(o => o > 255 || o < 0) || prefix < 0 || prefix > 32) {
+          if (octets.some((o) => o > 255 || o < 0) || prefix < 0 || prefix > 32) {
             setOutput('Invalid IP or Prefix. Octets must be 0-255, Prefix 0-32.');
             return;
           }
-
-          const ipNum = (octets[0] << 24 | octets[1] << 16 | octets[2] << 8 | octets[3]) >>> 0;
-          const maskNum = (0xffffffff << (32 - prefix)) >>> 0;
+          const ipNum = ((octets[0] << 24) | (octets[1] << 16) | (octets[2] << 8) | octets[3]) >>> 0;
+          const maskNum = prefix === 0 ? 0 : (0xffffffff << (32 - prefix)) >>> 0;
           const networkNum = (ipNum & maskNum) >>> 0;
-          const broadcastNum = (networkNum | ~maskNum) >>> 0;
-
-          const toIP = (num) => [
-            (num >>> 24) & 255,
-            (num >>> 16) & 255,
-            (num >>> 8) & 255,
-            num & 255
-          ].join('.');
-
-          const mask = toIP(maskNum);
-          const network = toIP(networkNum);
-          const broadcast = toIP(broadcastNum);
+          const broadcastNum = (networkNum | (~maskNum >>> 0)) >>> 0;
+          const toIP = (num) => [(num >>> 24) & 255, (num >>> 16) & 255, (num >>> 8) & 255, num & 255].join('.');
           const hosts = prefix >= 31 ? 0 : Math.pow(2, 32 - prefix) - 2;
-          const firstHost = prefix >= 31 ? 'N/A' : toIP(networkNum + 1);
-          const lastHost = prefix >= 31 ? 'N/A' : toIP(broadcastNum - 1);
-
           setOutput(
-            `IP Address: ${octets.join('.')}\n` +
-            `Subnet Mask: ${mask}\n` +
-            `Network Address: ${network}\n` +
-            `Broadcast Address: ${broadcast}\n` +
-            `Total Usable Hosts: ${hosts}\n` +
-            `Host Range: ${firstHost} - ${lastHost}`
+            `IP Address:       ${octets.join('.')}\n` +
+            `Subnet Mask:      ${toIP(maskNum)}\n` +
+            `Network Address:  ${toIP(networkNum)}\n` +
+            `Broadcast:        ${toIP(broadcastNum)}\n` +
+            `Usable Hosts:     ${hosts.toLocaleString()}\n` +
+            `Host Range:       ${prefix >= 31 ? 'N/A' : `${toIP(networkNum + 1)} – ${toIP(broadcastNum - 1)}`}`
           );
-        } catch {
-          setOutput('Error calculating subnet');
-        }
+        } catch { setOutput('Error calculating subnet'); }
       }
     },
-    devops: {
-      name: 'DevOps Tools',
-      cicd: () => setOutput('GitHub Actions\nGitLab CI\nJenkins\nCircleCI\nTravis CI'),
-      monitoring: () => setOutput('Prometheus\nGrafana\nDatadog\nNew Relic\nElasticsearch'),
-      containers: () => setOutput('Docker\nPodman\nContainerd\nCRI-O'),
-      orchestration: () => setOutput('Kubernetes\nDocker Swarm\nNomad\nOpenShift')
+    sha256: {
+      name: 'Hash Gen',
+      sha256: () => hashWith('SHA-256'),
+      sha512: () => hashWith('SHA-512'),
+      sha1: () => hashWith('SHA-1')
     },
-    msadmin: {
-      name: 'MS Admin',
-      adcommands: () => setOutput('Get-ADUser -Filter *\nNew-ADUser -Name "User"\nSet-ADUser -Identity user -Title "Title"'),
-      powershell: () => setOutput('Get-Process\nGet-Service\nRestart-Computer\nStop-Service -Name ServiceName'),
-      exchange: () => setOutput('Get-Mailbox\nNew-Mailbox -Name "User"\nSet-Mailbox -Identity user -ForwardingAddress admin@domain.com'),
-      sharepoint: () => setOutput('Connect-PnPOnline -Url https://tenant.sharepoint.com\nGet-PnPList\nNew-PnPList -Title "List"')
+    timestamp: {
+      name: 'Timestamp',
+      toDate: () => {
+        if (input.length > 50) { setOutput('Error: Input too long'); return; }
+        const num = parseInt(input.trim(), 10);
+        const ms = String(num).length > 11 ? num : num * 1000;
+        const d = new Date(ms);
+        setOutput(Number.isNaN(d.getTime()) ? 'Invalid timestamp' : `UTC:   ${d.toISOString()}\nLocal: ${d.toLocaleString()}`);
+      },
+      toUnix: () => {
+        if (input.length > 50) { setOutput('Error: Input too long'); return; }
+        const ms = new Date(input.trim()).getTime();
+        setOutput(Number.isNaN(ms) ? 'Invalid date string' : Math.floor(ms / 1000).toString());
+      },
+      now: () => {
+        const now = Date.now();
+        setOutput(`Unix (s):  ${Math.floor(now / 1000)}\nUnix (ms): ${now}\nISO UTC:   ${new Date(now).toISOString()}`);
+      }
+    },
+    uuid: {
+      name: 'UUID',
+      generate: () => setOutput(crypto.randomUUID()),
+      bulk5: () => setOutput(Array.from({ length: 5 }, () => crypto.randomUUID()).join('\n'))
+    },
+    url: {
+      name: 'URL',
+      encode: () => { if (input.length > 5000) { setOutput('Error: Input too long'); return; } setOutput(encodeURIComponent(input)); },
+      decode: () => {
+        if (input.length > 5000) { setOutput('Error: Input too long'); return; }
+        try { setOutput(decodeURIComponent(input)); }
+        catch { setOutput('Invalid URL encoding'); }
+      }
+    },
+    regex: {
+      name: 'Regex',
+      test: () => {
+        try {
+          if (input.length > 2048) throw new Error('Input too long');
+          const [pattern, flags, ...rest] = input.split('\n');
+          if (!pattern || pattern.length > 128) throw new Error('Provide pattern on line 1 (max 128 chars)');
+          const target = rest.length > 0 ? rest.join('\n') : input;
+          const regex = new RegExp(pattern, flags || '');
+          setOutput(regex.test(target) ? 'Match found' : 'No match');
+        } catch (e) { setOutput(`Error: ${e.message}`); }
+      },
+      match: () => {
+        try {
+          if (input.length > 2048) throw new Error('Input too long');
+          const [pattern, flags, ...rest] = input.split('\n');
+          if (!pattern || pattern.length > 128) throw new Error('Provide pattern on line 1 (max 128 chars)');
+          const target = rest.length > 0 ? rest.join('\n') : input;
+          const regex = new RegExp(pattern, flags || 'g');
+          const matches = target.match(regex);
+          setOutput(matches ? matches.join('\n') : 'No matches');
+        } catch (e) { setOutput(`Error: ${e.message}`); }
+      }
+    },
+    mac: {
+      name: 'MAC Format',
+      colon: () => {
+        const clean = input.replace(/[^a-fA-F0-9]/g, '');
+        if (clean.length !== 12) { setOutput('Invalid MAC address length (need 12 hex digits)'); return; }
+        setOutput(clean.match(/.{1,2}/g).join(':').toUpperCase());
+      },
+      hyphen: () => {
+        const clean = input.replace(/[^a-fA-F0-9]/g, '');
+        if (clean.length !== 12) { setOutput('Invalid MAC address length'); return; }
+        setOutput(clean.match(/.{1,2}/g).join('-').toUpperCase());
+      },
+      dot: () => {
+        const clean = input.replace(/[^a-fA-F0-9]/g, '');
+        if (clean.length !== 12) { setOutput('Invalid MAC address length'); return; }
+        setOutput(clean.match(/.{1,4}/g).join('.').toLowerCase());
+      }
+    },
+    ip: {
+      name: 'IP Convert',
+      binary: () => {
+        const octets = input.trim().split('.');
+        if (octets.length !== 4 || octets.some((n) => !/^\d+$/.test(n) || Number(n) > 255)) { setOutput('Invalid IPv4 address'); return; }
+        setOutput(octets.map((n) => Number(n).toString(2).padStart(8, '0')).join('.'));
+      },
+      hex: () => {
+        const octets = input.trim().split('.');
+        if (octets.length !== 4 || octets.some((n) => !/^\d+$/.test(n) || Number(n) > 255)) { setOutput('Invalid IPv4 address'); return; }
+        setOutput(octets.map((n) => Number(n).toString(16).padStart(2, '0')).join('.').toUpperCase());
+      },
+      decimal: () => {
+        const octets = input.trim().split('.');
+        if (octets.length !== 4 || octets.some((n) => !/^\d+$/.test(n) || Number(n) > 255)) { setOutput('Invalid IPv4 address'); return; }
+        const dec = octets.reduce((acc, n) => acc * 256 + Number(n), 0);
+        setOutput(dec.toString());
+      }
     },
     sedawk: {
-      name: 'Sed/Awk',
+      name: 'Sed / Awk',
       findReplace: () => {
         try {
-          if (input.length > 1024) throw new Error('Input too long');
           const lines = input.split('\n');
           const [pattern, replacement] = lines.slice(0, 2);
           if (pattern === undefined || replacement === undefined) {
-            setOutput('Format: Line 1: pattern to find\nLine 2: replacement text\nLine 3+: text to process');
+            setOutput('Format:\nLine 1: pattern\nLine 2: replacement\nLine 3+: text');
             return;
           }
-          if (pattern.length > 128) throw new Error('Pattern too long');
-          const text = lines.slice(2).join('\n');
-          const regex = new RegExp(pattern, 'g');
-          setOutput(text.replace(regex, replacement));
-        } catch (e) { setOutput('Error: ' + e.message) }
-      },
-      deleteLines: () => {
-        try {
-          if (input.length > 1024) throw new Error('Input too long');
-          const lines = input.split('\n');
-          const pattern = lines[0];
-          if (pattern === undefined) {
-            setOutput('Format: Line 1: pattern to match\nLine 2+: text to process');
-            return;
-          }
-          if (pattern.length > 128) throw new Error('Pattern too long');
-          const text = lines.slice(1).join('\n');
-          const regex = new RegExp(pattern);
-          const result = text.split('\n').filter(line => !regex.test(line)).join('\n');
-          setOutput(result);
-        } catch (e) { setOutput('Error: ' + e.message) }
+          setOutput(lines.slice(2).join('\n').replace(new RegExp(pattern, 'g'), replacement));
+        } catch (e) { setOutput(`Error: ${e.message}`); }
       },
       extractFields: () => {
         try {
-          if (input.length > 1024) throw new Error('Input too long');
           const lines = input.split('\n');
           const delimiter = lines[0] || ' ';
-          const fieldNum = parseInt(lines[1]) || 1;
-          if (delimiter.length > 128) throw new Error('Delimiter too long');
-          const text = lines.slice(2).join('\n');
-          const result = text.split('\n').map(line => {
-            const fields = line.split(new RegExp(delimiter));
-            return fields[fieldNum - 1] || '';
-          }).join('\n');
+          const fieldNum = parseInt(lines[1], 10) || 1;
+          const result = lines.slice(2).map((line) => (line.split(new RegExp(delimiter))[fieldNum - 1] || '')).join('\n');
           setOutput(result);
-        } catch (e) { setOutput('Error: ' + e.message) }
+        } catch (e) { setOutput(`Error: ${e.message}`); }
       },
       countLines: () => {
-        try {
-          const lines = input.split('\n').filter(l => l.trim());
-          setOutput(`Total lines: ${lines.length}\nCharacters: ${input.length}\nWords: ${input.split(/\s+/).filter(w => w).length}`);
-        } catch { setOutput('Error counting lines') }
-      },
-      printLines: () => {
-        try {
-          if (input.length > 2048) throw new Error('Input too long');
-          const lines = input.split('\n');
-          const startLine = parseInt(lines[0]) || 1;
-          const endLine = parseInt(lines[1]) || startLine;
-          const text = lines.slice(2).join('\n');
-          const textLines = text.split('\n');
-          const result = textLines.slice(startLine - 1, endLine).join('\n');
-          setOutput(result);
-        } catch { setOutput('Error: Invalid line numbers') }
-      },
-      transform: () => {
-        try {
-          if (input.length > 2048) throw new Error('Input too long');
-          const lines = input.split('\n');
-          const operation = lines[0]?.toLowerCase() || 'upper';
-          const text = lines.slice(1).join('\n');
-          let result = text;
-          if (operation === 'upper') result = text.toUpperCase();
-          else if (operation === 'lower') result = text.toLowerCase();
-          else if (operation === 'reverse') result = text.split('\n').map(l => l.split('').reverse().join('')).join('\n');
-          else if (operation === 'trim') result = text.split('\n').map(l => l.trim()).join('\n');
-          setOutput(result);
-        } catch { setOutput('Error: Invalid operation') }
+        const lines = input.split('\n').filter((l) => l.trim());
+        const words = input.split(/\s+/).filter(Boolean).length;
+        setOutput(`Non-empty lines: ${lines.length}\nWords:           ${words}\nCharacters:      ${input.length}`);
       }
     },
-    downloads: {
-      name: 'Downloads',
+    cli: {
+      name: 'CLI Refs',
+      docker: () => setOutput('docker ps -a\ndocker compose up -d --build\ndocker logs -f --tail 100 <container>'),
+      kubectl: () => setOutput('kubectl get pods -A\nkubectl describe pod <name>\nkubectl logs -f deploy/<name>'),
+      terraform: () => setOutput('terraform init -upgrade\nterraform plan -out=tfplan\nterraform apply tfplan'),
+      aws: () => setOutput('aws sts get-caller-identity\naws s3 ls\naws ec2 describe-instances --output table'),
+      git: () => setOutput('git status -sb\ngit log --oneline --graph -n 15\ngit switch -c feature/name')
     },
+    infrastructure: {
+      name: 'Infra Refs',
+      ports: () => setOutput('SSH: 22 | DNS: 53 | HTTP: 80 | HTTPS: 443\nPostgreSQL: 5432 | Redis: 6379 | MongoDB: 27017\nPrometheus: 9090 | Grafana: 3000 | K8s API: 6443'),
+      cidr: () => setOutput('10.0.0.0/8     (RFC 1918 Private)\n172.16.0.0/12  (RFC 1918 Private)\n192.168.0.0/16 (RFC 1918 Private)\n100.64.0.0/10  (CGNAT / Tailscale)'),
+      dns: () => setOutput('1.1.1.1        Cloudflare DNS\n8.8.8.8        Google Public DNS\n9.9.9.9        Quad9 Security DNS'),
+      ssl: () => setOutput('openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365 -nodes\nopenssl s_client -connect example.com:443 -servername example.com </dev/null')
+    },
+    msadmin: {
+      name: 'MS Admin',
+      adcommands: () => setOutput('Get-ADUser -Filter * -Properties LastLogonDate\nGet-ADGroupMember -Identity "Domain Admins"\nSearch-ADAccount -LockedOut'),
+      graph: () => setOutput('Connect-MgGraph -Scopes "User.Read.All","Directory.Read.All"\nGet-MgUser -All | Select DisplayName,UserPrincipalName\nGet-MgSubscribedSku'),
+      exchange: () => setOutput('Connect-ExchangeOnline\nGet-EXOMailbox -ResultSize Unlimited\nGet-MessageTrace -StartDate (Get-Date).AddDays(-2) -EndDate (Get-Date)'),
+      powershell: () => setOutput('Test-NetConnection -ComputerName host -Port 443\nGet-Service | Where-Object Status -eq Running\nGet-EventLog -LogName System -Newest 25')
+    },
+    downloads: { name: 'Downloads' },
     contact: {
       name: 'Contact',
       email: resumeData.personal.email,
-      phone: resumeData.personal.phone,
-      copyEmail: () => {
-        navigator.clipboard.writeText(resumeData.personal.email);
-        alert('Email copied to clipboard!');
-      },
-      copyPhone: () => {
-        navigator.clipboard.writeText(resumeData.personal.phone);
-        alert('Phone number copied to clipboard!');
-      }
+      phone: resumeData.personal.phone
     }
   };
 
@@ -380,57 +490,36 @@ export default function Tools() {
       tools[activeTab][action]();
       setPulseCount((c) => c + 1);
     } catch (error) {
-      setOutput('Error: ' + error.message);
+      setOutput(`Error: ${error.message}`);
     }
   };
 
   const toggleCollapse = (toolKey) => {
-    setCollapsedTools(prev => ({
-      ...prev,
-      [toolKey]: !prev[toolKey]
-    }));
+    setCollapsedTools((prev) => ({ ...prev, [toolKey]: !prev[toolKey] }));
   };
 
   const renderToolContent = () => {
     if (activeTab === 'downloads') {
       return (
         <div style={styles.contactContainer}>
-          <div style={styles.contactCard}>
+          <div className="motion-card" style={styles.contactCard}>
             <h3 style={styles.contactTitle}>Mustafa McLinn Resume 2025 (PDF)</h3>
-            <div style={styles.contactNote}>
-              <p>Download the official PDF format of the resume.</p>
-            </div>
-            <a
-              href="./Mustafa_McLinn_Resume_2025.pdf"
-              download
-              style={{...styles.copyButton, textDecoration: 'none', display: 'inline-block'}}
-            >
+            <div style={styles.contactNote}>Official formatted PDF resume for recruiters and hiring teams.</div>
+            <a href="./Mustafa_McLinn_Resume_2025.pdf" download style={{ ...styles.copyButton, textDecoration: 'none', display: 'inline-block' }}>
               Download PDF
             </a>
           </div>
-          <div style={styles.contactCard}>
+          <div className="motion-card" style={styles.contactCard}>
             <h3 style={styles.contactTitle}>Mustafa McLinn Resume (TXT)</h3>
-            <div style={styles.contactNote}>
-              <p>Download the plain text format of the resume for ATS parsing.</p>
-            </div>
-            <a
-              href="./resume.txt"
-              download
-              style={{...styles.copyButton, textDecoration: 'none', display: 'inline-block'}}
-            >
+            <div style={styles.contactNote}>Plain-text ATS-friendly resume format.</div>
+            <a href="./resume.txt" download style={{ ...styles.copyButton, textDecoration: 'none', display: 'inline-block' }}>
               Download TXT
             </a>
           </div>
-          <div style={styles.contactCard}>
+          <div className="motion-card" style={styles.contactCard}>
             <h3 style={styles.contactTitle}>DevOps Cheat Sheet</h3>
-            <div style={styles.contactNote}>
-              <p>Download a handy plain-text cheat sheet with useful DevOps commands and tips.</p>
-            </div>
-            <a
-              href="./devops_cheatsheet.txt"
-              download
-              style={{...styles.copyButton, textDecoration: 'none', display: 'inline-block'}}
-            >
+            <div style={styles.contactNote}>Quick plain-text reference with Linux, Docker, Kubernetes, and cloud commands.</div>
+            <a href="./devops_cheatsheet.txt" download style={{ ...styles.copyButton, textDecoration: 'none', display: 'inline-block' }}>
               Download Cheat Sheet
             </a>
           </div>
@@ -441,82 +530,92 @@ export default function Tools() {
     if (activeTab === 'contact') {
       return (
         <div style={styles.contactContainer}>
-          <div style={styles.contactCard}>
+          <div className="motion-card" style={styles.contactCard}>
             <h3 style={styles.contactTitle}>Email</h3>
             <div style={styles.contactValue}>{tools.contact.email}</div>
-            <button 
-              onClick={tools.contact.copyEmail}
-              style={styles.copyButton}
-            >
-              Copy Email
+            <button type="button" onClick={() => copyText(tools.contact.email, 'contact-email')} style={styles.copyButton}>
+              {copiedId === 'contact-email' ? 'Copied!' : 'Copy Email'}
             </button>
           </div>
-          <div style={styles.contactCard}>
+          <div className="motion-card" style={styles.contactCard}>
             <h3 style={styles.contactTitle}>Phone</h3>
             <div style={styles.contactValue}>{tools.contact.phone}</div>
-            <button 
-              onClick={tools.contact.copyPhone}
-              style={styles.copyButton}
-            >
-              Copy Phone
+            <button type="button" onClick={() => copyText(tools.contact.phone, 'contact-phone')} style={styles.copyButton}>
+              {copiedId === 'contact-phone' ? 'Copied!' : 'Copy Phone'}
             </button>
-          </div>
-          <div style={styles.contactNote}>
-            <p>Click the copy buttons to copy contact information to clipboard.</p>
-            <p>Use these details for professional inquiries and collaboration.</p>
           </div>
         </div>
       );
     }
 
-    const noInputTools = ['cli', 'infrastructure', 'devops', 'msadmin', 'downloads'];
+    const noInputTools = ['cli', 'infrastructure', 'msadmin', 'uuid', 'secret'];
     const needsInput = !noInputTools.includes(activeTab);
     const isCollapsed = collapsedTools[activeTab];
-    
+
     return (
       <div style={styles.toolBody}>
         <div style={styles.collapseHeader}>
-          <h3 style={styles.toolTitle}>{tools[activeTab].name} Tool</h3>
-          <button
-            onClick={() => toggleCollapse(activeTab)}
-            style={styles.collapseButton}
-          >
-            {isCollapsed ? '▼ Expand' : '▲ Collapse'}
-          </button>
+          <h3 style={styles.toolTitle}>{tools[activeTab].name}</h3>
+          <div style={styles.headerControls}>
+            {output && (
+              <button
+                type="button"
+                onClick={() => copyText(output, 'tool-output')}
+                style={styles.collapseButton}
+              >
+                {copiedId === 'tool-output' ? 'Copied!' : 'Copy Output'}
+              </button>
+            )}
+            {(input || output) && (
+              <button
+                type="button"
+                onClick={() => { setInput(''); setOutput(''); }}
+                style={styles.collapseButton}
+              >
+                Clear
+              </button>
+            )}
+            <button type="button" onClick={() => toggleCollapse(activeTab)} style={styles.collapseButton}>
+              {isCollapsed ? '▼ Expand' : '▲ Collapse'}
+            </button>
+          </div>
         </div>
-        
+
         {!isCollapsed && (
           <>
             {needsInput && (
               <textarea
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Input..."
+                placeholder={TOOL_PLACEHOLDERS[activeTab] || 'Enter input…'}
                 style={styles.textarea}
                 aria-label="Tool input"
+                spellCheck={false}
               />
             )}
-            
+
             <div style={styles.actions}>
               {Object.entries(tools[activeTab])
                 .filter(([key]) => key !== 'name')
                 .map(([action]) => (
                   <button
                     key={action}
+                    type="button"
                     onClick={() => handleAction(action)}
                     style={styles.actionButton}
                   >
-                    {action.charAt(0).toUpperCase() + action.slice(1)}
+                    {action.replace(/([A-Z])/g, ' $1').replace(/^./, (s) => s.toUpperCase())}
                   </button>
                 ))}
             </div>
-            
+
             <textarea
               value={output}
               readOnly
-              placeholder="Output will appear here..."
+              placeholder="Output will appear here…"
               style={styles.textarea}
               aria-label="Tool output"
+              spellCheck={false}
             />
           </>
         )}
@@ -535,7 +634,7 @@ export default function Tools() {
         inputBytes={input.length}
         outputBytes={output.length}
       />
-      
+
       <div style={styles.tabs}>
         {Object.entries(tools).map(([key, tool]) => (
           <motion.button
@@ -556,7 +655,7 @@ export default function Tools() {
           </motion.button>
         ))}
       </div>
-      
+
       <div className="spin-stage">
         <AnimatePresence mode="wait">
           <motion.div
@@ -571,491 +670,48 @@ export default function Tools() {
           </motion.div>
         </AnimatePresence>
       </div>
-      
+
+      {QUICK_LINK_GROUPS.map((group) => (
+        <div key={group.key} style={styles.linksSection}>
+          <div style={styles.linksSectionHeader}>
+            <h3 style={styles.linksTitle}>{group.title} ({group.links.length})</h3>
+            <button
+              type="button"
+              onClick={() => setCollapsedLinks((prev) => ({ ...prev, [group.key]: !prev[group.key] }))}
+              style={styles.collapseButton}
+            >
+              {collapsedLinks[group.key] ? '▼ Expand' : '▲ Collapse'}
+            </button>
+          </div>
+          {!collapsedLinks[group.key] && (
+            <div style={styles.linksGrid}>
+              {group.links.map((item) => (
+                <a
+                  key={item.name}
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-card"
+                  style={styles.linkCard}
+                >
+                  <div style={styles.linkIcon} aria-hidden="true">{item.icon}</div>
+                  <div style={styles.linkContent}>
+                    <div style={styles.linkName}>{item.name}</div>
+                    <div style={styles.linkDesc}>{item.desc}</div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+
       <div style={styles.linksSection}>
         <div style={styles.linksSectionHeader}>
-          <h3 style={styles.linksTitle}>Quick Links</h3>
+          <h3 style={styles.linksTitle}>CLI Installation Commands ({CLI_INSTALL_COMMANDS.length})</h3>
           <button
-            onClick={() => setCollapsedLinks(prev => ({ ...prev, quickLinks: !prev.quickLinks }))}
-            style={styles.collapseButton}
-          >
-            {collapsedLinks.quickLinks ? '▼ Expand' : '▲ Collapse'}
-          </button>
-        </div>
-        {!collapsedLinks.quickLinks && (
-          <div style={styles.linksGrid}>
-            <a href="https://parkingpet.github.io" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🌐</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>View Live Site</div>
-                <div style={styles.linkDesc}>Interactive DevOps resume with built-in tools</div>
-              </div>
-            </a>
-            
-            <a href="https://github.com/Parkingpet/parkingpet.github.io" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>📦</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>GitHub Repository</div>
-                <div style={styles.linkDesc}>Source code and documentation</div>
-              </div>
-            </a>
-            
-            <a href="https://github.com/Parkingpet/parkingpet.github.io/fork" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🍴</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Fork This Project</div>
-                <div style={styles.linkDesc}>Create your own version - Fork at your own risk</div>
-              </div>
-            </a>
-
-            <a href="https://www.docker.com/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🐳</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Docker</div>
-                <div style={styles.linkDesc}>Container platform and registry</div>
-              </div>
-            </a>
-
-            <a href="https://kubernetes.io/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>☸️</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Kubernetes</div>
-                <div style={styles.linkDesc}>Container orchestration platform</div>
-              </div>
-            </a>
-
-            <a href="https://www.terraform.io/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🏗️</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Terraform</div>
-                <div style={styles.linkDesc}>Infrastructure as Code tool</div>
-              </div>
-            </a>
-
-            <a href="https://www.ansible.com/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🤖</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Ansible</div>
-                <div style={styles.linkDesc}>Configuration management automation</div>
-              </div>
-            </a>
-
-            <a href="https://www.jenkins.io/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🔄</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Jenkins</div>
-                <div style={styles.linkDesc}>CI/CD automation server</div>
-              </div>
-            </a>
-
-            <a href="https://prometheus.io/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>📊</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Prometheus</div>
-                <div style={styles.linkDesc}>Monitoring and alerting system</div>
-              </div>
-            </a>
-
-            <a href="https://grafana.com/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>📈</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Grafana</div>
-                <div style={styles.linkDesc}>Visualization and analytics platform</div>
-              </div>
-            </a>
-
-            <a href="https://www.elastic.co/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🔍</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Elastic Stack</div>
-                <div style={styles.linkDesc}>Search and analytics engine</div>
-              </div>
-            </a>
-
-            <a href="https://www.postgresql.org/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🗄️</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>PostgreSQL</div>
-                <div style={styles.linkDesc}>Advanced open source database</div>
-              </div>
-            </a>
-
-            <a href="https://www.mongodb.com/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🍃</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>MongoDB</div>
-                <div style={styles.linkDesc}>NoSQL document database</div>
-              </div>
-            </a>
-
-            <a href="https://www.nginx.com/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>⚡</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>NGINX</div>
-                <div style={styles.linkDesc}>Web server and reverse proxy</div>
-              </div>
-            </a>
-
-            <a href="https://www.linux.org/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🐧</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Linux</div>
-                <div style={styles.linkDesc}>Open source operating system</div>
-              </div>
-            </a>
-
-            <a href="https://git-scm.com/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>📝</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Git</div>
-                <div style={styles.linkDesc}>Distributed version control system</div>
-              </div>
-            </a>
-
-            <a href="https://www.gitlab.com/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🦊</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>GitLab</div>
-                <div style={styles.linkDesc}>DevOps platform with CI/CD</div>
-              </div>
-            </a>
-
-            <a href="https://www.atlassian.com/software/jira" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🎯</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Jira</div>
-                <div style={styles.linkDesc}>Issue tracking and project management</div>
-              </div>
-            </a>
-
-            <a href="https://www.atlassian.com/software/bitbucket" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🪣</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Bitbucket</div>
-                <div style={styles.linkDesc}>Git repository management</div>
-              </div>
-            </a>
-
-            <a href="https://www.hashicorp.com/products/consul" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🗺️</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Consul</div>
-                <div style={styles.linkDesc}>Service mesh and service discovery</div>
-              </div>
-            </a>
-
-            <a href="https://www.hashicorp.com/products/vault" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🔒</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Vault</div>
-                <div style={styles.linkDesc}>Secrets management and encryption</div>
-              </div>
-            </a>
-
-            <a href="https://www.splunk.com/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🔎</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Splunk</div>
-                <div style={styles.linkDesc}>Log analysis and monitoring</div>
-              </div>
-            </a>
-
-            <a href="https://www.datadoghq.com/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🐕</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Datadog</div>
-                <div style={styles.linkDesc}>Cloud monitoring and analytics</div>
-              </div>
-            </a>
-
-            <a href="https://www.newrelic.com/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🆕</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>New Relic</div>
-                <div style={styles.linkDesc}>Application performance monitoring</div>
-              </div>
-            </a>
-
-            <a href="https://www.chef.io/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>👨‍🍳</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Chef</div>
-                <div style={styles.linkDesc}>Infrastructure automation platform</div>
-              </div>
-            </a>
-
-            <a href="https://www.puppet.com/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🎭</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Puppet</div>
-                <div style={styles.linkDesc}>Infrastructure as Code automation</div>
-              </div>
-            </a>
-
-            <a href="https://www.vagrantup.com/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🏕️</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Vagrant</div>
-                <div style={styles.linkDesc}>Development environment automation</div>
-              </div>
-            </a>
-
-            <a href="https://www.packer.io/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>📦</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Packer</div>
-                <div style={styles.linkDesc}>Machine image builder</div>
-              </div>
-            </a>
-
-            <a href="https://www.openstack.org/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🔥</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>OpenStack</div>
-                <div style={styles.linkDesc}>Open source cloud computing</div>
-              </div>
-            </a>
-
-            <a href="https://www.vmware.com/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>💻</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>VMware</div>
-                <div style={styles.linkDesc}>Virtualization and cloud platform</div>
-              </div>
-            </a>
-
-            <a href="https://www.redhat.com/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🎩</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Red Hat</div>
-                <div style={styles.linkDesc}>Enterprise Linux and solutions</div>
-              </div>
-            </a>
-
-            <a href="https://www.ubuntu.com/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🧡</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Ubuntu</div>
-                <div style={styles.linkDesc}>Debian-based Linux distribution</div>
-              </div>
-            </a>
-
-            <a href="https://www.centos.org/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>⚙️</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>CentOS</div>
-                <div style={styles.linkDesc}>Community-driven Linux distribution</div>
-              </div>
-            </a>
-
-            <a href="https://www.apache.org/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🪶</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Apache</div>
-                <div style={styles.linkDesc}>Web server and software foundation</div>
-              </div>
-            </a>
-
-            <a href="https://www.mysql.com/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🐬</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>MySQL</div>
-                <div style={styles.linkDesc}>Relational database management</div>
-              </div>
-            </a>
-
-            <a href="https://redis.io/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🔴</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Redis</div>
-                <div style={styles.linkDesc}>In-memory data structure store</div>
-              </div>
-            </a>
-
-            <a href="https://www.rabbitmq.com/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🐰</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>RabbitMQ</div>
-                <div style={styles.linkDesc}>Message broker and queue system</div>
-              </div>
-            </a>
-
-            <a href="https://kafka.apache.org/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🎵</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Apache Kafka</div>
-                <div style={styles.linkDesc}>Distributed event streaming platform</div>
-              </div>
-            </a>
-
-            <a href="https://www.nginx.com/products/nginx/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>⚡</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>NGINX Plus</div>
-                <div style={styles.linkDesc}>Advanced load balancing and proxy</div>
-              </div>
-            </a>
-
-            <a href="https://www.haproxy.org/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🔀</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>HAProxy</div>
-                <div style={styles.linkDesc}>Load balancer and proxy server</div>
-              </div>
-            </a>
-
-            <a href="https://www.docker.com/products/docker-hub" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🐳</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Docker Hub</div>
-                <div style={styles.linkDesc}>Container image registry</div>
-              </div>
-            </a>
-
-            <a href="https://helm.sh/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>⛵</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Helm</div>
-                <div style={styles.linkDesc}>Kubernetes package manager</div>
-              </div>
-            </a>
-
-            <a href="https://www.argocd.io/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🏹</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>ArgoCD</div>
-                <div style={styles.linkDesc}>GitOps continuous deployment</div>
-              </div>
-            </a>
-
-            <a href="https://www.fluxcd.io/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>⚡</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Flux</div>
-                <div style={styles.linkDesc}>GitOps toolkit for Kubernetes</div>
-              </div>
-            </a>
-
-            <a href="https://www.istio.io/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🕸️</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Istio</div>
-                <div style={styles.linkDesc}>Service mesh for Kubernetes</div>
-              </div>
-            </a>
-
-            <a href="https://linkerd.io/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🔗</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Linkerd</div>
-                <div style={styles.linkDesc}>Lightweight service mesh</div>
-              </div>
-            </a>
-
-            <a href="https://www.envoyproxy.io/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>📮</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Envoy</div>
-                <div style={styles.linkDesc}>Edge and service proxy</div>
-              </div>
-            </a>
-
-            <a href="https://www.terraform.io/cloud" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>☁️</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Terraform Cloud</div>
-                <div style={styles.linkDesc}>Managed Terraform service</div>
-              </div>
-            </a>
-
-            <a href="https://www.pulumi.com/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>💜</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Pulumi</div>
-                <div style={styles.linkDesc}>Infrastructure as Code SDK</div>
-              </div>
-            </a>
-
-            <a href="https://www.cloudformation.io/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🏗️</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>CloudFormation</div>
-                <div style={styles.linkDesc}>AWS infrastructure templates</div>
-              </div>
-            </a>
-
-            <a href="https://www.sonarqube.org/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🔬</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>SonarQube</div>
-                <div style={styles.linkDesc}>Code quality and security analysis</div>
-              </div>
-            </a>
-
-            <a href="https://www.snyk.io/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🛡️</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Snyk</div>
-                <div style={styles.linkDesc}>Developer security platform</div>
-              </div>
-            </a>
-
-            <a href="https://www.hashicorp.com/products/nomad" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🚀</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Nomad</div>
-                <div style={styles.linkDesc}>Workload orchestration platform</div>
-              </div>
-            </a>
-
-            <a href="https://www.docker.com/products/docker-swarm" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🐝</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Docker Swarm</div>
-                <div style={styles.linkDesc}>Native Docker orchestration</div>
-              </div>
-            </a>
-
-            <a href="https://cilium.io/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🐝</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Cilium (eBPF)</div>
-                <div style={styles.linkDesc}>eBPF-based Networking & Security</div>
-              </div>
-            </a>
-
-            <a href="https://wasmedge.org/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🕸️</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>WasmEdge</div>
-                <div style={styles.linkDesc}>Lightweight WebAssembly runtime</div>
-              </div>
-            </a>
-
-            <a href="https://backstage.io/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🎭</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Backstage</div>
-                <div style={styles.linkDesc}>Open platform for building developer portals</div>
-              </div>
-            </a>
-
-            <a href="https://python.langchain.com/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🦜</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>LangChain</div>
-                <div style={styles.linkDesc}>Building applications with LLMs</div>
-              </div>
-            </a>
-          </div>
-        )}
-      </div>
-
-      <div style={styles.cloudLinksSection}>
-        <div style={styles.linksSectionHeader}>
-          <h3 style={styles.linksTitle}>CLI Installation Curls</h3>
-          <button
-            onClick={() => setCollapsedLinks(prev => ({ ...prev, cliCurls: !prev.cliCurls }))}
+            type="button"
+            onClick={() => setCollapsedLinks((prev) => ({ ...prev, cliCurls: !prev.cliCurls }))}
             style={styles.collapseButton}
           >
             {collapsedLinks.cliCurls ? '▼ Expand' : '▲ Collapse'}
@@ -1063,362 +719,21 @@ export default function Tools() {
         </div>
         {!collapsedLinks.cliCurls && (
           <div style={styles.linksGrid}>
-            <div style={styles.cliCard}>
-              <div style={styles.cliHeader}>
-                <div style={styles.cliIcon}>🤖</div>
-                <div style={styles.cliName}>OpenAI CLI</div>
-              </div>
-              <code style={styles.curlCode}>curl https://openai.com/install | bash</code>
-              <button onClick={() => navigator.clipboard.writeText('curl https://openai.com/install | bash')} style={styles.copyBtn}>Copy</button>
-            </div>
-            <div style={styles.cliCard}>
-              <div style={styles.cliHeader}>
-                <div style={styles.cliIcon}>🦙</div>
-                <div style={styles.cliName}>Ollama</div>
-              </div>
-              <code style={styles.curlCode}>curl -fsSL https://ollama.ai/install.sh | sh</code>
-              <button onClick={() => navigator.clipboard.writeText('curl -fsSL https://ollama.ai/install.sh | sh')} style={styles.copyBtn}>Copy</button>
-            </div>
-            <div style={styles.cliCard}>
-              <div style={styles.cliHeader}>
-                <div style={styles.cliIcon}>⚡</div>
-                <div style={styles.cliName}>Vercel CLI</div>
-              </div>
-              <code style={styles.curlCode}>npm i -g vercel</code>
-              <button onClick={() => navigator.clipboard.writeText('npm i -g vercel')} style={styles.copyBtn}>Copy</button>
-            </div>
-            <div style={styles.cliCard}>
-              <div style={styles.cliHeader}>
-                <div style={styles.cliIcon}>🚀</div>
-                <div style={styles.cliName}>Netlify CLI</div>
-              </div>
-              <code style={styles.curlCode}>npm install -g netlify-cli</code>
-              <button onClick={() => navigator.clipboard.writeText('npm install -g netlify-cli')} style={styles.copyBtn}>Copy</button>
-            </div>
-            <div style={styles.cliCard}>
-              <div style={styles.cliHeader}>
-                <div style={styles.cliIcon}>🐳</div>
-                <div style={styles.cliName}>Docker</div>
-              </div>
-              <code style={styles.curlCode}>curl -fsSL https://get.docker.com -o get-docker.sh && sh get-docker.sh</code>
-              <button onClick={() => navigator.clipboard.writeText('curl -fsSL https://get.docker.com -o get-docker.sh && sh get-docker.sh')} style={styles.copyBtn}>Copy</button>
-            </div>
-            <div style={styles.cliCard}>
-              <div style={styles.cliHeader}>
-                <div style={styles.cliIcon}>☸️</div>
-                <div style={styles.cliName}>kubectl</div>
-              </div>
-              <code style={styles.curlCode}>curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"</code>
-              <button onClick={() => navigator.clipboard.writeText('curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"')} style={styles.copyBtn}>Copy</button>
-            </div>
-            <div style={styles.cliCard}>
-              <div style={styles.cliHeader}>
-                <div style={styles.cliIcon}>🏗️</div>
-                <div style={styles.cliName}>Terraform</div>
-              </div>
-              <code style={styles.curlCode}>curl -fsSL https://apt.releases.hashicorp.com/gpg | sudo apt-key add - && sudo apt-add-repository "deb [arch=amd64] https://apt.releases.hashicorp.com $(lsb_release -cs) main" && sudo apt-get update && sudo apt-get install terraform</code>
-              <button onClick={() => navigator.clipboard.writeText('curl -fsSL https://apt.releases.hashicorp.com/gpg | sudo apt-key add - && sudo apt-add-repository "deb [arch=amd64] https://apt.releases.hashicorp.com $(lsb_release -cs) main" && sudo apt-get update && sudo apt-get install terraform')} style={styles.copyBtn}>Copy</button>
-            </div>
-            <div style={styles.cliCard}>
-              <div style={styles.cliHeader}>
-                <div style={styles.cliIcon}>🤖</div>
-                <div style={styles.cliName}>AWS CLI</div>
-              </div>
-              <code style={styles.curlCode}>curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"</code>
-              <button onClick={() => navigator.clipboard.writeText('curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"')} style={styles.copyBtn}>Copy</button>
-            </div>
-            <div style={styles.cliCard}>
-              <div style={styles.cliHeader}>
-                <div style={styles.cliIcon}>🔵</div>
-                <div style={styles.cliName}>Google Cloud CLI</div>
-              </div>
-              <code style={styles.curlCode}>curl https://sdk.cloud.google.com | bash</code>
-              <button onClick={() => navigator.clipboard.writeText('curl https://sdk.cloud.google.com | bash')} style={styles.copyBtn}>Copy</button>
-            </div>
-            <div style={styles.cliCard}>
-              <div style={styles.cliHeader}>
-                <div style={styles.cliIcon}>🔷</div>
-                <div style={styles.cliName}>Azure CLI</div>
-              </div>
-              <code style={styles.curlCode}>curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash</code>
-              <button onClick={() => navigator.clipboard.writeText('curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash')} style={styles.copyBtn}>Copy</button>
-            </div>
-            <div style={styles.cliCard}>
-              <div style={styles.cliHeader}>
-                <div style={styles.cliIcon}>🦀</div>
-                <div style={styles.cliName}>Rust</div>
-              </div>
-              <code style={styles.curlCode}>curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh</code>
-              <button onClick={() => navigator.clipboard.writeText('curl --proto \'=https\' --tlsv1.2 -sSf https://sh.rustup.rs | sh')} style={styles.copyBtn}>Copy</button>
-            </div>
-            <div style={styles.cliCard}>
-              <div style={styles.cliHeader}>
-                <div style={styles.cliIcon}>🐍</div>
-                <div style={styles.cliName}>Python (pyenv)</div>
-              </div>
-              <code style={styles.curlCode}>curl https://pyenv.run | bash</code>
-              <button onClick={() => navigator.clipboard.writeText('curl https://pyenv.run | bash')} style={styles.copyBtn}>Copy</button>
-            </div>
-            <div style={styles.cliCard}>
-              <div style={styles.cliHeader}>
-                <div style={styles.cliIcon}>📦</div>
-                <div style={styles.cliName}>Node.js (nvm)</div>
-              </div>
-              <code style={styles.curlCode}>curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash</code>
-              <button onClick={() => navigator.clipboard.writeText('curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash')} style={styles.copyBtn}>Copy</button>
-            </div>
-            <div style={styles.cliCard}>
-              <div style={styles.cliHeader}>
-                <div style={styles.cliIcon}>🎯</div>
-                <div style={styles.cliName}>GitHub CLI</div>
-              </div>
-              <code style={styles.curlCode}>curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg</code>
-              <button onClick={() => navigator.clipboard.writeText('curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg')} style={styles.copyBtn}>Copy</button>
-            </div>
-            <div style={styles.cliCard}>
-              <div style={styles.cliHeader}>
-                <div style={styles.cliIcon}>🔄</div>
-                <div style={styles.cliName}>Ansible</div>
-              </div>
-              <code style={styles.curlCode}>curl https://bootstrap.pypa.io/get-pip.py | python3 && pip install ansible</code>
-              <button onClick={() => navigator.clipboard.writeText('curl https://bootstrap.pypa.io/get-pip.py | python3 && pip install ansible')} style={styles.copyBtn}>Copy</button>
-            </div>
-            <div style={styles.cliCard}>
-              <div style={styles.cliHeader}>
-                <div style={styles.cliIcon}>⛵</div>
-                <div style={styles.cliName}>Helm</div>
-              </div>
-              <code style={styles.curlCode}>curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash</code>
-              <button onClick={() => navigator.clipboard.writeText('curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash')} style={styles.copyBtn}>Copy</button>
-            </div>
-            <div style={styles.cliCard}>
-              <div style={styles.cliHeader}>
-                <div style={styles.cliIcon}>🦊</div>
-                <div style={styles.cliName}>GitLab CLI</div>
-              </div>
-              <code style={styles.curlCode}>curl -L https://gitlab.com/gitlab-org/cli/-/releases/latest/downloads/glab_linux_amd64.tar.gz | tar xz</code>
-              <button onClick={() => navigator.clipboard.writeText('curl -L https://gitlab.com/gitlab-org/cli/-/releases/latest/downloads/glab_linux_amd64.tar.gz | tar xz')} style={styles.copyBtn}>Copy</button>
-            </div>
-            <div style={styles.cliCard}>
-              <div style={styles.cliHeader}>
-                <div style={styles.cliIcon}>🛡️</div>
-                <div style={styles.cliName}>Snyk CLI</div>
-              </div>
-              <code style={styles.curlCode}>npm install -g snyk</code>
-              <button onClick={() => navigator.clipboard.writeText('npm install -g snyk')} style={styles.copyBtn}>Copy</button>
-            </div>
-            <div style={styles.cliCard}>
-              <div style={styles.cliHeader}>
-                <div style={styles.cliIcon}>🔍</div>
-                <div style={styles.cliName}>jq (JSON)</div>
-              </div>
-              <code style={styles.curlCode}>curl -L https://github.com/stedolan/jq/releases/download/jq-1.6/jq-linux64 -o jq && chmod +x jq</code>
-              <button onClick={() => navigator.clipboard.writeText('curl -L https://github.com/stedolan/jq/releases/download/jq-1.6/jq-linux64 -o jq && chmod +x jq')} style={styles.copyBtn}>Copy</button>
-            </div>
-          </div>
-        )}
-      </div>
-
-      <div style={styles.cloudLinksSection}>
-        <div style={styles.linksSectionHeader}>
-          <h3 style={styles.linksTitle}>Cloud Consoles</h3>
-          <button
-            onClick={() => setCollapsedLinks(prev => ({ ...prev, consoles: !prev.consoles }))}
-            style={styles.collapseButton}
-          >
-            {collapsedLinks.consoles ? '▼ Expand' : '▲ Collapse'}
-          </button>
-        </div>
-        {!collapsedLinks.consoles && (
-          <div style={styles.linksGrid}>
-            <a href="https://console.aws.amazon.com" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🟠</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>AWS Console</div>
-                <div style={styles.linkDesc}>EC2, S3, Lambda, RDS</div>
-              </div>
-            </a>
-            <a href="https://console.aws.amazon.com/iam" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🔐</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>AWS IAM</div>
-                <div style={styles.linkDesc}>Identity & Access Management</div>
-              </div>
-            </a>
-            <a href="https://console.aws.amazon.com/cloudwatch" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>👁️</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>AWS CloudWatch</div>
-                <div style={styles.linkDesc}>Monitoring & Logs</div>
-              </div>
-            </a>
-            <a href="https://console.aws.amazon.com/codesuite/codepipeline" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🔄</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>AWS CodePipeline</div>
-                <div style={styles.linkDesc}>CI/CD Pipeline</div>
-              </div>
-            </a>
-            <a href="https://console.cloud.google.com" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🔵</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>GCP Console</div>
-                <div style={styles.linkDesc}>Compute, Storage, BigQuery</div>
-              </div>
-            </a>
-            <a href="https://console.cloud.google.com/run" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🏃</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>GCP Cloud Run</div>
-                <div style={styles.linkDesc}>Serverless containers</div>
-              </div>
-            </a>
-            <a href="https://portal.azure.com" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🔷</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Azure Portal</div>
-                <div style={styles.linkDesc}>VMs, App Service, SQL</div>
-              </div>
-            </a>
-            <a href="https://dev.azure.com" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🎯</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Azure DevOps</div>
-                <div style={styles.linkDesc}>Pipelines & Repos</div>
-              </div>
-            </a>
-          </div>
-        )}
-      </div>
-
-      <div style={styles.cloudLinksSection}>
-        <div style={styles.linksSectionHeader}>
-          <h3 style={styles.linksTitle}>Azure Products</h3>
-          <button
-            onClick={() => setCollapsedLinks(prev => ({ ...prev, azure: !prev.azure }))}
-            style={styles.collapseButton}
-          >
-            {collapsedLinks.azure ? '▼ Expand' : '▲ Collapse'}
-          </button>
-        </div>
-        {!collapsedLinks.azure && (
-          <div style={styles.linksGrid}>
-            <a href="https://intune.microsoft.com" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>📱</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Microsoft Intune</div>
-                <div style={styles.linkDesc}>Device and app management</div>
-              </div>
-            </a>
-            <a href="https://entra.microsoft.com" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🔐</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Microsoft Entra</div>
-                <div style={styles.linkDesc}>Identity and access management</div>
-              </div>
-            </a>
-            <a href="https://admin.microsoft.com" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>⚙️</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Microsoft 365 Admin</div>
-                <div style={styles.linkDesc}>Organization administration</div>
-              </div>
-            </a>
-            <a href="https://learn.microsoft.com/en-us/azure/" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>📚</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Azure Documentation</div>
-                <div style={styles.linkDesc}>Learning resources and guides</div>
-              </div>
-            </a>
-          </div>
-        )}
-      </div>
-
-      <div style={styles.cloudLinksSection}>
-        <div style={styles.linksSectionHeader}>
-          <h3 style={styles.linksTitle}>AWS Products</h3>
-          <button
-            onClick={() => setCollapsedLinks(prev => ({ ...prev, aws: !prev.aws }))}
-            style={styles.collapseButton}
-          >
-            {collapsedLinks.aws ? '▼ Expand' : '▲ Collapse'}
-          </button>
-        </div>
-        {!collapsedLinks.aws && (
-          <div style={styles.linksGrid}>
-            <a href="https://console.aws.amazon.com" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>☁️</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>AWS Management Console</div>
-                <div style={styles.linkDesc}>Cloud infrastructure and services</div>
-              </div>
-            </a>
-            <a href="https://console.aws.amazon.com/ec2" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🖥️</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>EC2 Instances</div>
-                <div style={styles.linkDesc}>Virtual compute resources</div>
-              </div>
-            </a>
-            <a href="https://console.aws.amazon.com/s3" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>📦</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>S3 Storage</div>
-                <div style={styles.linkDesc}>Object storage service</div>
-              </div>
-            </a>
-            <a href="https://docs.aws.amazon.com" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>📚</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>AWS Documentation</div>
-                <div style={styles.linkDesc}>Learning resources and guides</div>
-              </div>
-            </a>
-          </div>
-        )}
-      </div>
-
-      <div style={styles.cloudLinksSection}>
-        <div style={styles.linksSectionHeader}>
-          <h3 style={styles.linksTitle}>Google Cloud Products</h3>
-          <button
-            onClick={() => setCollapsedLinks(prev => ({ ...prev, gcp: !prev.gcp }))}
-            style={styles.collapseButton}
-          >
-            {collapsedLinks.gcp ? '▼ Expand' : '▲ Collapse'}
-          </button>
-        </div>
-        {!collapsedLinks.gcp && (
-          <div style={styles.linksGrid}>
-            <a href="https://console.cloud.google.com" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>☁️</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>GCP Console</div>
-                <div style={styles.linkDesc}>Cloud infrastructure and services</div>
-              </div>
-            </a>
-            <a href="https://console.cloud.google.com/compute" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>🖥️</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Compute Engine</div>
-                <div style={styles.linkDesc}>Virtual machine instances</div>
-              </div>
-            </a>
-            <a href="https://console.cloud.google.com/storage" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>📦</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>Cloud Storage</div>
-                <div style={styles.linkDesc}>Object storage service</div>
-              </div>
-            </a>
-            <a href="https://cloud.google.com/docs" target="_blank" rel="noopener noreferrer" style={styles.linkCard}>
-              <div style={styles.linkIcon}>📚</div>
-              <div style={styles.linkContent}>
-                <div style={styles.linkName}>GCP Documentation</div>
-                <div style={styles.linkDesc}>Learning resources and guides</div>
-              </div>
-            </a>
+            {CLI_INSTALL_COMMANDS.map((cli) => {
+              const cid = `cli-${cli.name}`;
+              return (
+                <div key={cli.name} className="cli-card" style={styles.cliCard}>
+                  <div style={styles.cliHeader}>
+                    <div style={styles.cliIcon} aria-hidden="true">{cli.icon}</div>
+                    <div style={styles.cliName}>{cli.name}</div>
+                  </div>
+                  <code style={styles.curlCode}>{cli.cmd}</code>
+                  <button type="button" onClick={() => copyText(cli.cmd, cid)} style={styles.copyBtn}>
+                    {copiedId === cid ? 'Copied!' : 'Copy'}
+                  </button>
+                </div>
+              );
+            })}
           </div>
         )}
       </div>
@@ -1428,20 +743,20 @@ export default function Tools() {
 
 const styles = {
   container: {
-    background: 'linear-gradient(135deg, rgba(56,189,248,0.05) 0%, rgba(16,185,129,0.03) 100%)',
-    border: '1px solid rgba(56,189,248,0.15)',
+    background: 'linear-gradient(155deg, rgba(6, 20, 13, 0.72) 0%, rgba(4, 12, 8, 0.85) 100%)',
+    border: '1px solid rgba(74, 222, 128, 0.22)',
     borderRadius: '12px',
-    padding: '20px',
-    marginTop: '12px',
+    padding: '18px',
+    marginTop: '6px',
     backdropFilter: 'blur(10px)'
   },
   sectionTitle: {
     margin: '0 0 12px 0',
-    color: '#4ade80',
-    fontSize: '28px',
+    color: '#86efac',
+    fontSize: '20px',
     fontWeight: 700,
-    letterSpacing: '-0.01em',
-    borderBottom: '2px solid rgba(56,189,248,0.2)',
+    letterSpacing: '-0.02em',
+    borderBottom: '1px solid rgba(239, 68, 68, 0.35)',
     paddingBottom: '8px'
   },
   tabs: {
@@ -1449,25 +764,25 @@ const styles = {
     gap: '6px',
     marginBottom: '12px',
     flexWrap: 'wrap',
-    borderBottom: '2px solid rgba(56,189,248,0.15)',
-    paddingBottom: '8px'
+    borderBottom: '1px solid rgba(74, 222, 128, 0.18)',
+    paddingBottom: '10px'
   },
   tab: {
-    padding: '6px 12px',
-    background: 'rgba(56,189,248,0.05)',
-    border: '1px solid rgba(56,189,248,0.2)',
+    padding: '6px 11px',
+    background: 'rgba(8, 25, 17, 0.82)',
+    border: '1px solid rgba(74, 222, 128, 0.24)',
     borderRadius: '6px',
-    color: '#94a3b8',
+    color: '#bbf7d0',
     cursor: 'pointer',
     fontSize: '12px',
     fontWeight: 600,
-    transition: 'color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease'
+    transition: 'color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease'
   },
   activeTab: {
-    background: 'linear-gradient(135deg, rgba(56,189,248,0.15) 0%, rgba(16,185,129,0.1) 100%)',
-    borderColor: '#4ade80',
-    color: '#4ade80',
-    boxShadow: '0 0 15px rgba(56,189,248,0.2)'
+    background: 'linear-gradient(135deg, rgba(22, 163, 74, 0.38) 0%, rgba(220, 38, 38, 0.22) 100%)',
+    borderColor: '#ef4444',
+    color: '#ffffff',
+    boxShadow: '0 0 14px rgba(74, 222, 128, 0.24)'
   },
   toolBody: {
     display: 'flex',
@@ -1478,41 +793,46 @@ const styles = {
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: '8px',
+    flexWrap: 'wrap',
+    gap: '8px',
+    marginBottom: '4px',
     paddingBottom: '6px',
-    borderBottom: '1px solid rgba(56,189,248,0.1)'
+    borderBottom: '1px solid rgba(74, 222, 128, 0.16)'
+  },
+  headerControls: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '6px'
   },
   toolTitle: {
     margin: 0,
     color: '#4ade80',
-    fontSize: '18px',
-    fontWeight: 700,
-    letterSpacing: '-0.01em'
+    fontSize: '16px',
+    fontWeight: 700
   },
   collapseButton: {
-    padding: '6px 10px',
-    background: 'rgba(56,189,248,0.1)',
-    border: '1px solid rgba(56,189,248,0.3)',
+    padding: '5px 10px',
+    background: 'rgba(10, 30, 20, 0.88)',
+    border: '1px solid rgba(239, 68, 68, 0.48)',
     borderRadius: '6px',
-    color: '#4ade80',
+    color: '#bbf7d0',
     cursor: 'pointer',
-    fontSize: '12px',
+    fontSize: '11.5px',
     fontWeight: 600,
-    transition: 'color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease'
+    transition: 'color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease'
   },
   textarea: {
     width: '100%',
-    minHeight: '100px',
+    minHeight: '96px',
     padding: '10px 12px',
-    background: 'linear-gradient(135deg, rgba(56,189,248,0.03) 0%, rgba(16,185,129,0.02) 100%)',
-    border: '1px solid rgba(56,189,248,0.2)',
+    background: 'rgba(4, 13, 9, 0.9)',
+    border: '1px solid rgba(74, 222, 128, 0.24)',
     borderRadius: '8px',
-    color: '#cbd5e1',
-    fontFamily: 'monospace',
+    color: '#ecfdf5',
+    fontFamily: 'var(--font-mono)',
     fontSize: '13px',
     resize: 'vertical',
-    fontWeight: 400,
-    transition: 'color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease'
+    transition: 'border-color 0.2s ease, box-shadow 0.2s ease'
   },
   actions: {
     display: 'flex',
@@ -1520,15 +840,15 @@ const styles = {
     flexWrap: 'wrap'
   },
   actionButton: {
-    padding: '8px 14px',
-    background: 'linear-gradient(135deg, rgba(56,189,248,0.1) 0%, rgba(16,185,129,0.05) 100%)',
-    border: '1px solid rgba(56,189,248,0.3)',
+    padding: '7px 14px',
+    background: 'linear-gradient(135deg, rgba(22, 163, 74, 0.34), rgba(10, 34, 22, 0.92))',
+    border: '1px solid rgba(74, 222, 128, 0.42)',
     borderRadius: '6px',
-    color: '#4ade80',
+    color: '#ecfdf5',
     cursor: 'pointer',
-    fontSize: '13px',
+    fontSize: '12.5px',
     fontWeight: 600,
-    transition: 'color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease'
+    transition: 'color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease'
   },
   contactContainer: {
     display: 'flex',
@@ -1536,9 +856,6 @@ const styles = {
     gap: '12px'
   },
   contactCard: {
-    background: 'linear-gradient(135deg, rgba(56,189,248,0.05) 0%, rgba(16,185,129,0.02) 100%)',
-    border: '1px solid rgba(56,189,248,0.2)',
-    borderRadius: '8px',
     padding: '14px',
     display: 'flex',
     flexDirection: 'column',
@@ -1547,64 +864,53 @@ const styles = {
   contactTitle: {
     margin: 0,
     color: '#4ade80',
-    fontSize: '16px',
-    fontWeight: 700,
-    letterSpacing: '-0.01em'
+    fontSize: '15.5px',
+    fontWeight: 700
   },
   contactValue: {
-    color: '#cbd5e1',
+    color: '#ecfdf5',
     fontSize: '14px',
-    fontFamily: 'monospace',
+    fontFamily: 'var(--font-mono)',
     padding: '8px 10px',
-    background: 'rgba(56,189,248,0.05)',
+    background: 'rgba(4, 13, 9, 0.85)',
     borderRadius: '6px',
-    border: '1px solid rgba(56,189,248,0.15)',
+    border: '1px solid rgba(74, 222, 128, 0.2)',
     fontWeight: 500
   },
   copyButton: {
-    padding: '8px 14px',
-    background: 'linear-gradient(135deg, rgba(56,189,248,0.1) 0%, rgba(16,185,129,0.05) 100%)',
-    border: '1px solid rgba(56,189,248,0.3)',
+    padding: '7px 14px',
+    background: 'linear-gradient(135deg, rgba(22, 163, 74, 0.34), rgba(10, 34, 22, 0.92))',
+    border: '1px solid rgba(239, 68, 68, 0.55)',
     borderRadius: '6px',
-    color: '#4ade80',
+    color: '#ecfdf5',
     cursor: 'pointer',
-    fontSize: '13px',
+    fontSize: '12.5px',
     fontWeight: 600,
     alignSelf: 'flex-start',
-    transition: 'color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease'
+    transition: 'color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease'
   },
   contactNote: {
-    color: '#94a3b8',
+    color: '#86a896',
     fontSize: '13px',
-    fontStyle: 'italic',
-    padding: '10px 12px',
-    background: 'rgba(56,189,248,0.05)',
-    borderRadius: '6px',
-    border: '1px solid rgba(56,189,248,0.15)',
-    lineHeight: 1.4
+    lineHeight: 1.45
   },
   linksSection: {
     marginTop: '16px',
     paddingTop: '12px',
-    borderTop: '2px solid rgba(56,189,248,0.15)'
+    borderTop: '1px solid rgba(239, 68, 68, 0.3)'
   },
   linksSectionHeader: {
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: '10px'
-  },
-  cloudLinksSection: {
-    marginTop: '16px',
-    paddingTop: '12px',
-    borderTop: '2px solid rgba(56,189,248,0.15)'
+    marginBottom: '10px',
+    gap: '8px'
   },
   linksTitle: {
-    margin: '0',
-    color: '#4ade80',
-    fontSize: '16px',
-    fontWeight: 700,
-    letterSpacing: '-0.01em'
+    margin: 0,
+    color: '#86efac',
+    fontSize: '15.5px',
+    fontWeight: 700
   },
   linksGrid: {
     display: 'grid',
@@ -1615,13 +921,14 @@ const styles = {
     display: 'flex',
     gap: '10px',
     padding: '12px 14px',
-    background: 'linear-gradient(135deg, rgba(56,189,248,0.05) 0%, rgba(16,185,129,0.02) 100%)',
-    border: '1px solid rgba(56,189,248,0.2)',
+    background: 'linear-gradient(155deg, rgba(8, 25, 17, 0.86), rgba(4, 13, 9, 0.92))',
+    border: '1px solid rgba(74, 222, 128, 0.22)',
+    borderLeft: '2px solid rgba(239, 68, 68, 0.5)',
     borderRadius: '8px',
     textDecoration: 'none',
     color: 'inherit',
-    transition: 'color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease',
-    cursor: 'pointer'
+    cursor: 'pointer',
+    transition: 'border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease'
   },
   linkIcon: {
     fontSize: '18px',
@@ -1631,35 +938,34 @@ const styles = {
   linkContent: {
     display: 'flex',
     flexDirection: 'column',
-    gap: '2px'
+    gap: '2px',
+    minWidth: 0
   },
   linkName: {
     color: '#4ade80',
     fontSize: '14px',
-    fontWeight: 700,
-    letterSpacing: '-0.01em'
+    fontWeight: 700
   },
   linkDesc: {
-    color: '#94a3b8',
+    color: '#86a896',
     fontSize: '12px',
-    lineHeight: 1.3,
-    fontWeight: 400
+    lineHeight: 1.35
   },
   cliCard: {
     display: 'flex',
     flexDirection: 'column',
     gap: '8px',
     padding: '12px 14px',
-    background: 'linear-gradient(135deg, rgba(56,189,248,0.05) 0%, rgba(16,185,129,0.02) 100%)',
-    border: '1px solid rgba(56,189,248,0.2)',
+    background: 'linear-gradient(155deg, rgba(8, 25, 17, 0.86), rgba(4, 13, 9, 0.92))',
+    border: '1px solid rgba(74, 222, 128, 0.22)',
+    borderLeft: '2px solid rgba(239, 68, 68, 0.5)',
     borderRadius: '8px',
-    transition: 'color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease'
+    transition: 'border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease'
   },
   cliHeader: {
     display: 'flex',
     gap: '8px',
-    alignItems: 'center',
-    marginBottom: '4px'
+    alignItems: 'center'
   },
   cliIcon: {
     fontSize: '18px',
@@ -1668,32 +974,30 @@ const styles = {
   cliName: {
     color: '#4ade80',
     fontSize: '14px',
-    fontWeight: 700,
-    letterSpacing: '-0.01em'
+    fontWeight: 700
   },
   curlCode: {
-    background: 'rgba(56,189,248,0.05)',
-    border: '1px solid rgba(56,189,248,0.15)',
+    background: 'rgba(3, 10, 7, 0.9)',
+    border: '1px solid rgba(74, 222, 128, 0.18)',
     borderRadius: '6px',
     padding: '8px 10px',
-    color: '#cbd5e1',
-    fontSize: '11px',
-    fontFamily: 'monospace',
+    color: '#dcfce7',
+    fontSize: '11.5px',
+    fontFamily: 'var(--font-mono)',
     overflow: 'auto',
     wordBreak: 'break-all',
-    fontWeight: 500,
     lineHeight: 1.4
   },
   copyBtn: {
-    padding: '6px 12px',
-    background: 'linear-gradient(135deg, rgba(56,189,248,0.1) 0%, rgba(16,185,129,0.05) 100%)',
-    border: '1px solid rgba(56,189,248,0.3)',
+    padding: '5px 12px',
+    background: 'rgba(10, 30, 20, 0.88)',
+    border: '1px solid rgba(239, 68, 68, 0.5)',
     borderRadius: '6px',
-    color: '#4ade80',
+    color: '#bbf7d0',
     cursor: 'pointer',
     fontSize: '12px',
     fontWeight: 600,
     alignSelf: 'flex-start',
-    transition: 'color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease'
+    transition: 'color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease'
   }
 };

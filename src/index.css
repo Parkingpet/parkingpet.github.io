@@ -220,13 +220,50 @@ select:focus-visible {
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
+@keyframes panelWiggleSpin {
+  0% {
+    transform: perspective(1200px) rotateY(0deg) rotateZ(0deg) scale(1);
+  }
+  25% {
+    transform: perspective(1200px) rotateY(2.2deg) rotateZ(-0.45deg) scale(1.004);
+  }
+  55% {
+    transform: perspective(1200px) rotateY(-2deg) rotateZ(0.35deg) scale(1.005);
+  }
+  80% {
+    transform: perspective(1200px) rotateY(0.8deg) rotateZ(-0.15deg) scale(1.002);
+  }
+  100% {
+    transform: perspective(1200px) rotateY(0deg) rotateZ(0deg) scale(1);
+  }
+}
+
+@keyframes cardWiggleSpin {
+  0% {
+    transform: perspective(900px) translateY(0) rotateY(0deg) rotateZ(0deg);
+  }
+  28% {
+    transform: perspective(900px) translateY(-3px) rotateY(-7deg) rotateZ(-1.1deg);
+  }
+  62% {
+    transform: perspective(900px) translateY(-4px) rotateY(6deg) rotateZ(0.9deg);
+  }
+  85% {
+    transform: perspective(900px) translateY(-2px) rotateY(-2deg) rotateZ(-0.3deg);
+  }
+  100% {
+    transform: perspective(900px) translateY(-2px) rotateY(0deg) rotateZ(0deg);
+  }
+}
+
 .content-section:hover {
-  border-color: rgba(74, 222, 128, 0.42);
-  border-top-color: rgba(239, 68, 68, 0.85);
+  border-color: rgba(74, 222, 128, 0.45);
+  border-top-color: rgba(239, 68, 68, 0.9);
+  animation: panelWiggleSpin 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
   box-shadow:
     inset 0 1px 0 rgba(134, 239, 172, 0.12),
     0 20px 44px rgba(0, 0, 0, 0.62),
-    0 0 24px rgba(34, 197, 94, 0.1);
+    0 0 24px rgba(34, 197, 94, 0.12);
 }
 
 .content-section h2,
@@ -362,11 +399,14 @@ select:focus-visible {
   transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
 }
 
-.motion-card:hover {
-  border-color: rgba(74, 222, 128, 0.48);
-  border-left-color: rgba(239, 68, 68, 0.85);
-  background: rgba(12, 30, 21, 0.9);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 18px rgba(34, 197, 94, 0.14);
+.motion-card:hover,
+.link-card:hover,
+.cli-card:hover {
+  border-color: rgba(74, 222, 128, 0.5);
+  border-left-color: rgba(239, 68, 68, 0.92);
+  background: rgba(12, 30, 21, 0.92);
+  animation: cardWiggleSpin 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52), 0 0 18px rgba(34, 197, 94, 0.16);
 }
 
 .competencyTag {
@@ -599,7 +639,12 @@ pre[class] {
 [data-motion="paused"] .devtools-orbit-ccw,
 [data-motion="paused"] .footer-tile-track,
 [data-motion="paused"] .ambient-grid,
-[data-motion="paused"] .ambient-scanline {
+[data-motion="paused"] .ambient-scanline,
+[data-motion="paused"] .content-section:hover,
+[data-motion="paused"] .motion-card:hover,
+[data-motion="paused"] .link-card:hover,
+[data-motion="paused"] .cli-card:hover {
+  animation: none !important;
   animation-play-state: paused !important;
 }
 

@@ -390,8 +390,9 @@ const devToolsStyles = {
     padding: '12px 16px',
     borderRadius: '12px',
     border: '1px solid rgba(74, 222, 128, 0.28)',
-    background: 'linear-gradient(135deg, rgba(8, 15, 32, 0.92), rgba(19, 16, 42, 0.78))',
-    boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 26px rgba(0, 0, 0, 0.35)'
+    borderLeft: '2px solid rgba(239, 68, 68, 0.72)',
+    background: 'linear-gradient(135deg, rgba(6, 21, 13, 0.94), rgba(11, 32, 21, 0.86))',
+    boxShadow: 'inset 0 1px 0 rgba(134, 239, 172, 0.08), 0 12px 26px rgba(0, 0, 0, 0.4)'
   },
   orbitalWrap: {
     flexShrink: 0

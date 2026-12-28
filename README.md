@@ -138,25 +138,25 @@ Outside of production infrastructure delivery, I run ongoing independent R&D acr
 | **Summary & Skills** | [`/#summary`](https://parkingpet.github.io/#summary) · [`/#skills`](https://parkingpet.github.io/#skills) | [Summary.jsx](src/components/summary/Summary.jsx) · [Skills.jsx](src/components/skills/Skills.jsx) | Executive profile, 20 core competencies, categorized technical grid |
 | **Projects & Clients** | [`/#projects`](https://parkingpet.github.io/#projects) · [`/#clients`](https://parkingpet.github.io/#clients) | [Projects.jsx](src/components/projects/Projects.jsx) · [Clients.jsx](src/components/clients/Clients.jsx) | Stacked project cards and alphabetical client directory with date pills |
 | **Experience & Edu** | [`/#experience`](https://parkingpet.github.io/#experience) · [`/#education`](https://parkingpet.github.io/#education) | [Experience.jsx](src/components/experience/Experience.jsx) · [Education.jsx](src/components/education/Education.jsx) | Career timeline across enterprise, cloud, healthcare, and consulting |
-| **DevOps Toolkit** | [`/#tools`](https://parkingpet.github.io/#tools) | [Tools.jsx](src/components/tools/Tools.jsx) | 17 interactive browser utilities with orbital radar/waveform workbench |
+| **DevOps Toolkit** | [`/#tools`](https://parkingpet.github.io/#tools) | [Tools.jsx](src/components/tools/Tools.jsx) | 21 interactive browser utilities with orbital radar/waveform workbench |
 | **MCP & Prompts** | [`/#mcp-servers`](https://parkingpet.github.io/#mcp-servers) · [`/prompts`](https://parkingpet.github.io/prompts) | [MCPServers.jsx](src/components/mcp/MCPServers.jsx) · [Prompts.jsx](src/Prompts.jsx) | Expandable MCP directory, workspace skills, and DevOps prompt vault |
 
 ### Browser DevOps Utilities
 
 | Utility | Actions | Utility | Actions |
 | :--- | :--- | :--- | :--- |
-| **Base64 / URL** | Encode · Decode | **MAC / IP / Subnet** | Colon/Hyphen/Dot · Binary/Hex/Dec · CIDR Calc |
-| **JSON / YAML** | Format · Minify · YAML→JSON | **CLI Reference** | Docker · Kubectl · Git · Terraform · AWS |
-| **JWT / SHA-256** | Decode · Hash | **Infrastructure** | Ports · CIDR · DNS · SSL Reference |
-| **Regex / Sed / Awk** | Test · Match · Find/Replace · Extract · Transform | **MS Admin** | AD · PowerShell · Exchange · SharePoint |
-| **Timestamp / UUID** | ToDate · ToUnix · Now · Generate | **Downloads** | [PDF](https://parkingpet.github.io/Mustafa_McLinn_Resume_2025.pdf) · [TXT](https://parkingpet.github.io/resume.txt) · [Cheat Sheet](https://parkingpet.github.io/devops_cheatsheet.txt) · [Visitor Diagnostics](https://parkingpet.github.io/visitor.html) |
+| **Base64 / URL** | UTF-8 Encode · Decode | **MAC / IP / Subnet** | Colon/Hyphen/Dot · Binary/Hex/Dec · CIDR Calc |
+| **JSON / YAML** | Format · Minify · YAML ↔ JSON | **Cron / Chmod / HTTP** | 5-Field Parser · Octal ↔ Symbolic · Status Lookup |
+| **JWT / Hash / Secrets** | Header+Payload+Expiry · SHA-256/512/1 · 256-bit Keys | **CLI & Infra Refs** | Docker · Kubectl · Terraform · AWS · Ports · CIDR · SSL |
+| **Regex / Sed / Awk** | Test · Match · Find/Replace · Extract · Count | **MS Admin** | AD · Microsoft Graph · Exchange Online · PowerShell |
+| **Timestamp / UUID** | Unix ↔ UTC/Local · Bulk v4 UUIDs | **Downloads** | [PDF](https://parkingpet.github.io/Mustafa_McLinn_Resume_2025.pdf) · [TXT](https://parkingpet.github.io/resume.txt) · [Cheat Sheet](https://parkingpet.github.io/devops_cheatsheet.txt) · [Visitor Diagnostics](https://parkingpet.github.io/visitor.html) |
 
 <details>
-<summary>Cloud consoles &amp; developer tool quick links</summary>
+<summary>Cloud consoles &amp; modern platform quick links</summary>
 
-- **Cloud:** [AWS Console](https://console.aws.amazon.com/) · [AWS IAM](https://console.aws.amazon.com/iam) · [GCP Console](https://console.cloud.google.com/) · [Azure Portal](https://portal.azure.com/) · [Microsoft Entra](https://entra.microsoft.com/) · [M365 Admin](https://admin.microsoft.com/)
-- **Containers & IaC:** [Docker](https://www.docker.com/) · [Kubernetes](https://kubernetes.io/) · [Helm](https://helm.sh/) · [ArgoCD](https://www.argocd.io/) · [Terraform](https://www.terraform.io/) · [Ansible](https://www.ansible.com/) · [Chef](https://www.chef.io/) · [Cilium](https://cilium.io/)
-- **Observability & Data:** [Prometheus](https://prometheus.io/) · [Grafana](https://grafana.com/) · [Splunk](https://www.splunk.com/) · [Datadog](https://www.datadoghq.com/) · [PostgreSQL](https://www.postgresql.org/) · [Redis](https://redis.io/) · [Kafka](https://kafka.apache.org/) · [Vault](https://www.hashicorp.com/products/vault)
+- **Cloud & Edge:** [AWS Console](https://console.aws.amazon.com/) · [GCP Console](https://console.cloud.google.com/) · [Azure Portal](https://portal.azure.com/) · [Cloudflare](https://www.cloudflare.com/) · [Vercel](https://vercel.com/) · [Supabase](https://supabase.com/) · [Tailscale](https://tailscale.com/) · [Fly.io](https://fly.io/) · [Neon](https://neon.tech/) · [Proxmox](https://www.proxmox.com/)
+- **Containers, IaC & GitOps:** [Docker](https://www.docker.com/) · [Podman](https://podman.io/) · [Kubernetes](https://kubernetes.io/) · [Talos Linux](https://www.talos.dev/) · [OpenTofu](https://opentofu.org/) · [Terraform](https://www.terraform.io/) · [Pulumi](https://www.pulumi.com/) · [Ansible](https://www.ansible.com/) · [Helm](https://helm.sh/) · [Argo CD](https://argo-cd.readthedocs.io/) · [Cilium](https://cilium.io/)
+- **Observability, Security & ML:** [OpenTelemetry](https://opentelemetry.io/) · [Prometheus](https://prometheus.io/) · [Grafana](https://grafana.com/) · [Sentry](https://sentry.io/) · [Trivy](https://trivy.dev/) · [Vault](https://www.hashicorp.com/products/vault) · [JupyterHub](https://jupyter.org/hub) · [Google Coral](https://coral.ai/) · [Ollama](https://ollama.com/) · [vLLM](https://docs.vllm.ai/)
 
 </details>
 
