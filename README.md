@@ -19,13 +19,13 @@
 
 ## About & Core Stack
 
-Infrastructure architect and independent consultant with 25+ years of experience spanning hybrid cloud (AWS, GCP, Azure), infrastructure-as-code (Terraform, Ansible, Chef), container orchestration (Docker, Kubernetes), AI/ML workspaces (JupyterHub, Google Coral Edge TPU), and enterprise IT operations. Highlights include 4,500+ zero-downtime live Linux upgrades, 24/7 global VFX and cloud operations, MSP automation (HaloPSA + Microsoft Graph API), healthcare NOC engineering, edge-AI prototyping, and community radio studio builds.
+Infrastructure architect and independent consultant with 25+ years of experience spanning hybrid cloud (AWS, GCP, Azure), infrastructure-as-code (Terraform, Ansible, Chef), container orchestration (Docker, Kubernetes), machine-learning compute (JupyterHub, Google Coral Edge TPU running quantized INT8 TensorFlow Lite models, NVIDIA CUDA), and enterprise IT operations. Highlights include 4,500+ zero-downtime live Linux upgrades, 24/7 global VFX and cloud operations, MSP automation (HaloPSA + Microsoft Graph API), healthcare NOC engineering, on-device Edge TPU inference prototyping, and community radio studio builds.
 
 | Domain | Technologies & Capabilities |
 | :--- | :--- |
 | **Cloud & Virtualization** | AWS (EC2, S3, IAM, CloudFront, Route 53), GCP, Azure, VMware ESXi, Hyper-V, Proxmox |
 | **DevOps & Automation** | Terraform, Ansible, Chef, Docker, Kubernetes, OpenShift, GitHub Actions, GitLab CI, Jenkins |
-| **AI, ML & Edge Compute** | JupyterHub, Google Coral Edge TPU (Coral Tensor / TensorFlow Lite), CUDA, local LLM & voice pipelines |
+| **ML, Edge TPU & Local Models** | JupyterHub, Google Coral Edge TPU (quantized INT8 TensorFlow Lite / Coral Tensor vision & classification models), NVIDIA CUDA (FP16/BF16/TF32 transformer inference), local LLMs & neural speech/TTS models |
 | **Systems & Scripting** | Linux (CentOS, Ubuntu, CoreOS), Windows Server, macOS · Bash, PowerShell, Python, Ruby, Node.js |
 | **Networking & Security** | LAN/WAN, Cisco, VLANs, VPN, Firewalls, SIP/VoIP, IAM, 2FA, Active Directory, Group Policy |
 | **Data & Observability** | PostgreSQL, MySQL, MSSQL, NoSQL · Splunk, Prometheus, Grafana, HaloPSA, SCCM, Citrix XenApp |
@@ -50,7 +50,7 @@ Infrastructure architect and independent consultant with 25+ years of experience
 
 - **Teckguy (1995–Present):** Managed mixed Windows/macOS/Linux estates, switches and routers, hybrid failover backups, cPanel/WordPress, ticketing/NAS/streaming, and CI/CD + LLM stacks.
 - **Flo.Solutions (2024):** Connected HaloPSA/RMM pipelines, automated M365 tenant administration via Graph API, and built PowerShell client reporting.
-- **RevisionFX (2004–2024):** Administered EC2, S3, CloudFront, Route 53, and Microsoft 365; authored Python log/migration scripts and AI support-triage prototypes across global regions.
+- **RevisionFX (2004–2024):** Administered EC2, S3, CloudFront, Route 53, and Microsoft 365; authored Python log/migration scripts and automated chat/LLM support-triage prototypes across global regions.
 - **Workday (2016–2017):** Authored Chef cookbooks and Knife workflows, produced self-service upgrade videos, and coordinated global datacenter rollouts via Gerrit and Jenkins.
 - **John Muir Health (2015–2016):** Monitored enterprise networks with SNMP, NetFlow, and packet capture while maintaining patient-safety uptime targets.
 
@@ -62,13 +62,13 @@ Infrastructure architect and independent consultant with 25+ years of experience
 
 | Project | Focus | Engineering Highlights |
 | :--- | :--- | :--- |
-| **[ParkingPet](https://github.com/Parkingpet)** | Portfolio, DevOps & AI Tooling | React 18 + Vite 8 + `motion/react` portfolio (`parkingpet.github.io`), **Termix** self-hosted SSH/desktop control plane, **heretic_onTAP**, **archifyHazForked** |
+| **[ParkingPet](https://github.com/Parkingpet)** | Portfolio, DevOps & LLM Tooling | React 18 + Vite 8 + `motion/react` portfolio (`parkingpet.github.io`), **Termix** self-hosted SSH/desktop control plane, **heretic_onTAP** (training-free LLM weight steering), **archifyHazForked** |
 | **[Teckguy](https://teckguy.com)** | Tech Support Portal (`teckguy.com`) | Online IT consulting and remote support portal with Stripe checkout, 24/7 support tiers, live client diagnostics, and VoIP/voice-intake workflows |
 | **[RevisionFX.tech](https://github.com/endorfinized)** | Cross-Platform Systems Tooling (`endorfinized`) | **Win-Debloat-Tools** (Windows 10+ hardening), **drivemap** (macOS wake drive mapper), **alpine-python** Docker image, **archify4moose** |
-| **[Pleynice](https://github.com/pleynice)** | AI, Edge ML & Systems R&D (`Pleynice`) | **gpu-unlock** (up to 2× GeForce 20/30/40 AI tensor throughput), **VoiceStudio** (local 646-language voice cloning/dubbing), **JupyterHub** multi-user ML workspaces & **Google Coral Edge TPU (Coral Tensor)** edge-inference prototyping, **rea** (agent reverse engineering) |
+| **[Pleynice](https://github.com/pleynice)** | Edge ML, Tensor Compute & Systems R&D (`Pleynice`) | **gpu-unlock** (up to 2× FP16/BF16/TF32 tensor throughput on GeForce 20/30/40 GPUs), **VoiceStudio** (local neural TTS, voice-cloning & ASR models across 646 languages), **JupyterHub** multi-user notebook workspaces & **Google Coral Edge TPU** quantized INT8 TensorFlow Lite inference, **rea** (runtime reverse-engineering agents) |
 
 <details>
-<summary>Codex &amp; AI project tracks (10 recurring streams)</summary>
+<summary>Codex &amp; LLM engineering tracks (10 recurring streams)</summary>
 
 | # | Track | Engineering & Design Work |
 | ---: | :--- | :--- |

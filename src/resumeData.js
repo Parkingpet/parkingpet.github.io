@@ -18,7 +18,7 @@ export const resumeData = {
   
   summary: [
     "Infrastructure architect specializing in enterprise-scale hybrid cloud environments (AWS, GCP, Azure). Expert in infrastructure-as-code (Terraform, Ansible, Chef), containerization (Docker, Kubernetes), and CI/CD pipeline design. Proficient in multi-cloud orchestration, zero-downtime deployments, and infrastructure consolidation strategies applicable to post-acquisition technical integration and platform rationalization.",
-    "Technical depth spans configuration management, container orchestration, infrastructure automation, ML workspace & edge-AI prototyping (JupyterHub, Google Coral Edge TPU / Coral Tensor), and cross-platform systems integration. Experienced with infrastructure migrations, multi-environment deployments, technical due diligence, and cost optimization through resource consolidation. Strong foundation in scripting (Bash, PowerShell, Python), network architecture, security hardening, and translating infrastructure requirements into scalable, maintainable solutions—critical for M&A technical integration and operational excellence."
+    "Technical depth spans configuration management, container orchestration, infrastructure automation, multi-user JupyterHub notebook environments, on-device quantized INT8 TensorFlow Lite inference on Google Coral Edge TPU, and cross-platform systems integration. Experienced with infrastructure migrations, multi-environment deployments, technical due diligence, and cost optimization through resource consolidation. Strong foundation in scripting (Bash, PowerShell, Python), network architecture, security hardening, and translating infrastructure requirements into scalable, maintainable solutions—critical for M&A technical integration and operational excellence."
   ],
 
   competencies: [
@@ -42,7 +42,7 @@ export const resumeData = {
     "API Integration & Microservices Architecture",
     "Backup & Disaster Recovery Planning",
     "Cost Optimization & Resource Consolidation",
-    "ML Workspaces & Edge AI (JupyterHub, Google Coral Edge TPU)"
+    "ML Workspaces & Edge TPU Inference (JupyterHub, Quantized TFLite / Coral)"
   ],
 
   skills: {
@@ -50,7 +50,7 @@ export const resumeData = {
     "Scripting and Programming": "Bash, PowerShell, Python, Ruby, Node.js",
     "Cloud": "AWS EC2 S3 IAM, GCP, Azure",
     "DevOps and Automation": "Ansible, Jenkins, Terraform, Chef, GitLab CI",
-    "AI, ML & Edge Compute": "JupyterHub, Google Coral Edge TPU (Coral Tensor / TensorFlow Lite), CUDA, local LLM & voice pipelines",
+    "ML, Edge TPU & Local Models": "JupyterHub, Google Coral Edge TPU (quantized INT8 TensorFlow Lite / Coral Tensor vision & classification models), NVIDIA CUDA (FP16/BF16/TF32 transformer inference), local LLMs & neural speech/TTS models",
     "Networking": "LAN WAN, VPN, Firewalls, VLANs, Cisco, HP",
     "Security": "IAM, 2FA, network security protocols, access controls",
     "Databases": "MySQL, PostgreSQL, MSSQL, NoSQL",
@@ -60,7 +60,7 @@ export const resumeData = {
   projects: [
     {
       company: "ParkingPet",
-      title: "Public engineering portfolio, infrastructure tools & AI/systems repositories",
+      title: "Public engineering portfolio, infrastructure tools & LLM/systems repositories",
       link: "https://github.com/Parkingpet",
       achievements: [
         "Live portfolio & DevOps workbench (parkingpet.github.io) built with React 18, Vite 8, and motion/react — featuring a spinning digital moose loader, encrypted-to-decrypted ASCII banner, 17 client-side DevOps tools, MCP directory, and automated GitHub Pages CI/CD",
@@ -93,12 +93,12 @@ export const resumeData = {
     },
     {
       company: "Pleynice",
-      title: "MaaS (Moose As A Service) — AI acceleration, edge ML, local voice & reverse-engineering R&D",
+      title: "MaaS (Moose As A Service) — GPU tensor acceleration, Edge TPU inference, neural speech & reverse-engineering R&D",
       link: "https://github.com/pleynice",
       achievements: [
-        "gpu-unlock: Unlocks full FP16/BF16/TF32 tensor throughput (up to 2x AI speed) on NVIDIA GeForce 20/30/40 series GPUs",
-        "JupyterHub & Coral Edge TPU: Multi-user notebook workspace deployments and Google Coral Tensor / TensorFlow Lite edge-inference development",
-        "VoiceStudio: Open-source, fully local ElevenLabs alternative supporting voice cloning, voice design, dubbing, transcription, and audiobooks in 646 languages",
+        "gpu-unlock: Unlocks full FP16/BF16/TF32 tensor throughput (up to 2x transformer/matrix compute speed) on NVIDIA GeForce 20/30/40 series GPUs",
+        "JupyterHub & Coral Edge TPU: Multi-user Python notebook workspaces and quantized INT8 TensorFlow Lite (Coral Tensor) vision & classification inference on Google Coral hardware",
+        "VoiceStudio: Open-source, fully local neural TTS, voice-cloning, dubbing, and ASR transcription models supporting 646 languages",
         "rea: TypeScript agent framework for reverse engineering applications from runtime behavior down to native binaries",
         "archify & Win-Debloat-Tools: Interactive diagramming agent skills and minimal-OS Windows optimization scripts"
       ]
@@ -146,7 +146,7 @@ export const resumeData = {
         "Diagnosed complex hardware issues including CUDA GPU conflicts, network card problems, and low-level configuration resource conflicts",
         "Built automation scripts and environment fixes using PowerShell, Bash, and shell tooling to resolve licensing, network, and OS specific issues",
         "Developed Python scripts for log analysis, automated testing, and customer data migration tasks",
-        "Mocked up AI/chat support automation to replace Tier I involvement and improve efficiency",
+        "Mocked up automated chat/LLM support-triage workflows to offload Tier I escalations and improve efficiency",
         "Provided onsite hardware break-fix for complex issues and occasional remote services backup for production environments"
       ]
     },

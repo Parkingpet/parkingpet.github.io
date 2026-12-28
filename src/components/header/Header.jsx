@@ -39,7 +39,7 @@ const BADGES = [
   { src: 'https://img.shields.io/badge/Docker-Container-2496ED?logo=docker&logoColor=white&style=flat-square', alt: 'Docker Container', width: 120, height: 20 },
   { src: 'https://img.shields.io/badge/Kubernetes-Orchestration-326CE5?logo=kubernetes&logoColor=white&style=flat-square', alt: 'Kubernetes Orchestration', width: 164, height: 20 },
   { src: 'https://img.shields.io/badge/JupyterHub-ML_Workspaces-F37626?logo=jupyter&logoColor=white&style=flat-square', alt: 'JupyterHub ML Workspaces', width: 168, height: 20 },
-  { src: 'https://img.shields.io/badge/Coral_TPU-Edge_AI-e5b962?logo=tensorflow&logoColor=111015&style=flat-square&labelColor=111015', alt: 'Google Coral Edge TPU', width: 132, height: 20 },
+  { src: 'https://img.shields.io/badge/Coral_TPU-TFLite_INT8-e5b962?logo=tensorflow&logoColor=111015&style=flat-square&labelColor=111015', alt: 'Google Coral Edge TPU — TensorFlow Lite INT8', width: 148, height: 20 },
   { src: 'https://img.shields.io/badge/Linux-Systems-FCC624?logo=linux&logoColor=black&style=flat-square', alt: 'Linux Systems', width: 108, height: 20 }
 ];
 
