@@ -17,7 +17,7 @@ export const resumeData = {
   },
   
   summary: [
-    "Infrastructure architect specializing in enterprise-scale hybrid cloud environments (AWS, GCP, Azure). Expert in infrastructure-as-code (Terraform, Ansible, Chef), containerization (Docker, Kubernetes), and CI/CD pipeline design. Proficient in multi-cloud orchestration, zero-downtime deployments, and infrastructure consolidation strategies applicable to post-acquisition technical integration and platform rationalization.",
+    "Infrastructure architect specializing in enterprise-scale hybrid cloud environments (AWS, GCP, Azure) — rooted in an early career as a visual effects systems administrator in San Francisco supporting Pixar's RenderMan on SGI IRIX workstations. Expert in infrastructure-as-code (Terraform, Ansible, Chef), containerization (Docker, Kubernetes), and CI/CD pipeline design. Proficient in multi-cloud orchestration, zero-downtime deployments, and infrastructure consolidation strategies applicable to post-acquisition technical integration and platform rationalization.",
     "Technical depth spans configuration management, container orchestration, infrastructure automation, multi-user JupyterHub notebook environments, on-device quantized INT8 TensorFlow Lite inference on Google Coral Edge TPU, and cross-platform systems integration. Experienced with infrastructure migrations, multi-environment deployments, technical due diligence, and cost optimization through resource consolidation. Strong foundation in scripting (Bash, PowerShell, Python), network architecture, security hardening, and translating infrastructure requirements into scalable, maintainable solutions—critical for M&A technical integration and operational excellence."
   ],
 
@@ -46,7 +46,7 @@ export const resumeData = {
   ],
 
   skills: {
-    "Operating Systems": "Windows 10 11, Windows Server, macOS, Linux CentOS Ubuntu CoreOS",
+    "Operating Systems": "Windows 10/11, Windows Server, macOS, Linux (CentOS, Ubuntu, CoreOS), SGI IRIX",
     "Scripting and Programming": "Bash, PowerShell, Python, Ruby, Node.js",
     "Cloud": "AWS EC2 S3 IAM, GCP, Azure",
     "DevOps and Automation": "Ansible, Jenkins, Terraform, Chef, GitLab CI",
@@ -242,6 +242,16 @@ export const resumeData = {
         "SnoCap DRM: Supported infrastructure, Cisco systems, and SIP configurations for company formerly known as Napster",
         "Ticket Planet: Managed Windows 2000 Server, Exchange, and Cisco networks for fourth largest online travel agency in US",
         "Dimension 7: Built and maintained render farms and networked CG workstations for film production environments"
+      ]
+    },
+    {
+      company: "San Francisco Film Production Studio",
+      title: "Visual Effects Systems Administrator (Career Origin)",
+      date: "Early Career",
+      achievements: [
+        "Started career as a visual effects administrator for a small movie production company in San Francisco",
+        "Administered Silicon Graphics (SGI) workstations, networked CG pipelines, Autodesk Maya, Adobe After Effects, and NewTek Video Toaster environments",
+        "Supported Pixar's RenderMan rendering pipeline on SGI IRIX machines for film production workloads"
       ]
     }
   ],

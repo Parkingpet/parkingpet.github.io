@@ -19,14 +19,14 @@
 
 ## About & Core Stack
 
-Infrastructure architect and independent consultant with 25+ years of experience spanning hybrid cloud (AWS, GCP, Azure), infrastructure-as-code (Terraform, Ansible, Chef), container orchestration (Docker, Kubernetes), machine-learning compute (JupyterHub, Google Coral Edge TPU running quantized INT8 TensorFlow Lite models, NVIDIA CUDA), and enterprise IT operations. Highlights include 4,500+ zero-downtime live Linux upgrades, 24/7 global VFX and cloud operations, MSP automation (HaloPSA + Microsoft Graph API), healthcare NOC engineering, on-device Edge TPU inference prototyping, and community radio studio builds.
+Infrastructure architect and independent consultant with 25+ years of experience — starting as a visual effects systems administrator in San Francisco supporting Pixar's RenderMan on SGI IRIX workstations, and spanning hybrid cloud (AWS, GCP, Azure), infrastructure-as-code (Terraform, Ansible, Chef), container orchestration (Docker, Kubernetes), machine-learning compute (JupyterHub, Google Coral Edge TPU running quantized INT8 TensorFlow Lite models, NVIDIA CUDA), and enterprise IT operations. Highlights include 4,500+ zero-downtime live Linux upgrades, 24/7 global VFX and cloud operations, MSP automation (HaloPSA + Microsoft Graph API), healthcare NOC engineering, on-device Edge TPU inference prototyping, and community radio studio builds.
 
 | Domain | Technologies & Capabilities |
 | :--- | :--- |
 | **Cloud & Virtualization** | AWS (EC2, S3, IAM, CloudFront, Route 53), GCP, Azure, VMware ESXi, Hyper-V, Proxmox |
 | **DevOps & Automation** | Terraform, Ansible, Chef, Docker, Kubernetes, OpenShift, GitHub Actions, GitLab CI, Jenkins |
 | **ML, Edge TPU & Local Models** | JupyterHub, Google Coral Edge TPU (quantized INT8 TensorFlow Lite / Coral Tensor vision & classification models), NVIDIA CUDA (FP16/BF16/TF32 transformer inference), local LLMs & neural speech/TTS models |
-| **Systems & Scripting** | Linux (CentOS, Ubuntu, CoreOS), Windows Server, macOS · Bash, PowerShell, Python, Ruby, Node.js |
+| **Systems & Scripting** | Linux (CentOS, Ubuntu, CoreOS), Windows Server, macOS, SGI IRIX · Bash, PowerShell, Python, Ruby, Node.js |
 | **Networking & Security** | LAN/WAN, Cisco, VLANs, VPN, Firewalls, SIP/VoIP, IAM, 2FA, Active Directory, Group Policy |
 | **Data & Observability** | PostgreSQL, MySQL, MSSQL, NoSQL · Splunk, Prometheus, Grafana, HaloPSA, SCCM, Citrix XenApp |
 
@@ -44,6 +44,7 @@ Infrastructure architect and independent consultant with 25+ years of experience
 | **Workday** | Systems Engineer | May 2016 – Aug 2017 | 4,500+ zero-downtime CentOS live upgrades across global Chef nodes, DirtyCow remediation, ZooKeeper/Kafka/Docker operations |
 | **John Muir Health** | LAN Engineer | Mar 2015 – Mar 2016 | 24/7 healthcare LAN/NOC, Cisco VLAN/wireless security, L3 O365/AD/Epic escalations, PowerShell/Azure onboarding |
 | **Earlier Roles** | Banking, Retail, Telecom & VFX | 2000 – 2011 | First Republic Bank (SCCM/AD), Concord Feed & Fuel (sole IT, XenApp, Red Hat), UCSF Poison Control, SnoCap, Ticket Planet, Dimension 7 |
+| **San Francisco Film Production** | Visual Effects Systems Administrator *(Career Origin)* | Early Career | Started in film VFX administering Maya, After Effects, NewTek Video Toaster, and SGI workstations; supported Pixar's RenderMan on SGI IRIX machines |
 
 <details>
 <summary>Detailed responsibilities by role</summary>
@@ -53,6 +54,7 @@ Infrastructure architect and independent consultant with 25+ years of experience
 - **RevisionFX (2004–2024):** Administered EC2, S3, CloudFront, Route 53, and Microsoft 365; authored Python log/migration scripts and automated chat/LLM support-triage prototypes across global regions.
 - **Workday (2016–2017):** Authored Chef cookbooks and Knife workflows, produced self-service upgrade videos, and coordinated global datacenter rollouts via Gerrit and Jenkins.
 - **John Muir Health (2015–2016):** Monitored enterprise networks with SNMP, NetFlow, and packet capture while maintaining patient-safety uptime targets.
+- **San Francisco Film Production (Career Origin):** Began career as a visual effects administrator for a small San Francisco movie production company, maintaining SGI workstations, Maya, After Effects, NewTek Video Toaster, and Pixar's RenderMan on SGI IRIX machines.
 
 </details>
 
