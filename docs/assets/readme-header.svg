@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 190" width="960" height="190" role="img" aria-label="Mustafa Moose McLinn — Systems Engineer and Infrastructure Architect">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070b16"/>
+      <stop offset="55%" stop-color="#0c1428"/>
+      <stop offset="100%" stop-color="#0a1020"/>
+    </linearGradient>
+    <linearGradient id="accentRule" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="48%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="ambientGlow" cx="84%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#8b5cf6" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#070b16" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dotGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#38bdf8" fill-opacity="0.14"/>
+    </pattern>
+    <linearGradient id="gridFade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#000" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="gridMask">
+      <rect x="0" y="0" width="960" height="190" fill="url(#gridFade)"/>
+    </mask>
+  </defs>
+
+  <!-- Base card -->
+  <rect x="1" y="1" width="958" height="188" rx="14" fill="url(#bg)" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1"/>
+  <rect x="1" y="1" width="958" height="188" rx="14" fill="url(#ambientGlow)"/>
+  <rect x="460" y="10" width="488" height="170" rx="10" fill="url(#dotGrid)" mask="url(#gridMask)"/>
+
+  <!-- Subtle architectural corner ticks -->
+  <path d="M18 30 L18 18 L30 18" fill="none" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.25" stroke-linecap="round"/>
+  <path d="M930 18 L942 18 L942 30" fill="none" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.25" stroke-linecap="round"/>
+  <path d="M18 160 L18 172 L30 172" fill="none" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="1.25" stroke-linecap="round"/>
+  <path d="M930 172 L942 172 L942 160" fill="none" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="1.25" stroke-linecap="round"/>
+
+  <!-- Eyebrow label -->
+  <circle cx="52" cy="48" r="3.5" fill="#10b981"/>
+  <text x="66" y="52" fill="#38bdf8" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="600" letter-spacing="2.8">
+    RÉSUMÉ &amp; PORTFOLIO REPOSITORY
+  </text>
+
+  <!-- Primary Display Wordmark -->
+  <text x="48" y="102" fill="#f1f5f9" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="38" font-weight="700" letter-spacing="-0.8">
+    Mustafa “Moose” McLinn
+  </text>
+
+  <!-- Accent Hairline -->
+  <rect x="48" y="118" width="460" height="2" rx="1" fill="url(#accentRule)"/>
+
+  <!-- Subtitle -->
+  <text x="48" y="146" fill="#cbd5e1" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" letter-spacing="0.2">
+    Systems Engineer  ·  Infrastructure Architect  ·  Hybrid Cloud &amp; DevOps
+  </text>
+
+  <!-- Right-side architectural metadata plate -->
+  <g transform="translate(716, 44)">
+    <rect x="0" y="0" width="196" height="102" rx="10" fill="#0c1324" fill-opacity="0.82" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1"/>
+    <text x="18" y="28" fill="#94a3b8" font-family="SFMono-Regular, Consolas, monospace" font-size="10" letter-spacing="1.8">LOCATION</text>
+    <text x="18" y="45" fill="#e6eef8" font-family="Inter, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600">Oakland / San Francisco, CA</text>
+
+    <line x1="18" y1="58" x2="178" y2="58" stroke="#38bdf8" stroke-opacity="0.16" stroke-width="1"/>
+
+    <text x="18" y="76" fill="#94a3b8" font-family="SFMono-Regular, Consolas, monospace" font-size="10" letter-spacing="1.8">EXPERIENCE</text>
+    <text x="18" y="92" fill="#38bdf8" font-family="SFMono-Regular, Consolas, monospace" font-size="12" font-weight="600">25+ YRS · HYBRID CLOUD</text>
+  </g>
+</svg>

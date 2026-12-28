@@ -1,22 +1,27 @@
-```text
-█▀▀▄ █▀▀ ▄▀▀ █  █ █▄ ▄█ █▀▀   █▀▀▄ █▀▀ █▀▀▄ ▄▀▀▄
-█▄▄▀ █▀▀  ▀▄ █  █ █ ▀ █ █▀▀   █▄▄▀ █▀▀ █▄▄▀ █  █
-▀  ▀ ▀▀▀ ▀▀  ▀▄▄▀ ▀   ▀ ▀▀▀   ▀  ▀ ▀▀▀ ▀    ▀▄▄▀
-```
+<p align="center">
+  <a href="https://parkingpet.github.io/">
+    <img src="docs/assets/readme-header.svg" alt="Mustafa &quot;Moose&quot; McLinn — Systems Engineer &amp; Infrastructure Architect" width="100%" />
+  </a>
+</p>
 
-##### Mustafa “Moose” McLinn — Systems Engineer & Infrastructure Architect
+<p align="center">
+  <a href="https://parkingpet.github.io/"><strong>Live Portfolio</strong></a> ·
+  <a href="https://parkingpet.github.io/#tools">DevOps Toolkit</a> ·
+  <a href="https://parkingpet.github.io/prompts">Prompt Vault</a> ·
+  <a href="https://parkingpet.github.io/Mustafa_McLinn_Resume_2025.pdf">Resume PDF</a> ·
+  <a href="https://www.linkedin.com/in/mustafa-mclinn-a55a9a9">LinkedIn</a> ·
+  <a href="mailto:mustafa.mclinn@outlook.com">Email</a>
+</p>
 
-**Oakland / San Francisco, CA** · [Live Portfolio](https://parkingpet.github.io/) · [DevOps Toolkit](https://parkingpet.github.io/#tools) · [Prompts](https://parkingpet.github.io/prompts) · [LinkedIn](https://www.linkedin.com/in/mustafa-mclinn-a55a9a9) · [Resume PDF](https://parkingpet.github.io/Mustafa_McLinn_Resume_2025.pdf) · [mustafa.mclinn@outlook.com](mailto:mustafa.mclinn@outlook.com)
-
-> **Contents:** [Overview & Stack](#overview--technical-stack) · [Portfolio Map](#portfolio-map) · [Projects](#projects) · [Experience](#professional-experience) · [Clients & Education](#clients--education) · [DevOps Toolkit](#devops-toolkit) · [MCP & Agent Skills](#mcp-servers--agent-skills) · [Local Development](#architecture--local-development)
+> **Contents:** [About & Core Stack](#about--core-stack) · [Professional Experience](#professional-experience) · [Selected Projects](#selected-projects) · [Clients & Education](#clients--education) · [Interactive Portfolio & Toolkit](#interactive-portfolio--toolkit) · [MCP Servers & Agent Skills](#mcp-servers--agent-skills) · [Local Development](#local-development)
 
 ---
 
-## Overview & Technical Stack
+## About & Core Stack
 
-Infrastructure architect and independent consultant with 25+ years of experience across hybrid cloud (AWS, GCP, Azure), infrastructure-as-code (Terraform, Ansible, Chef), container orchestration (Docker, Kubernetes), and enterprise IT operations. Track record spans 4,500+ zero-downtime live Linux upgrades, 24/7 global VFX/cloud support, MSP automation (HaloPSA + Microsoft Graph API), healthcare NOC engineering, and community radio studio builds.
+Infrastructure architect and independent consultant with 25+ years of experience spanning hybrid cloud (AWS, GCP, Azure), infrastructure-as-code (Terraform, Ansible, Chef), container orchestration (Docker, Kubernetes), and enterprise IT operations. Highlights include 4,500+ zero-downtime live Linux upgrades, 24/7 global VFX and cloud operations, MSP automation (HaloPSA + Microsoft Graph API), healthcare NOC engineering, and community radio studio builds.
 
-| Domain | Core Technologies & Capabilities |
+| Domain | Technologies & Capabilities |
 | :--- | :--- |
 | **Cloud & Virtualization** | AWS (EC2, S3, IAM, CloudFront, Route 53), GCP, Azure, VMware ESXi, Hyper-V, Proxmox |
 | **DevOps & Automation** | Terraform, Ansible, Chef, Docker, Kubernetes, OpenShift, GitHub Actions, GitLab CI, Jenkins |
@@ -24,33 +29,50 @@ Infrastructure architect and independent consultant with 25+ years of experience
 | **Networking & Security** | LAN/WAN, Cisco, VLANs, VPN, Firewalls, SIP/VoIP, IAM, 2FA, Active Directory, Group Policy |
 | **Data & Observability** | PostgreSQL, MySQL, MSSQL, NoSQL · Splunk, Prometheus, Grafana, HaloPSA, SCCM, Citrix XenApp |
 
-## Portfolio Map
+---
 
-| Section | Live Route | Source | Highlights |
+## Professional Experience
+
+| Organization | Role | Period | Key Impact |
 | :--- | :--- | :--- | :--- |
-| **Hero & Motion** | [`/`](https://parkingpet.github.io/) | [Header.jsx](src/components/header/Header.jsx) · [MotionSystem.jsx](src/components/motion/MotionSystem.jsx) | Encrypted-to-decrypted ASCII hero, spinning nav tiles, motion toggle |
-| **Summary & Skills** | [`/#summary`](https://parkingpet.github.io/#summary) · [`/#skills`](https://parkingpet.github.io/#skills) | [Summary.jsx](src/components/summary/Summary.jsx) · [Skills.jsx](src/components/skills/Skills.jsx) | Executive profile, 20 core competencies, categorized technical grid |
-| **Projects & Clients** | [`/#projects`](https://parkingpet.github.io/#projects) · [`/#clients`](https://parkingpet.github.io/#clients) | [Projects.jsx](src/components/projects/Projects.jsx) · [Clients.jsx](src/components/clients/Clients.jsx) | Stacked project cards and alphabetical client directory with date pills |
-| **Experience & Edu** | [`/#experience`](https://parkingpet.github.io/#experience) · [`/#education`](https://parkingpet.github.io/#education) | [Experience.jsx](src/components/experience/Experience.jsx) · [Education.jsx](src/components/education/Education.jsx) | Career timeline across enterprise, cloud, healthcare, and consulting |
-| **DevOps Toolkit** | [`/#tools`](https://parkingpet.github.io/#tools) | [Tools.jsx](src/components/tools/Tools.jsx) | 17 interactive browser utilities with orbital radar/waveform workbench |
-| **MCP & Prompts** | [`/#mcp-servers`](https://parkingpet.github.io/#mcp-servers) · [`/prompts`](https://parkingpet.github.io/prompts) | [MCPServers.jsx](src/components/mcp/MCPServers.jsx) · [Prompts.jsx](src/Prompts.jsx) | Expandable MCP directory, workspace skills, and DevOps prompt vault |
+| **Teckguy** | Independent Consultant · SysAdmin & IT | 1995 – Present | Multi-sector IT consulting (healthcare, legal, arts, MSP), AD/GPO, ESXi/Hyper-V/Proxmox, HaloPSA & Graph API automation |
+| **Flo.Solutions** | MSP Consultant · HaloPSA & Automation | 2024 | HaloPSA/RMM workflows, Microsoft Graph API user & license provisioning, PowerShell ticketing and asset scripts |
+| **RevisionFX** | Systems Administrator · Tier I–II | Feb 2004 – Feb 2024 | 24/7 global support (40+ plugins, 15+ apps), zero-downtime AWS blue-green deploys, CUDA/hardware diagnostics, Python/PowerShell tooling |
+| **Insight Engines** | DevOps · Knowledge Engineer | Jan 2019 – Apr 2019 | Rebuilt CoreOS Docker containers with Ansible on GCP, GitLab CI/CD, Kubernetes manifests, cloud cost reduction |
+| **Splunk** | Systems Engineer | Mar 2018 – May 2018 | 24/7 Splunk Cloud operations, AWS EC2 stack rebuilds and tuning, forwarders/indexers/search heads, Bash/Ruby/Node.js automation |
+| **Workday** | Systems Engineer | May 2016 – Aug 2017 | 4,500+ zero-downtime CentOS live upgrades across global Chef nodes, DirtyCow remediation, ZooKeeper/Kafka/Docker operations |
+| **John Muir Health** | LAN Engineer | Mar 2015 – Mar 2016 | 24/7 healthcare LAN/NOC, Cisco VLAN/wireless security, L3 O365/AD/Epic escalations, PowerShell/Azure onboarding |
+| **Earlier Roles** | Banking, Retail, Telecom & VFX | 2000 – 2011 | First Republic Bank (SCCM/AD), Concord Feed & Fuel (sole IT, XenApp, Red Hat), UCSF Poison Control, SnoCap, Ticket Planet, Dimension 7 |
 
-## Projects
+<details>
+<summary>Detailed responsibilities by role</summary>
 
-| Project | Focus | Key Engineering Work |
+- **Teckguy (1995–Present):** Managed mixed Windows/macOS/Linux estates, switches and routers, hybrid failover backups, cPanel/WordPress, ticketing/NAS/streaming, and CI/CD + LLM stacks.
+- **Flo.Solutions (2024):** Connected HaloPSA/RMM pipelines, automated M365 tenant administration via Graph API, and built PowerShell client reporting.
+- **RevisionFX (2004–2024):** Administered EC2, S3, CloudFront, Route 53, and Microsoft 365; authored Python log/migration scripts and AI support-triage prototypes across global regions.
+- **Workday (2016–2017):** Authored Chef cookbooks and Knife workflows, produced self-service upgrade videos, and coordinated global datacenter rollouts via Gerrit and Jenkins.
+- **John Muir Health (2015–2016):** Monitored enterprise networks with SNMP, NetFlow, and packet capture while maintaining patient-safety uptime targets.
+
+</details>
+
+---
+
+## Selected Projects
+
+| Project | Focus | Engineering Highlights |
 | :--- | :--- | :--- |
-| **[ParkingPet](https://github.com/Parkingpet)** | Portfolio, DevOps & AI tooling | React 18 + Vite 8 + `motion/react` portfolio (`parkingpet.github.io`), **Termix** self-hosted SSH/desktop control plane, **heretic_onTAP**, **archifyHazForked** |
-| **[Teckguy](https://teckguy.com)** | Tech Support Terminal (`teckguy.com`) | Online IT consulting & remote support portal with Stripe checkout, structured 24/7 support tiers, live client diagnostics, VoIP/network & voice-intake workflows |
-| **[RevisionFX.tech](https://github.com/endorfinized)** | Cross-platform systems tooling (`endorfinized`) | **Win-Debloat-Tools** (Windows 10+ hardening), **drivemap** (macOS wake drive mapper), **alpine-python** Docker image, **archify4moose** |
-| **[Pleynice](https://github.com/pleynice)** | AI & systems R&D (`Pleynice`) | **gpu-unlock** (up to 2× GeForce 20/30/40 AI tensor speed), **VoiceStudio** (local 646-language voice cloning/dubbing), **rea** (agent reverse engineering), **archify** |
+| **[ParkingPet](https://github.com/Parkingpet)** | Portfolio, DevOps & AI Tooling | React 18 + Vite 8 + `motion/react` portfolio (`parkingpet.github.io`), **Termix** self-hosted SSH/desktop control plane, **heretic_onTAP**, **archifyHazForked** |
+| **[Teckguy](https://teckguy.com)** | Tech Support Portal (`teckguy.com`) | Online IT consulting and remote support portal with Stripe checkout, 24/7 support tiers, live client diagnostics, and VoIP/voice-intake workflows |
+| **[RevisionFX.tech](https://github.com/endorfinized)** | Cross-Platform Systems Tooling (`endorfinized`) | **Win-Debloat-Tools** (Windows 10+ hardening), **drivemap** (macOS wake drive mapper), **alpine-python** Docker image, **archify4moose** |
+| **[Pleynice](https://github.com/pleynice)** | AI & Systems R&D (`Pleynice`) | **gpu-unlock** (up to 2× GeForce 20/30/40 AI tensor throughput), **VoiceStudio** (local 646-language voice cloning/dubbing), **rea** (agent reverse engineering), **archify** |
 
 <details>
 <summary>Codex &amp; AI project tracks (10 recurring streams)</summary>
 
-| # | Track | Engineering / Design Work |
+| # | Track | Engineering & Design Work |
 | ---: | :--- | :--- |
 | 1 | ParkingPet & portfolio | Sign OCR, calendar reminders, React motion UI, GitHub Pages automation |
-| 2 | Technical résumé publishing | Role-targeted infrastructure resumes and ATS-readable DOCX/PDF layouts |
+| 2 | Technical résumé publishing | Role-targeted infrastructure résumés and ATS-readable DOCX/PDF layouts |
 | 3 | Vapi support & scheduling | Multilingual call flows, appointment routing, escalation summaries |
 | 4 | Windows & WSL diagnostics | USB debugging, virtualization recovery, cross-boundary GPU visibility |
 | 5 | Teckguy visual identity | Schematic lettering, infrastructure illustrations, QR flyers, web assets |
@@ -62,40 +84,22 @@ Infrastructure architect and independent consultant with 25+ years of experience
 
 </details>
 
-## Professional Experience
-
-| Organization | Role | Period | Key Impact |
-| :--- | :--- | :--- | :--- |
-| **Teckguy** | Independent Consultant · SysAdmin & IT | 1995 – Present | Multi-sector IT consulting (healthcare, legal, arts, MSP), AD/GPO, ESXi/Hyper-V/Proxmox, HaloPSA + Graph API automation |
-| **Flo.Solutions** | MSP Consultant · HaloPSA & Automation | 2024 | HaloPSA/RMM workflows, Microsoft Graph API user/license provisioning, PowerShell ticketing & asset scripts |
-| **RevisionFX** | Systems Administrator · Tier I–II | Feb 2004 – Feb 2024 | 24/7 global support (40+ plugins, 15+ apps), zero-downtime AWS blue-green deploys, CUDA/hardware diagnostics, Python/PS tooling |
-| **Insight Engines** | DevOps · Knowledge Engineer | Jan 2019 – Apr 2019 | Rebuilt CoreOS Docker containers with Ansible on GCP, GitLab CI/CD, Kubernetes manifests, cloud cost reduction |
-| **Splunk** | Systems Engineer | Mar 2018 – May 2018 | 24/7 Splunk Cloud ops, AWS EC2 stack rebuilds/tuning, forwarders/indexers/search heads, Bash/Ruby/Node.js automation |
-| **Workday** | Systems Engineer | May 2016 – Aug 2017 | 4,500+ zero-downtime CentOS live upgrades across global Chef nodes, DirtyCow remediation, Zookeeper/Kafka/Docker ops |
-| **John Muir Health** | LAN Engineer | Mar 2015 – Mar 2016 | 24/7 healthcare LAN/NOC, Cisco VLAN/wireless security, L3 O365/AD/Epic escalations, PowerShell/Azure onboarding |
-| **Earlier Roles** | Banking, Retail, Telecom, VFX | 2000 – 2011 | First Republic Bank (SCCM/AD), Concord Feed & Fuel (sole IT/XenApp/RedHat), UCSF Poison Control, SnoCap, Ticket Planet, Dimension 7 |
-
-<details>
-<summary>Detailed responsibilities by role</summary>
-
-- **Teckguy (1995–Present):** Managed mixed Windows/macOS/Linux estates, switches/routers, hybrid failover backups, cPanel/WordPress, ticketing/NAS/streaming, and CI/CD + LLM stacks.
-- **Flo.Solutions (2024):** Connected HaloPSA/RMM pipelines, automated M365 tenant administration via Graph API, and built PowerShell client reporting.
-- **RevisionFX (2004–2024):** Managed EC2, S3, CloudFront, Route 53, Microsoft 365, Python log/migration scripts, and AI support triage prototypes across global regions.
-- **Workday (2016–2017):** Authored Chef cookbooks and Knife workflows, produced self-service upgrade videos, and coordinated global datacenter rollouts via Gerrit/Jenkins.
-- **John Muir Health (2015–2016):** Monitored enterprise networks with SNMP, NetFlow, and packet capture while maintaining patient-safety uptime targets.
-
-</details>
+---
 
 ## Clients & Education
 
+### Client Engagements
+
 | Client | Years | Engagement | Client | Years | Engagement |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Charles Bonner Law** | 2004–05 | Litigation & arbitration tech support | **LANgineers** | 2014 | Arc SoftSwitch SIP (40+ clients, 400+ phones) |
-| **David Quan Insurance** | 2012–14 | Infrastructure, Office & email | **LMI** | 2012 | Small business technical support |
-| **Dr. Cox Dental** | 1999–19 | Dentrix DB & digital X-ray (20 yrs) | **Lumibuild** | 2025 | 6-building IDF/MDF, racks & Cat6a for Meter |
-| **Dr. Rathod Dental** | 2019–25 | Dentrix, X-ray, Server 2022, backups | **Osha Neumann** | 1999–23 | 20+ yrs personal IT & voice-to-text tooling |
-| **Eastside Arts Alliance** | 2019 | Endpoints, printers, Office & email | **Poor Magazine** | 2019–20 | Radio station, remote studio, NAS & streaming |
-| **Flo.Solutions** | 2024–25 | HaloPSA API & M365 Graph automation | **RevisionFX** | 2004–24 | Hardware/production labs & dev support |
+| **Charles Bonner Law** | 2004–2005 | Litigation & arbitration tech support | **LANgineers** | 2014 | Arc SoftSwitch SIP (40+ clients, 400+ phones) |
+| **David Quan Insurance** | 2012–2014 | Infrastructure, Office & email | **LMI** | 2012 | Small-business technical support |
+| **Dr. Cox Dental** | 1999–2019 | Dentrix DB & digital X-ray (20 yrs) | **Lumibuild** | 2025 | 6-building IDF/MDF, racks & Cat6a for Meter |
+| **Dr. Rathod Dental** | 2019–2025 | Dentrix, X-ray, Server 2022, backups | **Osha Neumann** | 1999–2023 | 20+ yrs personal IT & voice-to-text tooling |
+| **Eastside Arts Alliance** | 2019 | Endpoints, printers, Office & email | **Poor Magazine** | 2019–2020 | Radio station, remote studio, NAS & streaming |
+| **Flo.Solutions** | 2024–2025 | HaloPSA API & M365 Graph automation | **RevisionFX** | 2004–2024 | Hardware/production labs & dev support |
+
+### Education
 
 | Institution | Focus | Years |
 | :--- | :--- | :--- |
@@ -105,14 +109,29 @@ Infrastructure architect and independent consultant with 25+ years of experience
 | **Academy of Art University** | 3D Modeling | 1998 |
 | **Southern University** | Electrical Engineering | 1993–1994 |
 
-## DevOps Toolkit
+---
+
+## Interactive Portfolio & Toolkit
+
+### Site Map
+
+| Section | Live Route | Source | Highlights |
+| :--- | :--- | :--- | :--- |
+| **Hero & Motion** | [`/`](https://parkingpet.github.io/) | [Header.jsx](src/components/header/Header.jsx) · [MotionSystem.jsx](src/components/motion/MotionSystem.jsx) | Encrypted-to-decrypted ASCII hero, spinning nav tiles, motion toggle |
+| **Summary & Skills** | [`/#summary`](https://parkingpet.github.io/#summary) · [`/#skills`](https://parkingpet.github.io/#skills) | [Summary.jsx](src/components/summary/Summary.jsx) · [Skills.jsx](src/components/skills/Skills.jsx) | Executive profile, 20 core competencies, categorized technical grid |
+| **Projects & Clients** | [`/#projects`](https://parkingpet.github.io/#projects) · [`/#clients`](https://parkingpet.github.io/#clients) | [Projects.jsx](src/components/projects/Projects.jsx) · [Clients.jsx](src/components/clients/Clients.jsx) | Stacked project cards and alphabetical client directory with date pills |
+| **Experience & Edu** | [`/#experience`](https://parkingpet.github.io/#experience) · [`/#education`](https://parkingpet.github.io/#education) | [Experience.jsx](src/components/experience/Experience.jsx) · [Education.jsx](src/components/education/Education.jsx) | Career timeline across enterprise, cloud, healthcare, and consulting |
+| **DevOps Toolkit** | [`/#tools`](https://parkingpet.github.io/#tools) | [Tools.jsx](src/components/tools/Tools.jsx) | 17 interactive browser utilities with orbital radar/waveform workbench |
+| **MCP & Prompts** | [`/#mcp-servers`](https://parkingpet.github.io/#mcp-servers) · [`/prompts`](https://parkingpet.github.io/prompts) | [MCPServers.jsx](src/components/mcp/MCPServers.jsx) · [Prompts.jsx](src/Prompts.jsx) | Expandable MCP directory, workspace skills, and DevOps prompt vault |
+
+### Browser DevOps Utilities
 
 | Utility | Actions | Utility | Actions |
 | :--- | :--- | :--- | :--- |
 | **Base64 / URL** | Encode · Decode | **MAC / IP / Subnet** | Colon/Hyphen/Dot · Binary/Hex/Dec · CIDR Calc |
 | **JSON / YAML** | Format · Minify · YAML→JSON | **CLI Reference** | Docker · Kubectl · Git · Terraform · AWS |
 | **JWT / SHA-256** | Decode · Hash | **Infrastructure** | Ports · CIDR · DNS · SSL Reference |
-| **Regex / Sed / Awk** | Test · Match · FindReplace · Extract · Transform | **MS Admin** | AD · PowerShell · Exchange · SharePoint |
+| **Regex / Sed / Awk** | Test · Match · Find/Replace · Extract · Transform | **MS Admin** | AD · PowerShell · Exchange · SharePoint |
 | **Timestamp / UUID** | ToDate · ToUnix · Now · Generate | **Downloads** | [PDF](https://parkingpet.github.io/Mustafa_McLinn_Resume_2025.pdf) · [TXT](https://parkingpet.github.io/resume.txt) · [Cheat Sheet](https://parkingpet.github.io/devops_cheatsheet.txt) · [Visitor Diagnostics](https://parkingpet.github.io/public/visitor.html) |
 
 <details>
@@ -123,6 +142,8 @@ Infrastructure architect and independent consultant with 25+ years of experience
 - **Observability & Data:** [Prometheus](https://prometheus.io/) · [Grafana](https://grafana.com/) · [Splunk](https://www.splunk.com/) · [Datadog](https://www.datadoghq.com/) · [PostgreSQL](https://www.postgresql.org/) · [Redis](https://redis.io/) · [Kafka](https://kafka.apache.org/) · [Vault](https://www.hashicorp.com/products/vault)
 
 </details>
+
+---
 
 ## MCP Servers & Agent Skills
 
@@ -136,7 +157,7 @@ Tracked in [skills-lock.json](skills-lock.json) · Catalogs: [skills.sh](https:/
 | [`web-design-guidelines`](.agents/skills/web-design-guidelines/SKILL.md) | `vercel-labs/agent-skills` | Vercel Web Interface Guidelines (focus states, reduced motion, contrast, typography) |
 | [`remotion-best-practices`](.agents/skills/remotion-best-practices/SKILL.md) | `remotion-dev/skills` | Motion graphics choreography, timing, and React animation patterns |
 
-### MCP Server Directory (12 Verified Servers)
+### Verified MCP Directory (12 Servers)
 
 | Server | Category | Repository |
 | :--- | :--- | :--- |
@@ -161,13 +182,15 @@ Verify with `$text-budget Measure café against an 8-byte budget.` → **4 code 
 
 </details>
 
-## Architecture & Local Development
+---
+
+## Local Development
 
 | Path | Role |
 | :--- | :--- |
-| `src/` | React 18 UI, motion system, DevOps tools, MCP directory, and Prompts page |
+| `src/` | React 18 UI, motion system, DevOps toolkit, MCP directory, and Prompts page |
 | `public/` | Static assets (`favicon.svg`, `digital-moose.svg`, resume downloads, `robots.txt`, `.nojekyll`) |
-| `docs/` | Architecture guides, audit report, After Action Report, and diagram sources |
+| `docs/` | Architecture guides, design system, audit report, After Action Report, and SVG assets |
 | `config/` | Environment template (`.env.example`) and optional legacy server/API configs |
 | `tests/` | Automated adversarial, triad, and end-to-end verification suites |
 
@@ -175,8 +198,8 @@ Requires **Node.js 24+** and **pnpm 10.23.0**:
 
 ```sh
 git clone https://github.com/Parkingpet/parkingpet.github.io.git && cd parkingpet.github.io
-pnpm install && pnpm dev          # Local dev server
-pnpm build && pnpm preview        # Production build check
+pnpm install && pnpm dev          # Start local dev server
+pnpm build && pnpm preview        # Verify production build
 ```
 
-[App.jsx](src/App.jsx) · [MotionSystem.jsx](src/components/motion/MotionSystem.jsx) · [Prompts.jsx](src/Prompts.jsx) · [After Action Report](docs/AFTER_ACTION_REPORT.md) · [Audit Report](docs/CORE_AUDIT_REPORT.md) · [LICENSE](LICENSE)
+[App.jsx](src/App.jsx) · [MotionSystem.jsx](src/components/motion/MotionSystem.jsx) · [Prompts.jsx](src/Prompts.jsx) · [Design System](docs/DESIGN_SYSTEM.md) · [After Action Report](docs/AFTER_ACTION_REPORT.md) · [Audit Report](docs/CORE_AUDIT_REPORT.md) · [LICENSE](LICENSE)
