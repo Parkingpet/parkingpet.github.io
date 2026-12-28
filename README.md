@@ -13,7 +13,7 @@
   <a href="mailto:mustafa.mclinn@outlook.com">Email</a>
 </p>
 
-> **Contents:** [About & Core Stack](#about--core-stack) · [Professional Experience](#professional-experience) · [Selected Projects](#selected-projects) · [Clients & Education](#clients--education) · [Interactive Portfolio & Toolkit](#interactive-portfolio--toolkit) · [MCP Servers & Agent Skills](#mcp-servers--agent-skills) · [Local Development](#local-development)
+> **Contents:** [About & Core Stack](#about--core-stack) · [Professional Experience](#professional-experience) · [Selected Projects](#selected-projects) · [Clients & Education](#clients--education) · [Interactive Portfolio & Toolkit](#interactive-portfolio--toolkit) · [MCP Servers & Agent Skills](#mcp-servers--agent-skills)
 
 ---
 
@@ -184,22 +184,4 @@ Verify with `$text-budget Measure café against an 8-byte budget.` → **4 code 
 
 ---
 
-## Local Development
-
-| Path | Role |
-| :--- | :--- |
-| `src/` | React 18 UI, motion system, DevOps toolkit, MCP directory, and Prompts page |
-| `public/` | Static assets (`favicon.svg`, `digital-moose.svg`, resume downloads, `robots.txt`, `.nojekyll`) |
-| `docs/` | Architecture guides, design system, audit report, After Action Report, and SVG assets |
-| `config/` | Environment template (`.env.example`) and optional legacy server/API configs |
-| `tests/` | Automated adversarial, triad, and end-to-end verification suites |
-
-Requires **Node.js 24+** and **pnpm 10.23.0**:
-
-```sh
-git clone https://github.com/Parkingpet/parkingpet.github.io.git && cd parkingpet.github.io
-pnpm install && pnpm dev          # Start local dev server
-pnpm build && pnpm preview        # Verify production build
-```
-
-[App.jsx](src/App.jsx) · [MotionSystem.jsx](src/components/motion/MotionSystem.jsx) · [Prompts.jsx](src/Prompts.jsx) · [Design System](docs/DESIGN_SYSTEM.md) · [After Action Report](docs/AFTER_ACTION_REPORT.md) · [Audit Report](docs/CORE_AUDIT_REPORT.md) · [LICENSE](LICENSE)
+[Design System](docs/DESIGN_SYSTEM.md) · [After Action Report](docs/AFTER_ACTION_REPORT.md) · [Audit Report](docs/CORE_AUDIT_REPORT.md) · [LICENSE](LICENSE)
