@@ -40,7 +40,7 @@ const styles = {
     padding: '2px 0'
   },
   title: {
-    color: '#f6d38b',
+    color: '#86efac',
     margin: '0 0 12px 0',
     fontSize: '18px',
     fontWeight: 600,
@@ -66,7 +66,7 @@ const styles = {
   company: {
     fontSize: '16px',
     fontWeight: 600,
-    color: '#e5b962',
+    color: '#4ade80',
     margin: 0
   },
   position: {
@@ -77,13 +77,13 @@ const styles = {
   },
   date: {
     fontSize: '12px',
-    color: '#f3e2bc',
+    color: '#bbf7d0',
     whiteSpace: 'nowrap',
     fontWeight: 600,
     padding: '3px 9px',
     borderRadius: '999px',
-    background: 'rgba(229, 185, 98, 0.1)',
-    border: '1px solid rgba(229, 185, 98, 0.24)'
+    background: 'rgba(74, 222, 128, 0.1)',
+    border: '1px solid rgba(74, 222, 128, 0.24)'
   },
   achievements: {
     margin: 0,

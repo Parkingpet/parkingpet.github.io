@@ -70,13 +70,13 @@ const NAV_ITEMS = [
 ];
 
 const BADGES = [
-  { src: 'https://img.shields.io/badge/Experience-25%2B_Years-e5b962?style=flat-square&labelColor=111015', alt: 'Experience: 25+ Years', width: 136, height: 20 },
-  { src: 'https://img.shields.io/badge/AWS-Cloud-FF9900?logo=amazon-aws&logoColor=white&style=flat-square', alt: 'AWS Cloud', width: 88, height: 20 },
-  { src: 'https://img.shields.io/badge/Docker-Container-2496ED?logo=docker&logoColor=white&style=flat-square', alt: 'Docker Container', width: 120, height: 20 },
-  { src: 'https://img.shields.io/badge/Kubernetes-Orchestration-326CE5?logo=kubernetes&logoColor=white&style=flat-square', alt: 'Kubernetes Orchestration', width: 164, height: 20 },
-  { src: 'https://img.shields.io/badge/JupyterHub-ML_Workspaces-F37626?logo=jupyter&logoColor=white&style=flat-square', alt: 'JupyterHub ML Workspaces', width: 168, height: 20 },
-  { src: 'https://img.shields.io/badge/Coral_TPU-TFLite_INT8-e5b962?logo=tensorflow&logoColor=111015&style=flat-square&labelColor=111015', alt: 'Google Coral Edge TPU — TensorFlow Lite INT8', width: 148, height: 20 },
-  { src: 'https://img.shields.io/badge/Linux-Systems-FCC624?logo=linux&logoColor=black&style=flat-square', alt: 'Linux Systems', width: 108, height: 20 }
+  { src: 'https://img.shields.io/badge/Experience-25%2B_Years-22c55e?style=flat-square&labelColor=091610', alt: 'Experience: 25+ Years', width: 136, height: 20 },
+  { src: 'https://img.shields.io/badge/AWS-Cloud-16a34a?logo=amazon-aws&logoColor=white&style=flat-square&labelColor=091610', alt: 'AWS Cloud', width: 88, height: 20 },
+  { src: 'https://img.shields.io/badge/Docker-Container-22c55e?logo=docker&logoColor=white&style=flat-square&labelColor=091610', alt: 'Docker Container', width: 120, height: 20 },
+  { src: 'https://img.shields.io/badge/Kubernetes-Orchestration-16a34a?logo=kubernetes&logoColor=white&style=flat-square&labelColor=091610', alt: 'Kubernetes Orchestration', width: 164, height: 20 },
+  { src: 'https://img.shields.io/badge/JupyterHub-ML_Workspaces-4ade80?logo=jupyter&logoColor=040a07&style=flat-square&labelColor=091610', alt: 'JupyterHub ML Workspaces', width: 168, height: 20 },
+  { src: 'https://img.shields.io/badge/Coral_TPU-TFLite_INT8-dc2626?logo=tensorflow&logoColor=white&style=flat-square&labelColor=091610', alt: 'Google Coral Edge TPU — TensorFlow Lite INT8', width: 148, height: 20 },
+  { src: 'https://img.shields.io/badge/Linux-Systems-22c55e?logo=linux&logoColor=white&style=flat-square&labelColor=091610', alt: 'Linux Systems', width: 108, height: 20 }
 ];
 
 export default function Header({ motionPaused = false, onToggleMotion }) {
@@ -312,13 +312,14 @@ export default function Header({ motionPaused = false, onToggleMotion }) {
 
 const styles = {
   header: {
-    background: 'linear-gradient(180deg, rgba(20, 18, 25, 0.92), rgba(9, 9, 12, 0.96))',
-    border: '1px solid rgba(229, 185, 98, 0.28)',
+    background: 'linear-gradient(180deg, rgba(11, 29, 20, 0.94), rgba(4, 10, 7, 0.97))',
+    border: '1px solid rgba(74, 222, 128, 0.28)',
+    borderTop: '2px solid rgba(239, 68, 68, 0.72)',
     borderRadius: '16px',
     padding: '16px 18px 16px',
     backdropFilter: 'blur(14px)',
     WebkitBackdropFilter: 'blur(14px)',
-    boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 22px 48px rgba(0, 0, 0, 0.62)'
+    boxShadow: 'inset 0 1px 0 rgba(134, 239, 172, 0.08), 0 22px 48px rgba(0, 0, 0, 0.64)'
   },
   topUtilityRow: {
     display: 'flex',
@@ -332,14 +333,14 @@ const styles = {
     fontSize: '11px',
     fontFamily: 'var(--font-mono)',
     letterSpacing: '0.1em',
-    color: '#e5b962'
+    color: '#4ade80'
   },
   motionButton: {
     padding: '5px 11px',
     borderRadius: '999px',
-    border: '1px solid rgba(229, 185, 98, 0.35)',
-    background: 'rgba(20, 18, 25, 0.8)',
-    color: '#f3e2bc',
+    border: '1px solid rgba(239, 68, 68, 0.55)',
+    background: 'rgba(9, 22, 16, 0.85)',
+    color: '#bbf7d0',
     fontSize: '11.5px',
     fontWeight: 600,
     cursor: 'pointer',
@@ -355,7 +356,7 @@ const styles = {
     width: '126px',
     height: 'auto',
     display: 'block',
-    filter: 'drop-shadow(0 0 16px rgba(229, 185, 98, 0.28))'
+    filter: 'drop-shadow(0 0 16px rgba(74, 222, 128, 0.3))'
   },
   headerName: {
     margin: '4px 0 12px 0',
@@ -373,8 +374,9 @@ const styles = {
     flexWrap: 'wrap',
     gap: '5px',
     borderRadius: '10px',
-    background: 'rgba(9, 9, 12, 0.78)',
-    border: '1px solid rgba(229, 185, 98, 0.18)',
+    background: 'rgba(4, 11, 8, 0.82)',
+    border: '1px solid rgba(74, 222, 128, 0.2)',
+    borderBottom: '1px solid rgba(239, 68, 68, 0.35)',
     justifyContent: 'center',
     perspective: '700px'
   },
@@ -382,14 +384,14 @@ const styles = {
     position: 'absolute',
     inset: 0,
     borderRadius: '6px',
-    background: 'linear-gradient(135deg, rgba(229, 185, 98, 0.24), rgba(220, 38, 38, 0.2))',
-    boxShadow: 'inset 0 0 0 1px rgba(246, 211, 139, 0.5)'
+    background: 'linear-gradient(135deg, rgba(34, 197, 94, 0.28), rgba(239, 68, 68, 0.24))',
+    boxShadow: 'inset 0 0 0 1px rgba(239, 68, 68, 0.65)'
   },
   subtitle: {
     margin: '12px 0 0 0',
     fontSize: '17px',
     fontWeight: 600,
-    color: '#e5b962',
+    color: '#4ade80',
     textAlign: 'center',
     letterSpacing: '-0.01em',
     textWrap: 'balance'
@@ -409,7 +411,7 @@ const styles = {
   },
   meta: {
     fontSize: '12.5px',
-    color: '#a1a1aa',
+    color: '#86a896',
     textAlign: 'center',
     margin: '8px 0 0 0',
     lineHeight: 1.5
@@ -419,7 +421,7 @@ const styles = {
     margin: '2px 8px'
   },
   metaLink: {
-    color: '#f3e2bc',
+    color: '#bbf7d0',
     textDecoration: 'none',
     cursor: 'pointer',
     transition: 'color 0.2s ease'
@@ -450,7 +452,7 @@ const styles = {
     whiteSpace: 'pre',
     textAlign: 'left',
     display: 'inline-block',
-    color: '#f6d38b',
+    color: '#86efac',
     transformStyle: 'preserve-3d'
   }
 };

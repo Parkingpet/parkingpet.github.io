@@ -181,7 +181,7 @@ export default function MCPServers() {
 const styles = {
   container: {
     background: 'rgba(9, 13, 22, 0.92)',
-    border: '1px solid rgba(229, 185, 98, 0.08)',
+    border: '1px solid rgba(74, 222, 128, 0.08)',
     borderRadius: '8px',
     padding: '16px',
     marginTop: '12px'
@@ -205,7 +205,7 @@ const styles = {
   toggleButton: {
     background: 'none',
     border: 'none',
-    color: '#e5b962',
+    color: '#4ade80',
     fontSize: '18px',
     cursor: 'pointer',
     padding: '4px 8px',
@@ -218,7 +218,7 @@ const styles = {
   badge: {
     display: 'inline-block',
     background: '#00121a',
-    color: '#f6d38b',
+    color: '#86efac',
     border: '1px solid rgba(56,189,248,0.14)',
     padding: '6px 8px',
     fontFamily: 'monospace',
@@ -226,7 +226,7 @@ const styles = {
     borderRadius: '6px'
   },
   title: {
-    color: '#e5b962',
+    color: '#4ade80',
     margin: '0',
     fontSize: '18px',
     fontWeight: 700,
@@ -246,7 +246,7 @@ const styles = {
   },
   serverCard: {
     background: 'rgba(2,6,23,0.65)',
-    border: '1px solid rgba(229, 185, 98, 0.06)',
+    border: '1px solid rgba(74, 222, 128, 0.06)',
     borderRadius: '8px',
     padding: '14px',
     transition: 'color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease',
@@ -261,7 +261,7 @@ const styles = {
     marginBottom: '6px'
   },
   serverName: {
-    color: '#e5b962',
+    color: '#4ade80',
     fontSize: '16px',
     fontWeight: 700,
     letterSpacing: '-0.01em'
@@ -302,7 +302,7 @@ const styles = {
   },
   commandSection: {
     background: 'rgba(0, 0, 0, 0.35)',
-    border: '1px solid rgba(229, 185, 98, 0.06)',
+    border: '1px solid rgba(74, 222, 128, 0.06)',
     borderRadius: '6px',
     padding: '10px'
   },
@@ -326,13 +326,13 @@ const styles = {
     border: '1px solid rgba(56,189,248,0.06)'
   },
   commandText: {
-    color: '#e5b962',
+    color: '#4ade80',
     fontSize: '13px',
     fontFamily: 'monospace',
     wordBreak: 'break-all'
   },
   footer: {
-    borderTop: '1px solid rgba(229, 185, 98, 0.06)',
+    borderTop: '1px solid rgba(74, 222, 128, 0.06)',
     paddingTop: '12px',
     marginTop: '12px'
   },
@@ -342,15 +342,15 @@ const styles = {
     lineHeight: 1.5
   },
   code: {
-    background: 'rgba(229, 185, 98, 0.06)',
-    color: '#e5b962',
+    background: 'rgba(74, 222, 128, 0.06)',
+    color: '#4ade80',
     padding: '2px 6px',
     borderRadius: '4px',
     fontSize: '13px',
     fontFamily: 'monospace'
   },
   link: {
-    color: '#e5b962',
+    color: '#4ade80',
     textDecoration: 'none'
   }
 };

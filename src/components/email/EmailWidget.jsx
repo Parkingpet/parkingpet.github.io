@@ -65,7 +65,7 @@ const styles = {
     margin: 0,
     fontSize: '28px',
     fontWeight: 600,
-    color: '#e5b962',
+    color: '#4ade80',
     textShadow: '0 0 10px rgba(56,189,248,0.5)'
   },
   icon: {
@@ -79,7 +79,7 @@ const styles = {
     lineHeight: 1.6
   },
   button: {
-    background: 'linear-gradient(135deg, #e5b962, #0ea5e9)',
+    background: 'linear-gradient(135deg, #4ade80, #0ea5e9)',
     border: 'none',
     borderRadius: '12px',
     padding: '16px 32px',

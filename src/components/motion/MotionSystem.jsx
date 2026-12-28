@@ -151,7 +151,7 @@ export function MotionBackdrop({ motionPaused = false }) {
       vx: (Math.random() - 0.5) * 0.28,
       vy: (Math.random() - 0.5) * 0.28,
       r: 1 + (i % 3) * 0.65,
-      color: i % 3 === 0 ? '#f6d38b' : i % 3 === 1 ? '#dc2626' : '#10b981'
+      color: i % 3 === 0 ? '#86efac' : i % 3 === 1 ? '#dc2626' : '#10b981'
     }));
 
     let frameId = 0;
@@ -180,7 +180,7 @@ export function MotionBackdrop({ motionPaused = false }) {
           const dist = Math.hypot(dx, dy);
           if (dist < 155) {
             ctx.globalAlpha = (1 - dist / 155) * 0.16;
-            ctx.strokeStyle = '#e5b962';
+            ctx.strokeStyle = '#4ade80';
             ctx.lineWidth = 0.8;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
@@ -256,14 +256,14 @@ export function DevToolsMotionGraphic({ activeToolName = 'Base64', activeKey = '
         <svg viewBox="0 0 96 96" width="76" height="76" style={{ display: 'block', overflow: 'visible' }}>
           <defs>
             <linearGradient id="dtRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#f6d38b" />
+              <stop offset="0%" stopColor="#86efac" />
               <stop offset="55%" stopColor="#dc2626" />
               <stop offset="100%" stopColor="#10b981" />
             </linearGradient>
           </defs>
           <g className="devtools-orbit-cw">
             <circle cx="48" cy="48" r="42" fill="none" stroke="url(#dtRingGrad)" strokeWidth="2" strokeDasharray="10 7 3 7" />
-            <circle cx="48" cy="6" r="3" fill="#f6d38b" />
+            <circle cx="48" cy="6" r="3" fill="#86efac" />
             <circle cx="90" cy="48" r="2.5" fill="#10b981" />
           </g>
           <g className="devtools-orbit-ccw">
@@ -273,14 +273,14 @@ export function DevToolsMotionGraphic({ activeToolName = 'Base64', activeKey = '
           <polygon
             points="48,25 68,36.5 68,59.5 48,71 28,59.5 28,36.5"
             fill="rgba(8, 16, 34, 0.95)"
-            stroke="#e5b962"
+            stroke="#4ade80"
             strokeWidth="1.6"
           />
           <text
             x="48"
             y="52"
             textAnchor="middle"
-            fill="#f6d38b"
+            fill="#86efac"
             fontSize="12"
             fontWeight="700"
             fontFamily="SFMono-Regular, Consolas, monospace"
@@ -311,7 +311,7 @@ export function DevToolsMotionGraphic({ activeToolName = 'Base64', activeKey = '
               className="devtools-wave-bar"
               style={{
                 ...devToolsStyles.waveBar,
-                background: idx % 3 === 0 ? '#f6d38b' : idx % 3 === 1 ? '#dc2626' : '#10b981',
+                background: idx % 3 === 0 ? '#86efac' : idx % 3 === 1 ? '#dc2626' : '#10b981',
                 animationDelay: `${idx * 0.08}s`
               }}
               initial={{ scaleY: 0.25 }}
@@ -345,8 +345,8 @@ const backdropStyles = {
     position: 'fixed',
     inset: '-50px',
     backgroundImage: `
-      linear-gradient(90deg, rgba(229, 185, 98, 0.03) 1px, transparent 1px),
-      linear-gradient(rgba(229, 185, 98, 0.03) 1px, transparent 1px)
+      linear-gradient(90deg, rgba(74, 222, 128, 0.03) 1px, transparent 1px),
+      linear-gradient(rgba(74, 222, 128, 0.03) 1px, transparent 1px)
     `,
     backgroundSize: '50px 50px',
     pointerEvents: 'none',
@@ -359,7 +359,7 @@ const backdropStyles = {
     right: 0,
     top: 0,
     height: '140px',
-    background: 'linear-gradient(180deg, transparent, rgba(246, 211, 139, 0.045), transparent)',
+    background: 'linear-gradient(180deg, transparent, rgba(134, 239, 172, 0.045), transparent)',
     pointerEvents: 'none',
     zIndex: 0,
     animation: 'scanline 11s linear infinite'
@@ -389,7 +389,7 @@ const devToolsStyles = {
     marginBottom: '14px',
     padding: '12px 16px',
     borderRadius: '12px',
-    border: '1px solid rgba(229, 185, 98, 0.28)',
+    border: '1px solid rgba(74, 222, 128, 0.28)',
     background: 'linear-gradient(135deg, rgba(8, 15, 32, 0.92), rgba(19, 16, 42, 0.78))',
     boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 26px rgba(0, 0, 0, 0.35)'
   },
@@ -413,11 +413,11 @@ const devToolsStyles = {
     fontFamily: 'var(--font-mono)',
     fontWeight: 700,
     letterSpacing: '0.07em',
-    color: '#f6d38b',
+    color: '#86efac',
     padding: '2px 8px',
     borderRadius: '999px',
-    background: 'rgba(246, 211, 139, 0.1)',
-    border: '1px solid rgba(246, 211, 139, 0.3)'
+    background: 'rgba(134, 239, 172, 0.1)',
+    border: '1px solid rgba(134, 239, 172, 0.3)'
   },
   counters: {
     fontSize: '11px',

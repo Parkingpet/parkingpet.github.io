@@ -34,7 +34,7 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    background: '#070709',
+    background: '#040a07',
     zIndex: 9999
   },
   mooseStage: {
@@ -48,6 +48,6 @@ const styles = {
     height: 'auto',
     display: 'block',
     transformStyle: 'preserve-3d',
-    filter: 'drop-shadow(0 0 22px rgba(229, 185, 98, 0.32))'
+    filter: 'drop-shadow(0 0 22px rgba(74, 222, 128, 0.34))'
   }
 };

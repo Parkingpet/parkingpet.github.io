@@ -47,7 +47,7 @@ const styles = {
     marginBottom: '12px'
   },
   title: {
-    color: '#f6d38b',
+    color: '#86efac',
     margin: 0,
     fontSize: '18px',
     fontWeight: 600
@@ -70,13 +70,13 @@ const styles = {
     lineHeight: 1.45
   },
   datePill: {
-    color: '#f3e2bc',
+    color: '#bbf7d0',
     fontWeight: 600,
     whiteSpace: 'nowrap',
     marginLeft: 'auto',
     padding: '3px 9px',
     borderRadius: '999px',
-    background: 'rgba(229, 185, 98, 0.1)',
-    border: '1px solid rgba(229, 185, 98, 0.24)'
+    background: 'rgba(74, 222, 128, 0.1)',
+    border: '1px solid rgba(74, 222, 128, 0.24)'
   }
 };

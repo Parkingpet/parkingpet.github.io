@@ -77,8 +77,8 @@ export function ResumeComponent() {
 
   const styles = {
     container: {
-      background: 'linear-gradient(135deg, rgba(18, 17, 23, 0.8) 0%, rgba(30, 41, 59, 0.8) 100%)',
-      border: '1px solid rgba(229, 185, 98, 0.2)',
+      background: 'linear-gradient(135deg, rgba(10, 26, 18, 0.8) 0%, rgba(30, 41, 59, 0.8) 100%)',
+      border: '1px solid rgba(74, 222, 128, 0.2)',
       borderRadius: '12px',
       padding: '24px',
       marginTop: '32px',
@@ -86,7 +86,7 @@ export function ResumeComponent() {
     },
     title: {
       fontSize: '32px',
-      color: '#e5b962',
+      color: '#4ade80',
       fontWeight: 600,
       marginBottom: '20px',
       fontFamily: 'Inter, Segoe UI, system-ui, sans-serif',
@@ -102,7 +102,7 @@ export function ResumeComponent() {
       display: 'flex',
       gap: '8px',
       marginBottom: '16px',
-      borderBottom: '1px solid rgba(229, 185, 98, 0.1)',
+      borderBottom: '1px solid rgba(74, 222, 128, 0.1)',
       paddingBottom: '12px',
     },
     tab: {
@@ -118,12 +118,12 @@ export function ResumeComponent() {
       transition: 'color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease',
     },
     tabActive: {
-      color: '#e5b962',
-      borderBottomColor: '#e5b962',
+      color: '#4ade80',
+      borderBottomColor: '#4ade80',
     },
     codeBlock: {
       background: 'rgba(11, 18, 32, 0.6)',
-      border: '1px solid rgba(229, 185, 98, 0.1)',
+      border: '1px solid rgba(74, 222, 128, 0.1)',
       borderRadius: '8px',
       padding: '16px',
       overflow: 'auto',
@@ -132,7 +132,7 @@ export function ResumeComponent() {
     code: {
       fontFamily: 'Fira Code, Courier New, monospace',
       fontSize: '13px',
-      color: '#e5b962',
+      color: '#4ade80',
       lineHeight: 1.6,
       whiteSpace: 'pre-wrap',
       wordBreak: 'break-word',

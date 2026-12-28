@@ -8,7 +8,7 @@ export default function Clients() {
 
   return (
     <div style={{ padding: '2px 0' }}>
-      <KineticText text="Clients" as="h2" mode="decode" style={{ color: '#f6d38b' }} />
+      <KineticText text="Clients" as="h2" mode="decode" style={{ color: '#86efac' }} />
       <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 12, marginTop: 10 }}>
         {clients.map((client, index) => (
           <article
@@ -37,14 +37,14 @@ export default function Clients() {
               <small
                 className="tabular-nums"
                 style={{
-                  color: '#f3e2bc',
+                  color: '#bbf7d0',
                   fontWeight: 600,
                   whiteSpace: 'nowrap',
                   marginLeft: 'auto',
                   padding: '3px 9px',
                   borderRadius: '999px',
-                  background: 'rgba(229, 185, 98, 0.1)',
-                  border: '1px solid rgba(229, 185, 98, 0.24)'
+                  background: 'rgba(74, 222, 128, 0.1)',
+                  border: '1px solid rgba(74, 222, 128, 0.24)'
                 }}
               >
                 {client.years}
