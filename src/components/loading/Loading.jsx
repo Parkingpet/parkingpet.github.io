@@ -15,10 +15,10 @@ export default function Loading() {
     >
       <div style={styles.mooseStage}>
         <img
-          src="./digital-moose.svg"
-          alt="Digital moose head"
-          width={180}
-          height={180}
+          src="./moose-logo.png"
+          alt="ParkingPet moose emblem"
+          width={200}
+          height={148}
           className="moose-loader-spin"
           style={styles.mooseImg}
         />
@@ -34,7 +34,7 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    background: '#060712',
+    background: '#070709',
     zIndex: 9999
   },
   mooseStage: {
@@ -44,9 +44,10 @@ const styles = {
     perspective: '900px'
   },
   mooseImg: {
-    width: '180px',
-    height: '180px',
+    width: '200px',
+    height: 'auto',
     display: 'block',
-    transformStyle: 'preserve-3d'
+    transformStyle: 'preserve-3d',
+    filter: 'drop-shadow(0 0 22px rgba(229, 185, 98, 0.32))'
   }
 };

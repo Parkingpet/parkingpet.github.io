@@ -45,7 +45,7 @@ const styles = {
     padding: '2px 0'
   },
   title: {
-    color: '#00d9ff',
+    color: '#f6d38b',
     margin: '0 0 10px 0',
     fontSize: '18px',
     fontWeight: 600,

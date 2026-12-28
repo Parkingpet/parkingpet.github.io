@@ -19,12 +19,13 @@
 
 ## About & Core Stack
 
-Infrastructure architect and independent consultant with 25+ years of experience spanning hybrid cloud (AWS, GCP, Azure), infrastructure-as-code (Terraform, Ansible, Chef), container orchestration (Docker, Kubernetes), and enterprise IT operations. Highlights include 4,500+ zero-downtime live Linux upgrades, 24/7 global VFX and cloud operations, MSP automation (HaloPSA + Microsoft Graph API), healthcare NOC engineering, and community radio studio builds.
+Infrastructure architect and independent consultant with 25+ years of experience spanning hybrid cloud (AWS, GCP, Azure), infrastructure-as-code (Terraform, Ansible, Chef), container orchestration (Docker, Kubernetes), AI/ML workspaces (JupyterHub, Google Coral Edge TPU), and enterprise IT operations. Highlights include 4,500+ zero-downtime live Linux upgrades, 24/7 global VFX and cloud operations, MSP automation (HaloPSA + Microsoft Graph API), healthcare NOC engineering, edge-AI prototyping, and community radio studio builds.
 
 | Domain | Technologies & Capabilities |
 | :--- | :--- |
 | **Cloud & Virtualization** | AWS (EC2, S3, IAM, CloudFront, Route 53), GCP, Azure, VMware ESXi, Hyper-V, Proxmox |
 | **DevOps & Automation** | Terraform, Ansible, Chef, Docker, Kubernetes, OpenShift, GitHub Actions, GitLab CI, Jenkins |
+| **AI, ML & Edge Compute** | JupyterHub, Google Coral Edge TPU (Coral Tensor / TensorFlow Lite), CUDA, local LLM & voice pipelines |
 | **Systems & Scripting** | Linux (CentOS, Ubuntu, CoreOS), Windows Server, macOS · Bash, PowerShell, Python, Ruby, Node.js |
 | **Networking & Security** | LAN/WAN, Cisco, VLANs, VPN, Firewalls, SIP/VoIP, IAM, 2FA, Active Directory, Group Policy |
 | **Data & Observability** | PostgreSQL, MySQL, MSSQL, NoSQL · Splunk, Prometheus, Grafana, HaloPSA, SCCM, Citrix XenApp |
@@ -64,7 +65,7 @@ Infrastructure architect and independent consultant with 25+ years of experience
 | **[ParkingPet](https://github.com/Parkingpet)** | Portfolio, DevOps & AI Tooling | React 18 + Vite 8 + `motion/react` portfolio (`parkingpet.github.io`), **Termix** self-hosted SSH/desktop control plane, **heretic_onTAP**, **archifyHazForked** |
 | **[Teckguy](https://teckguy.com)** | Tech Support Portal (`teckguy.com`) | Online IT consulting and remote support portal with Stripe checkout, 24/7 support tiers, live client diagnostics, and VoIP/voice-intake workflows |
 | **[RevisionFX.tech](https://github.com/endorfinized)** | Cross-Platform Systems Tooling (`endorfinized`) | **Win-Debloat-Tools** (Windows 10+ hardening), **drivemap** (macOS wake drive mapper), **alpine-python** Docker image, **archify4moose** |
-| **[Pleynice](https://github.com/pleynice)** | AI & Systems R&D (`Pleynice`) | **gpu-unlock** (up to 2× GeForce 20/30/40 AI tensor throughput), **VoiceStudio** (local 646-language voice cloning/dubbing), **rea** (agent reverse engineering), **archify** |
+| **[Pleynice](https://github.com/pleynice)** | AI, Edge ML & Systems R&D (`Pleynice`) | **gpu-unlock** (up to 2× GeForce 20/30/40 AI tensor throughput), **VoiceStudio** (local 646-language voice cloning/dubbing), **JupyterHub** multi-user ML workspaces & **Google Coral Edge TPU (Coral Tensor)** edge-inference prototyping, **rea** (agent reverse engineering) |
 
 <details>
 <summary>Codex &amp; AI project tracks (10 recurring streams)</summary>

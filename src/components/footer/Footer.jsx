@@ -186,7 +186,7 @@ export default function Footer() {
                 ...(hovered ? styles.tileHovered : {})
               }}
             >
-              <span style={{ ...styles.key, color: hovered ? '#fca5a5' : '#7dd3fc' }}>
+              <span style={{ ...styles.key, color: hovered ? '#fca5a5' : '#f3e2bc' }}>
                 {item.label}
               </span>
               <span style={styles.value}>{item.value}</span>
@@ -202,7 +202,7 @@ const styles = {
   container: {
     marginTop: '18px',
     padding: '10px 12px 12px',
-    border: '1px solid rgba(56, 189, 248, 0.18)',
+    border: '1px solid rgba(229, 185, 98, 0.18)',
     background: 'rgba(6, 10, 20, 0.78)',
     borderRadius: '12px',
     fontFamily: 'var(--font-mono)',
@@ -254,7 +254,7 @@ const styles = {
     padding: '6px 10px',
     borderRadius: '7px',
     background: 'rgba(12, 20, 38, 0.85)',
-    border: '1px solid rgba(56, 189, 248, 0.2)',
+    border: '1px solid rgba(229, 185, 98, 0.2)',
     maxWidth: '280px',
     flexShrink: 0,
     transition: 'background-color 0.3s ease, border-color 0.3s ease'

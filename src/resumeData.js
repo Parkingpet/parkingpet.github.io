@@ -18,7 +18,7 @@ export const resumeData = {
   
   summary: [
     "Infrastructure architect specializing in enterprise-scale hybrid cloud environments (AWS, GCP, Azure). Expert in infrastructure-as-code (Terraform, Ansible, Chef), containerization (Docker, Kubernetes), and CI/CD pipeline design. Proficient in multi-cloud orchestration, zero-downtime deployments, and infrastructure consolidation strategies applicable to post-acquisition technical integration and platform rationalization.",
-    "Technical depth spans configuration management, container orchestration, infrastructure automation, and cross-platform systems integration. Experienced with infrastructure migrations, multi-environment deployments, technical due diligence, and cost optimization through resource consolidation. Strong foundation in scripting (Bash, PowerShell, Python), network architecture, security hardening, and translating infrastructure requirements into scalable, maintainable solutions—critical for M&A technical integration and operational excellence."
+    "Technical depth spans configuration management, container orchestration, infrastructure automation, ML workspace & edge-AI prototyping (JupyterHub, Google Coral Edge TPU / Coral Tensor), and cross-platform systems integration. Experienced with infrastructure migrations, multi-environment deployments, technical due diligence, and cost optimization through resource consolidation. Strong foundation in scripting (Bash, PowerShell, Python), network architecture, security hardening, and translating infrastructure requirements into scalable, maintainable solutions—critical for M&A technical integration and operational excellence."
   ],
 
   competencies: [
@@ -41,7 +41,8 @@ export const resumeData = {
     "Multi-Environment Infrastructure Management",
     "API Integration & Microservices Architecture",
     "Backup & Disaster Recovery Planning",
-    "Cost Optimization & Resource Consolidation"
+    "Cost Optimization & Resource Consolidation",
+    "ML Workspaces & Edge AI (JupyterHub, Google Coral Edge TPU)"
   ],
 
   skills: {
@@ -49,6 +50,7 @@ export const resumeData = {
     "Scripting and Programming": "Bash, PowerShell, Python, Ruby, Node.js",
     "Cloud": "AWS EC2 S3 IAM, GCP, Azure",
     "DevOps and Automation": "Ansible, Jenkins, Terraform, Chef, GitLab CI",
+    "AI, ML & Edge Compute": "JupyterHub, Google Coral Edge TPU (Coral Tensor / TensorFlow Lite), CUDA, local LLM & voice pipelines",
     "Networking": "LAN WAN, VPN, Firewalls, VLANs, Cisco, HP",
     "Security": "IAM, 2FA, network security protocols, access controls",
     "Databases": "MySQL, PostgreSQL, MSSQL, NoSQL",
@@ -91,10 +93,11 @@ export const resumeData = {
     },
     {
       company: "Pleynice",
-      title: "MaaS (Moose As A Service) — AI acceleration, local voice & reverse-engineering R&D",
+      title: "MaaS (Moose As A Service) — AI acceleration, edge ML, local voice & reverse-engineering R&D",
       link: "https://github.com/pleynice",
       achievements: [
         "gpu-unlock: Unlocks full FP16/BF16/TF32 tensor throughput (up to 2x AI speed) on NVIDIA GeForce 20/30/40 series GPUs",
+        "JupyterHub & Coral Edge TPU: Multi-user notebook workspace deployments and Google Coral Tensor / TensorFlow Lite edge-inference development",
         "VoiceStudio: Open-source, fully local ElevenLabs alternative supporting voice cloning, voice design, dubbing, transcription, and audiobooks in 646 languages",
         "rea: TypeScript agent framework for reverse engineering applications from runtime behavior down to native binaries",
         "archify & Win-Debloat-Tools: Interactive diagramming agent skills and minimal-OS Windows optimization scripts"

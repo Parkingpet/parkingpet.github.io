@@ -34,11 +34,12 @@ const NAV_ITEMS = [
 ];
 
 const BADGES = [
-  { src: 'https://img.shields.io/badge/Experience-25%2B_Years-38bdf8?style=flat-square', alt: 'Experience: 25+ Years', width: 136, height: 20 },
+  { src: 'https://img.shields.io/badge/Experience-25%2B_Years-e5b962?style=flat-square&labelColor=111015', alt: 'Experience: 25+ Years', width: 136, height: 20 },
   { src: 'https://img.shields.io/badge/AWS-Cloud-FF9900?logo=amazon-aws&logoColor=white&style=flat-square', alt: 'AWS Cloud', width: 88, height: 20 },
   { src: 'https://img.shields.io/badge/Docker-Container-2496ED?logo=docker&logoColor=white&style=flat-square', alt: 'Docker Container', width: 120, height: 20 },
   { src: 'https://img.shields.io/badge/Kubernetes-Orchestration-326CE5?logo=kubernetes&logoColor=white&style=flat-square', alt: 'Kubernetes Orchestration', width: 164, height: 20 },
-  { src: 'https://img.shields.io/badge/Python-Automation-3776AB?logo=python&logoColor=white&style=flat-square', alt: 'Python Automation', width: 132, height: 20 },
+  { src: 'https://img.shields.io/badge/JupyterHub-ML_Workspaces-F37626?logo=jupyter&logoColor=white&style=flat-square', alt: 'JupyterHub ML Workspaces', width: 168, height: 20 },
+  { src: 'https://img.shields.io/badge/Coral_TPU-Edge_AI-e5b962?logo=tensorflow&logoColor=111015&style=flat-square&labelColor=111015', alt: 'Google Coral Edge TPU', width: 132, height: 20 },
   { src: 'https://img.shields.io/badge/Linux-Systems-FCC624?logo=linux&logoColor=black&style=flat-square', alt: 'Linux Systems', width: 108, height: 20 }
 ];
 
@@ -107,6 +108,20 @@ export default function Header({ motionPaused = false, onToggleMotion }) {
             {motionPaused ? 'Resume Motion' : 'Pause Motion'}
           </button>
         )}
+      </div>
+
+      <div style={styles.logoWrap}>
+        <motion.img
+          src="./moose-logo.png"
+          alt="ParkingPet Moose Emblem"
+          width={126}
+          height={93}
+          style={styles.heroLogo}
+          initial={{ opacity: 0, scale: 0.92 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.45, ease: EASE_SMOOTH }}
+          whileHover={{ scale: 1.05 }}
+        />
       </div>
 
       <h1 style={styles.headerName} aria-label="Mustafa McLinn">
@@ -207,13 +222,13 @@ export default function Header({ motionPaused = false, onToggleMotion }) {
 
 const styles = {
   header: {
-    background: 'linear-gradient(180deg, rgba(16, 28, 52, 0.88), rgba(8, 13, 26, 0.92))',
-    border: '1px solid rgba(56, 189, 248, 0.28)',
+    background: 'linear-gradient(180deg, rgba(20, 18, 25, 0.92), rgba(9, 9, 12, 0.96))',
+    border: '1px solid rgba(229, 185, 98, 0.28)',
     borderRadius: '16px',
     padding: '16px 18px 16px',
     backdropFilter: 'blur(14px)',
     WebkitBackdropFilter: 'blur(14px)',
-    boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 22px 48px rgba(2, 6, 23, 0.5)'
+    boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 22px 48px rgba(0, 0, 0, 0.62)'
   },
   topUtilityRow: {
     display: 'flex',
@@ -221,24 +236,36 @@ const styles = {
     alignItems: 'center',
     flexWrap: 'wrap',
     gap: '8px',
-    marginBottom: '10px'
+    marginBottom: '6px'
   },
   heroEyebrow: {
     fontSize: '11px',
     fontFamily: 'var(--font-mono)',
-    letterSpacing: '0.09em',
-    color: '#94a3b8'
+    letterSpacing: '0.1em',
+    color: '#e5b962'
   },
   motionButton: {
     padding: '5px 11px',
     borderRadius: '999px',
-    border: '1px solid rgba(56, 189, 248, 0.35)',
-    background: 'rgba(15, 23, 42, 0.72)',
-    color: '#bae6fd',
+    border: '1px solid rgba(229, 185, 98, 0.35)',
+    background: 'rgba(20, 18, 25, 0.8)',
+    color: '#f3e2bc',
     fontSize: '11.5px',
     fontWeight: 600,
     cursor: 'pointer',
     transition: 'border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease'
+  },
+  logoWrap: {
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    margin: '2px 0 6px'
+  },
+  heroLogo: {
+    width: '126px',
+    height: 'auto',
+    display: 'block',
+    filter: 'drop-shadow(0 0 16px rgba(229, 185, 98, 0.28))'
   },
   headerName: {
     margin: '4px 0 12px 0',
@@ -256,8 +283,8 @@ const styles = {
     flexWrap: 'wrap',
     gap: '5px',
     borderRadius: '10px',
-    background: 'rgba(6, 10, 22, 0.65)',
-    border: '1px solid rgba(56, 189, 248, 0.16)',
+    background: 'rgba(9, 9, 12, 0.78)',
+    border: '1px solid rgba(229, 185, 98, 0.18)',
     justifyContent: 'center',
     perspective: '700px'
   },
@@ -265,14 +292,14 @@ const styles = {
     position: 'absolute',
     inset: 0,
     borderRadius: '6px',
-    background: 'linear-gradient(135deg, rgba(0, 217, 255, 0.22), rgba(139, 92, 246, 0.22))',
-    boxShadow: 'inset 0 0 0 1px rgba(0, 217, 255, 0.45)'
+    background: 'linear-gradient(135deg, rgba(229, 185, 98, 0.24), rgba(220, 38, 38, 0.2))',
+    boxShadow: 'inset 0 0 0 1px rgba(246, 211, 139, 0.5)'
   },
   subtitle: {
     margin: '12px 0 0 0',
     fontSize: '17px',
     fontWeight: 600,
-    color: '#34d399',
+    color: '#e5b962',
     textAlign: 'center',
     letterSpacing: '-0.01em',
     textWrap: 'balance'
@@ -292,7 +319,7 @@ const styles = {
   },
   meta: {
     fontSize: '12.5px',
-    color: '#94a3b8',
+    color: '#a1a1aa',
     textAlign: 'center',
     margin: '8px 0 0 0',
     lineHeight: 1.5
@@ -302,7 +329,7 @@ const styles = {
     margin: '2px 8px'
   },
   metaLink: {
-    color: '#7dd3fc',
+    color: '#f3e2bc',
     textDecoration: 'none',
     cursor: 'pointer',
     transition: 'color 0.2s ease'
@@ -316,6 +343,6 @@ const styles = {
     whiteSpace: 'pre',
     textAlign: 'left',
     display: 'inline-block',
-    color: '#7ee7ff'
+    color: '#f6d38b'
   }
 };

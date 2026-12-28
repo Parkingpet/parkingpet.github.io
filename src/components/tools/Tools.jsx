@@ -1437,7 +1437,7 @@ const styles = {
   },
   sectionTitle: {
     margin: '0 0 12px 0',
-    color: '#38bdf8',
+    color: '#e5b962',
     fontSize: '28px',
     fontWeight: 700,
     letterSpacing: '-0.01em',
@@ -1465,8 +1465,8 @@ const styles = {
   },
   activeTab: {
     background: 'linear-gradient(135deg, rgba(56,189,248,0.15) 0%, rgba(16,185,129,0.1) 100%)',
-    borderColor: '#38bdf8',
-    color: '#38bdf8',
+    borderColor: '#e5b962',
+    color: '#e5b962',
     boxShadow: '0 0 15px rgba(56,189,248,0.2)'
   },
   toolBody: {
@@ -1484,7 +1484,7 @@ const styles = {
   },
   toolTitle: {
     margin: 0,
-    color: '#38bdf8',
+    color: '#e5b962',
     fontSize: '18px',
     fontWeight: 700,
     letterSpacing: '-0.01em'
@@ -1494,7 +1494,7 @@ const styles = {
     background: 'rgba(56,189,248,0.1)',
     border: '1px solid rgba(56,189,248,0.3)',
     borderRadius: '6px',
-    color: '#38bdf8',
+    color: '#e5b962',
     cursor: 'pointer',
     fontSize: '12px',
     fontWeight: 600,
@@ -1524,7 +1524,7 @@ const styles = {
     background: 'linear-gradient(135deg, rgba(56,189,248,0.1) 0%, rgba(16,185,129,0.05) 100%)',
     border: '1px solid rgba(56,189,248,0.3)',
     borderRadius: '6px',
-    color: '#38bdf8',
+    color: '#e5b962',
     cursor: 'pointer',
     fontSize: '13px',
     fontWeight: 600,
@@ -1546,7 +1546,7 @@ const styles = {
   },
   contactTitle: {
     margin: 0,
-    color: '#38bdf8',
+    color: '#e5b962',
     fontSize: '16px',
     fontWeight: 700,
     letterSpacing: '-0.01em'
@@ -1566,7 +1566,7 @@ const styles = {
     background: 'linear-gradient(135deg, rgba(56,189,248,0.1) 0%, rgba(16,185,129,0.05) 100%)',
     border: '1px solid rgba(56,189,248,0.3)',
     borderRadius: '6px',
-    color: '#38bdf8',
+    color: '#e5b962',
     cursor: 'pointer',
     fontSize: '13px',
     fontWeight: 600,
@@ -1601,7 +1601,7 @@ const styles = {
   },
   linksTitle: {
     margin: '0',
-    color: '#38bdf8',
+    color: '#e5b962',
     fontSize: '16px',
     fontWeight: 700,
     letterSpacing: '-0.01em'
@@ -1634,7 +1634,7 @@ const styles = {
     gap: '2px'
   },
   linkName: {
-    color: '#38bdf8',
+    color: '#e5b962',
     fontSize: '14px',
     fontWeight: 700,
     letterSpacing: '-0.01em'
@@ -1666,7 +1666,7 @@ const styles = {
     minWidth: '24px'
   },
   cliName: {
-    color: '#38bdf8',
+    color: '#e5b962',
     fontSize: '14px',
     fontWeight: 700,
     letterSpacing: '-0.01em'
@@ -1689,7 +1689,7 @@ const styles = {
     background: 'linear-gradient(135deg, rgba(56,189,248,0.1) 0%, rgba(16,185,129,0.05) 100%)',
     border: '1px solid rgba(56,189,248,0.3)',
     borderRadius: '6px',
-    color: '#38bdf8',
+    color: '#e5b962',
     cursor: 'pointer',
     fontSize: '12px',
     fontWeight: 600,

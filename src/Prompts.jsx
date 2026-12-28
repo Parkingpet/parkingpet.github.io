@@ -245,12 +245,12 @@ const styles = {
   },
   header: {
     background: 'linear-gradient(180deg, rgba(16, 28, 52, 0.88), rgba(8, 13, 26, 0.92))',
-    border: '1px solid rgba(56, 189, 248, 0.28)',
+    border: '1px solid rgba(229, 185, 98, 0.28)',
     borderRadius: '16px',
     padding: '20px 22px',
     backdropFilter: 'blur(12px)',
     WebkitBackdropFilter: 'blur(12px)',
-    boxShadow: '0 20px 44px rgba(2, 6, 23, 0.48)',
+    boxShadow: '0 20px 44px rgba(0, 0, 0, 0.48)',
     marginBottom: '18px'
   },
   headerTop: {
@@ -265,7 +265,7 @@ const styles = {
     margin: '0 0 6px',
     fontSize: '32px',
     letterSpacing: '-0.02em',
-    color: '#7ee7ff',
+    color: '#f6d38b',
     textWrap: 'balance'
   },
   subtitle: {
@@ -276,22 +276,22 @@ const styles = {
   backLink: {
     display: 'inline-flex',
     alignItems: 'center',
-    color: '#7ee7ff',
+    color: '#f6d38b',
     textDecoration: 'none',
     fontSize: '13px',
     padding: '7px 12px',
-    border: '1px solid rgba(56, 189, 248, 0.45)',
+    border: '1px solid rgba(229, 185, 98, 0.45)',
     borderRadius: '8px',
-    background: 'rgba(56, 189, 248, 0.1)',
+    background: 'rgba(229, 185, 98, 0.1)',
     fontWeight: 600,
     transition: 'background-color 0.2s ease, border-color 0.2s ease'
   },
   motionButton: {
     padding: '6px 12px',
     borderRadius: '999px',
-    border: '1px solid rgba(56, 189, 248, 0.35)',
-    background: 'rgba(15, 23, 42, 0.72)',
-    color: '#bae6fd',
+    border: '1px solid rgba(229, 185, 98, 0.35)',
+    background: 'rgba(18, 17, 23, 0.72)',
+    color: '#f3e2bc',
     fontSize: '12px',
     fontWeight: 600,
     cursor: 'pointer'
@@ -302,18 +302,18 @@ const styles = {
     gap: '18px'
   },
   section: {
-    background: 'linear-gradient(180deg, rgba(15, 23, 42, 0.82), rgba(7, 11, 22, 0.92))',
-    border: '1px solid rgba(56, 189, 248, 0.2)',
+    background: 'linear-gradient(180deg, rgba(18, 17, 23, 0.82), rgba(7, 11, 22, 0.92))',
+    border: '1px solid rgba(229, 185, 98, 0.2)',
     borderRadius: '14px',
     padding: '18px 20px',
     backdropFilter: 'blur(12px)',
     WebkitBackdropFilter: 'blur(12px)',
-    boxShadow: '0 16px 34px rgba(2, 6, 23, 0.4)'
+    boxShadow: '0 16px 34px rgba(0, 0, 0, 0.4)'
   },
   h2: {
     margin: '0 0 12px',
     fontSize: '17px',
-    color: '#00d9ff',
+    color: '#f6d38b',
     letterSpacing: '-0.01em'
   },
   form: {
@@ -330,16 +330,16 @@ const styles = {
     color: '#cbd5e1'
   },
   input: {
-    background: 'rgba(15, 23, 42, 0.85)',
-    border: '1px solid rgba(56, 189, 248, 0.25)',
+    background: 'rgba(18, 17, 23, 0.85)',
+    border: '1px solid rgba(229, 185, 98, 0.25)',
     borderRadius: '8px',
     color: '#e2e8f0',
     padding: '11px 12px',
     fontSize: '13px'
   },
   textarea: {
-    background: 'rgba(15, 23, 42, 0.85)',
-    border: '1px solid rgba(56, 189, 248, 0.25)',
+    background: 'rgba(18, 17, 23, 0.85)',
+    border: '1px solid rgba(229, 185, 98, 0.25)',
     borderRadius: '8px',
     color: '#e2e8f0',
     padding: '11px 12px',
@@ -350,7 +350,7 @@ const styles = {
   submitBtn: {
     alignSelf: 'flex-start',
     padding: '10px 18px',
-    background: 'linear-gradient(135deg, #00d9ff, #38bdf8)',
+    background: 'linear-gradient(135deg, #f6d38b, #e5b962)',
     border: 'none',
     borderRadius: '8px',
     color: '#03101a',
@@ -374,7 +374,7 @@ const styles = {
   promptTitle: {
     margin: '0 0 6px',
     fontSize: '15.5px',
-    color: '#7ee7ff',
+    color: '#f6d38b',
     fontWeight: 600
   },
   promptDesc: {
@@ -415,7 +415,7 @@ const styles = {
     textAlign: 'center'
   },
   footerLink: {
-    color: '#7dd3fc',
+    color: '#f3e2bc',
     textDecoration: 'none'
   }
 };

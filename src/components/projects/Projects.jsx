@@ -49,7 +49,7 @@ const styles = {
     padding: '2px 0'
   },
   title: {
-    color: '#00d9ff',
+    color: '#f6d38b',
     margin: '0 0 12px 0',
     fontSize: '18px',
     fontWeight: 600,
@@ -74,7 +74,7 @@ const styles = {
   company: {
     fontSize: '16px',
     fontWeight: 600,
-    color: '#38bdf8',
+    color: '#e5b962',
     margin: 0
   },
   projectTitle: {
