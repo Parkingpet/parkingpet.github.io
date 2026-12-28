@@ -42,19 +42,23 @@ export const resumeData = {
     "API Integration & Microservices Architecture",
     "Backup & Disaster Recovery Planning",
     "Cost Optimization & Resource Consolidation",
-    "ML Workspaces & Edge TPU Inference (JupyterHub, Quantized TFLite / Coral)"
+    "ML Workspaces & Edge TPU Inference (JupyterHub, Quantized TFLite / Coral)",
+    "Research & Development (Multiplatform Systems, Laser Tech & Gravitational Science)"
   ],
 
   skills: {
-    "Operating Systems": "Windows 10/11, Windows Server, macOS, Linux (CentOS, Ubuntu, CoreOS), SGI IRIX",
-    "Scripting and Programming": "Bash, PowerShell, Python, Ruby, Node.js",
-    "Cloud": "AWS EC2 S3 IAM, GCP, Azure",
-    "DevOps and Automation": "Ansible, Jenkins, Terraform, Chef, GitLab CI",
-    "ML, Edge TPU & Local Models": "JupyterHub, Google Coral Edge TPU (quantized INT8 TensorFlow Lite / Coral Tensor vision & classification models), NVIDIA CUDA (FP16/BF16/TF32 transformer inference), local LLMs & neural speech/TTS models",
-    "Networking": "LAN WAN, VPN, Firewalls, VLANs, Cisco, HP",
-    "Security": "IAM, 2FA, network security protocols, access controls",
-    "Databases": "MySQL, PostgreSQL, MSSQL, NoSQL",
-    "Tools": "Jira, GitHub, Artifactory, Splunk, SCCM, XenApp"
+    "Cloud & Virtualization": "AWS (EC2, S3, IAM, CloudFront, Route 53), Google Cloud Platform (GCP), Microsoft Azure, VMware ESXi, Hyper-V, Proxmox, Hybrid Cloud Migrations, Blue-Green Deployments",
+    "DevOps, Containers & IaC": "Terraform, Ansible, Chef (Cookbooks, Knife), Docker, Kubernetes, OpenShift, GitHub Actions, GitLab CI/CD, Jenkins, Gerrit, Zero-Downtime Rolling Upgrades",
+    "Operating Systems": "Linux (CentOS, Red Hat, Ubuntu, CoreOS, Alpine), Windows Server (2000–2022), Windows 10/11, macOS, SGI IRIX",
+    "Scripting & Programming": "Python, PowerShell, Bash / Zsh, Ruby, Node.js, TypeScript / React, SQL, Batch, REST & Microsoft Graph APIs",
+    "ML, Edge TPU & Local Models": "JupyterHub (multi-user Python notebook workspaces), Google Coral Edge TPU (quantized INT8 TensorFlow Lite / Coral Tensor vision & classification models), NVIDIA CUDA (FP16/BF16/TF32 transformer & matrix compute), local LLMs, neural TTS / voice-cloning & ASR speech models",
+    "Research & Development": "Independent multiplatform systems R&D, laser technology & gravitational science research, GPU tensor acceleration, local model weight steering, runtime reverse-engineering workflows, edge-hardware prototyping",
+    "Enterprise Messaging, MSP & Identity": "Active Directory, Group Policy (GPO), Microsoft 365, Entra ID, Microsoft Exchange (5.5 through Online), Microsoft Graph API, HaloPSA, RMM Automation, SCCM, Citrix XenApp, Dentrix",
+    "Networking & Telecom": "LAN/WAN Architecture, Cisco Switches/Routers/Wireless, HP Networking, VLAN Segmentation, VPN, Firewalls, DNS/DHCP, SNMP, NetFlow, Packet Capture, SIP/VoIP (Arc SoftSwitch), IDF/MDF & Cat6a Structured Cabling",
+    "Security & Reliability": "IAM, MFA/2FA, Certificate Services (PKI), Endpoint Hardening, Network Access Controls, Vulnerability Remediation, Hybrid Failover & Disaster Recovery",
+    "Databases & Observability": "PostgreSQL, MySQL, Microsoft SQL Server (MSSQL), NoSQL, Splunk (Forwarders, Indexers, Search Heads), Prometheus, Grafana, ZooKeeper, Kafka",
+    "VFX, Broadcast & Studio Pipelines": "Pixar RenderMan (SGI IRIX), Autodesk Maya, Adobe After Effects, NewTek Video Toaster, SGI Workstations, Networked Render Farms, NAS & Radio/Audio Streaming Studios",
+    "Platforms & Developer Tooling": "Git, GitHub, Bitbucket, Jira, Artifactory, MCP (Model Context Protocol) Servers, Playwright, Vite, cPanel, WordPress"
   },
 
   projects: [

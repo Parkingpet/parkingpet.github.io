@@ -13,22 +13,36 @@
   <a href="mailto:mustafa.mclinn@outlook.com">Email</a>
 </p>
 
-> **Contents:** [About & Core Stack](#about--core-stack) · [Professional Experience](#professional-experience) · [Selected Projects](#selected-projects) · [Clients & Education](#clients--education) · [Interactive Portfolio & Toolkit](#interactive-portfolio--toolkit) · [MCP Servers & Agent Skills](#mcp-servers--agent-skills)
+> **Contents:** [About & Core Stack](#about--core-stack) · [Research & Development](#research--development) · [Professional Experience](#professional-experience) · [Selected Projects](#selected-projects) · [Clients & Education](#clients--education) · [Interactive Portfolio & Toolkit](#interactive-portfolio--toolkit) · [MCP Servers & Agent Skills](#mcp-servers--agent-skills)
 
 ---
 
 ## About & Core Stack
 
-Infrastructure architect and independent consultant with 25+ years of experience — starting in San Francisco film VFX (supporting studios including **Giant Killer Robots** on *The Matrix* films and numerous other feature productions with Maya, After Effects, Video Toaster, and Pixar's RenderMan on SGI IRIX), transitioning into enterprise messaging (**Microsoft Exchange 5.5**), and evolving into modern **DevOps & Infrastructure Delivery** across hybrid cloud (AWS, GCP, Azure), infrastructure-as-code (Terraform, Ansible, Chef), container orchestration (Docker, Kubernetes), and machine-learning compute (JupyterHub, Google Coral Edge TPU running quantized INT8 TensorFlow Lite models, NVIDIA CUDA). Highlights include 4,500+ zero-downtime live Linux upgrades, 24/7 global VFX and cloud operations, MSP automation (HaloPSA + Microsoft Graph API), healthcare NOC engineering, on-device Edge TPU inference prototyping, community radio studio builds, and independent technology research on multiplatform systems involving laser technology and gravitational science.
+Systems engineer, infrastructure architect, and independent consultant with **25+ years of hands-on experience**. My career started in San Francisco film visual effects — supporting studios including **Giant Killer Robots** (*The Matrix* films) and other feature productions with Maya, After Effects, NewTek Video Toaster, and Pixar's RenderMan on SGI IRIX — then moved into enterprise messaging (**Microsoft Exchange 5.5**) and evolved into large-scale **DevOps, hybrid cloud, and infrastructure delivery**.
+
+Key highlights include **4,500+ zero-downtime live Linux upgrades**, 24/7 global VFX and cloud operations, MSP automation (HaloPSA + Microsoft Graph API), healthcare NOC engineering, multi-user **JupyterHub** workspaces, quantized INT8 **Google Coral Edge TPU** inference, community radio studio builds, and independent **Research & Development**.
 
 | Domain | Technologies & Capabilities |
 | :--- | :--- |
-| **Cloud & Virtualization** | AWS (EC2, S3, IAM, CloudFront, Route 53), GCP, Azure, VMware ESXi, Hyper-V, Proxmox |
-| **DevOps & Automation** | Terraform, Ansible, Chef, Docker, Kubernetes, OpenShift, GitHub Actions, GitLab CI, Jenkins |
-| **ML, Edge TPU & Local Models** | JupyterHub, Google Coral Edge TPU (quantized INT8 TensorFlow Lite / Coral Tensor vision & classification models), NVIDIA CUDA (FP16/BF16/TF32 transformer inference), local LLMs & neural speech/TTS models |
-| **Systems & Scripting** | Linux (CentOS, Ubuntu, CoreOS), Windows Server, macOS, SGI IRIX · Bash, PowerShell, Python, Ruby, Node.js |
-| **Networking & Security** | LAN/WAN, Cisco, VLANs, VPN, Firewalls, SIP/VoIP, IAM, 2FA, Active Directory, Group Policy |
-| **Data & Observability** | PostgreSQL, MySQL, MSSQL, NoSQL · Splunk, Prometheus, Grafana, HaloPSA, SCCM, Citrix XenApp |
+| **Cloud & Virtualization** | AWS (EC2, S3, IAM, CloudFront, Route 53), GCP, Azure, VMware ESXi, Hyper-V, Proxmox, Blue-Green Deployments |
+| **DevOps, Containers & IaC** | Terraform, Ansible, Chef (Cookbooks, Knife), Docker, Kubernetes, OpenShift, GitHub Actions, GitLab CI/CD, Jenkins, Gerrit |
+| **ML, Edge TPU & Local Models** | JupyterHub, Google Coral Edge TPU (quantized INT8 TensorFlow Lite / Coral Tensor vision & classification models), NVIDIA CUDA (FP16/BF16/TF32 transformer compute), local LLMs, neural TTS/voice-cloning & ASR models |
+| **Research & Development** | Multiplatform systems R&D, laser technology & gravitational science research, GPU tensor acceleration, local model weight steering, edge-hardware prototyping |
+| **Systems & Scripting** | Linux (CentOS, Red Hat, Ubuntu, CoreOS, Alpine), Windows Server (2000–2022), macOS, SGI IRIX · Python, PowerShell, Bash/Zsh, Ruby, Node.js, TypeScript/React, SQL |
+| **Enterprise, MSP & Messaging** | Active Directory, GPO, Microsoft 365, Entra ID, Microsoft Exchange (5.5–Online), Microsoft Graph API, HaloPSA, RMM, SCCM, Citrix XenApp |
+| **Networking & Security** | LAN/WAN, Cisco, HP, VLANs, VPN, Firewalls, DNS/DHCP, SNMP, NetFlow, SIP/VoIP (Arc SoftSwitch), IDF/MDF & Cat6a · IAM, MFA/2FA, PKI, Hardening |
+| **Data, Observability & VFX** | PostgreSQL, MySQL, MSSQL, NoSQL · Splunk, Prometheus, Grafana, ZooKeeper, Kafka · Pixar RenderMan (IRIX), Maya, After Effects, Video Toaster, Render Farms |
+
+---
+
+## Research & Development
+
+Outside of production infrastructure delivery, I run ongoing independent R&D across hardware, applied physics, and local machine-learning systems:
+
+- **Multiplatform Systems, Laser Technology & Gravitational Science:** Exploratory cross-platform technology research investigating multiplatform hardware/software instrumentation, laser technology, and gravitational science concepts.
+- **Edge Hardware & Quantized Models:** Prototyping on-device computer-vision and classification pipelines using quantized INT8 TensorFlow Lite models on **Google Coral Edge TPU**, backed by multi-user **JupyterHub** Python notebook environments.
+- **GPU Tensor Acceleration & Local Models:** Unlocking FP16/BF16/TF32 tensor throughput on consumer NVIDIA GPUs (`gpu-unlock`), training-free LLM weight steering (`heretic_onTAP`), fully local 646-language neural TTS/voice-cloning & ASR (`VoiceStudio`), and runtime reverse-engineering workflows (`rea`).
 
 ---
 
