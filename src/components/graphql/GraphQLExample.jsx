@@ -115,7 +115,7 @@ export function ResumeComponent() {
       fontWeight: 500,
       fontFamily: 'Fira Code, Courier New, monospace',
       borderBottom: '2px solid transparent',
-      transition: 'all 0.3s ease',
+      transition: 'color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease',
     },
     tabActive: {
       color: '#e5b962',

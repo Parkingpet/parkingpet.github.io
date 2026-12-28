@@ -57,6 +57,19 @@ select {
   touch-action: manipulation;
 }
 
+select,
+select option {
+  background-color: #111015;
+  color: var(--color-text);
+}
+
+@supports (padding: max(0px)) {
+  body {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,

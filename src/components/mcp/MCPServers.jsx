@@ -249,7 +249,7 @@ const styles = {
     border: '1px solid rgba(229, 185, 98, 0.06)',
     borderRadius: '8px',
     padding: '14px',
-    transition: 'all 0.25s ease',
+    transition: 'color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease',
     cursor: 'default',
     position: 'relative',
     overflow: 'hidden'

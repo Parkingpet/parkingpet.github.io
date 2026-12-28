@@ -133,7 +133,7 @@ Infrastructure architect and independent consultant with 25+ years of experience
 | **JSON / YAML** | Format · Minify · YAML→JSON | **CLI Reference** | Docker · Kubectl · Git · Terraform · AWS |
 | **JWT / SHA-256** | Decode · Hash | **Infrastructure** | Ports · CIDR · DNS · SSL Reference |
 | **Regex / Sed / Awk** | Test · Match · Find/Replace · Extract · Transform | **MS Admin** | AD · PowerShell · Exchange · SharePoint |
-| **Timestamp / UUID** | ToDate · ToUnix · Now · Generate | **Downloads** | [PDF](https://parkingpet.github.io/Mustafa_McLinn_Resume_2025.pdf) · [TXT](https://parkingpet.github.io/resume.txt) · [Cheat Sheet](https://parkingpet.github.io/devops_cheatsheet.txt) · [Visitor Diagnostics](https://parkingpet.github.io/public/visitor.html) |
+| **Timestamp / UUID** | ToDate · ToUnix · Now · Generate | **Downloads** | [PDF](https://parkingpet.github.io/Mustafa_McLinn_Resume_2025.pdf) · [TXT](https://parkingpet.github.io/resume.txt) · [Cheat Sheet](https://parkingpet.github.io/devops_cheatsheet.txt) · [Visitor Diagnostics](https://parkingpet.github.io/visitor.html) |
 
 <details>
 <summary>Cloud consoles &amp; developer tool quick links</summary>

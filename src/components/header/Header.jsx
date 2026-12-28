@@ -116,6 +116,7 @@ export default function Header({ motionPaused = false, onToggleMotion }) {
           alt="ParkingPet Moose Emblem"
           width={126}
           height={93}
+          fetchPriority="high"
           style={styles.heroLogo}
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}

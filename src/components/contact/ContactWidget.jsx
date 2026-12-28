@@ -143,7 +143,7 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    transition: 'all 0.3s ease',
+    transition: 'color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease',
     boxShadow: '0 4px 12px rgba(59, 130, 246, 0.4)',
     padding: 0
   },
@@ -173,7 +173,7 @@ const styles = {
     justifyContent: 'center',
     color: '#1e293b',
     fontWeight: 600,
-    transition: 'all 0.2s ease',
+    transition: 'color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease',
     padding: 0
   },
   optionsContainer: {
@@ -187,7 +187,7 @@ const styles = {
     border: '1px solid rgba(148, 163, 184, 0.25)',
     borderRadius: '10px',
     padding: '12px',
-    transition: 'all 0.3s ease'
+    transition: 'color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease'
   },
   optionHeader: {
     display: 'flex',
@@ -227,7 +227,7 @@ const styles = {
     cursor: 'pointer',
     textDecoration: 'none',
     textAlign: 'center',
-    transition: 'all 0.2s ease',
+    transition: 'color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease',
     letterSpacing: '-0.01em'
   },
   footer: {

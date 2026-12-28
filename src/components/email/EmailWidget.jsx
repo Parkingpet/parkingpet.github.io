@@ -87,7 +87,7 @@ const styles = {
     fontWeight: 600,
     color: '#ffffff',
     cursor: 'pointer',
-    transition: 'all 0.3s ease',
+    transition: 'color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease',
     transform: 'translateY(0)',
     boxShadow: '0 4px 15px rgba(56,189,248,0.3)',
     textShadow: '0 1px 2px rgba(0,0,0,0.2)'

@@ -1461,7 +1461,7 @@ const styles = {
     cursor: 'pointer',
     fontSize: '12px',
     fontWeight: 600,
-    transition: 'all 0.3s ease'
+    transition: 'color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease'
   },
   activeTab: {
     background: 'linear-gradient(135deg, rgba(56,189,248,0.15) 0%, rgba(16,185,129,0.1) 100%)',
@@ -1498,7 +1498,7 @@ const styles = {
     cursor: 'pointer',
     fontSize: '12px',
     fontWeight: 600,
-    transition: 'all 0.3s ease'
+    transition: 'color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease'
   },
   textarea: {
     width: '100%',
@@ -1512,7 +1512,7 @@ const styles = {
     fontSize: '13px',
     resize: 'vertical',
     fontWeight: 400,
-    transition: 'all 0.3s ease'
+    transition: 'color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease'
   },
   actions: {
     display: 'flex',
@@ -1528,7 +1528,7 @@ const styles = {
     cursor: 'pointer',
     fontSize: '13px',
     fontWeight: 600,
-    transition: 'all 0.3s ease'
+    transition: 'color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease'
   },
   contactContainer: {
     display: 'flex',
@@ -1571,7 +1571,7 @@ const styles = {
     fontSize: '13px',
     fontWeight: 600,
     alignSelf: 'flex-start',
-    transition: 'all 0.3s ease'
+    transition: 'color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease'
   },
   contactNote: {
     color: '#94a3b8',
@@ -1620,7 +1620,7 @@ const styles = {
     borderRadius: '8px',
     textDecoration: 'none',
     color: 'inherit',
-    transition: 'all 0.3s ease',
+    transition: 'color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease',
     cursor: 'pointer'
   },
   linkIcon: {
@@ -1653,7 +1653,7 @@ const styles = {
     background: 'linear-gradient(135deg, rgba(56,189,248,0.05) 0%, rgba(16,185,129,0.02) 100%)',
     border: '1px solid rgba(56,189,248,0.2)',
     borderRadius: '8px',
-    transition: 'all 0.3s ease'
+    transition: 'color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease'
   },
   cliHeader: {
     display: 'flex',
@@ -1694,6 +1694,6 @@ const styles = {
     fontSize: '12px',
     fontWeight: 600,
     alignSelf: 'flex-start',
-    transition: 'all 0.3s ease'
+    transition: 'color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease'
   }
 };

@@ -11,6 +11,7 @@ import Education from './components/education/Education';
 import Clients from './components/clients/Clients';
 import MCPServers from './components/mcp/MCPServers';
 import Footer from './components/footer/Footer';
+import { initVisitorAnalytics } from './utils/analytics';
 import {
   EASE_SMOOTH,
   MotionBackdrop,
@@ -28,6 +29,10 @@ export default function App() {
       return false;
     }
   });
+
+  useEffect(() => {
+    return initVisitorAnalytics();
+  }, []);
 
   useEffect(() => {
     const interval = setInterval(() => {
