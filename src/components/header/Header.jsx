@@ -5,14 +5,50 @@ import { EASE_SMOOTH, KineticText, SPRING_SNAPPY, SPRING_SPIN } from '../motion/
 
 const ASCII_GLYPHS = '░▒▓█01#<>+=-*';
 
-function scrambleAscii(lines, revealCol, frame) {
+const ASCII_LETTER_SLICES = [
+  { id: 'm1', char: 'M', start: 0, len: 11 },
+  { id: 'u1', char: 'U', start: 11, len: 9 },
+  { id: 's1', char: 'S', start: 20, len: 8 },
+  { id: 't1', char: 'T', start: 28, len: 9 },
+  { id: 'a1', char: 'A', start: 37, len: 8 },
+  { id: 'f1', char: 'F', start: 45, len: 8 },
+  { id: 'a2', char: 'A', start: 53, len: 8 },
+  { id: 'sp', char: ' ', start: 61, len: 5, isSpace: true },
+  { id: 'm2', char: 'M', start: 66, len: 11 },
+  { id: 'c1', char: 'C', start: 77, len: 8 },
+  { id: 'l1', char: 'L', start: 85, len: 8 },
+  { id: 'i1', char: 'I', start: 93, len: 3 },
+  { id: 'n1', char: 'N', start: 96, len: 10 },
+  { id: 'n2', char: 'N', start: 106, len: 10 }
+];
+
+const LETTER_ENTRANCES = [
+  { opacity: 0, y: -28, rotateX: 55, scale: 0.92 },
+  { opacity: 0, rotateY: -90, scale: 0.88 },
+  { opacity: 0, y: 28, rotateX: -55, scale: 0.92 },
+  { opacity: 0, scale: 1.32, y: -6 },
+  { opacity: 0, rotateY: 90, scale: 0.88 },
+  { opacity: 0, x: -18, y: -16, rotateZ: -6 },
+  { opacity: 0, scale: 0.72, rotateZ: 8, y: 14 }
+];
+
+function scrambleLetter(lines, progress, frame, letterIdx) {
+  if (progress >= 1) return lines.join('\n');
+  const maxCols = Math.max(...lines.map((l) => l.length));
+  const revealByRow = letterIdx % 2 === 0;
+  const revealThreshold = revealByRow
+    ? Math.floor(progress * (lines.length + 1))
+    : Math.floor(progress * (maxCols + 1));
+
   return lines
     .map((line, rowIdx) =>
       line
         .split('')
         .map((ch, colIdx) => {
-          if (ch === ' ' || colIdx < revealCol) return ch;
-          return ASCII_GLYPHS[(colIdx + rowIdx * 7 + frame * 3) % ASCII_GLYPHS.length];
+          if (ch === ' ') return ch;
+          const revealed = revealByRow ? rowIdx < revealThreshold : colIdx < revealThreshold;
+          if (revealed) return ch;
+          return ASCII_GLYPHS[(colIdx + rowIdx * 7 + letterIdx * 5 + Math.floor(frame / 2) * 3) % ASCII_GLYPHS.length];
         })
         .join('')
     )
@@ -47,38 +83,61 @@ export default function Header({ motionPaused = false, onToggleMotion }) {
   const [activeNav, setActiveNav] = useState('home');
   const asciiText = useMemo(() => resumeData.personal.name.replace(/^\n+|\n+$/g, ''), []);
   const asciiLines = useMemo(() => asciiText.split('\n'), [asciiText]);
-  const maxCols = useMemo(() => Math.max(...asciiLines.map((l) => l.length)), [asciiLines]);
-  const [renderedAscii, setRenderedAscii] = useState(() => {
+  const letterGlyphs = useMemo(
+    () =>
+      ASCII_LETTER_SLICES.map((slice, idx) => {
+        const lines = asciiLines.map((line) => line.slice(slice.start, slice.start + slice.len));
+        return {
+          ...slice,
+          idx,
+          lines,
+          raw: lines.join('\n'),
+          entrance: LETTER_ENTRANCES[idx % LETTER_ENTRANCES.length],
+          glitchDuration: `${(6.2 + ((idx * 0.7) % 2.8)).toFixed(2)}s`,
+          glitchDelay: `${(2.2 + idx * 0.6).toFixed(2)}s`
+        };
+      }),
+    [asciiLines]
+  );
+
+  const [renderedLetters, setRenderedLetters] = useState(() => {
     const prefersReduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (motionPaused || prefersReduced) return asciiText;
-    return scrambleAscii(asciiLines, 0, 1);
+    if (motionPaused || prefersReduced) return letterGlyphs.map((g) => g.raw);
+    return letterGlyphs.map((g) => (g.isSpace ? g.raw : scrambleLetter(g.lines, 0, 1, g.idx)));
   });
 
   useEffect(() => {
     const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (motionPaused || prefersReduced) {
-      setRenderedAscii(asciiText);
+      setRenderedLetters(letterGlyphs.map((g) => g.raw));
       return;
     }
 
     let frame = 0;
     let rafId = 0;
-    const totalFrames = 64;
+    const totalFrames = 165;
+    const perLetterDuration = 58;
 
     const tick = () => {
       frame += 1;
-      const revealCol = Math.floor((frame / totalFrames) * (maxCols + 1));
-      setRenderedAscii(scrambleAscii(asciiLines, revealCol, frame));
+      setRenderedLetters(
+        letterGlyphs.map((g) => {
+          if (g.isSpace) return g.raw;
+          const startFrame = g.idx * 7;
+          const progress = Math.max(0, Math.min(1, (frame - startFrame) / perLetterDuration));
+          return scrambleLetter(g.lines, progress, frame, g.idx);
+        })
+      );
       if (frame < totalFrames) {
         rafId = requestAnimationFrame(tick);
       } else {
-        setRenderedAscii(asciiText);
+        setRenderedLetters(letterGlyphs.map((g) => g.raw));
       }
     };
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [asciiLines, asciiText, maxCols, motionPaused]);
+  }, [letterGlyphs, motionPaused]);
 
   const handleNavClick = (e, item) => {
     setActiveNav(item.id);
@@ -126,9 +185,39 @@ export default function Header({ motionPaused = false, onToggleMotion }) {
       </div>
 
       <h1 style={styles.headerName} aria-label="Mustafa McLinn">
-        <pre className="ascii" aria-hidden="true" style={styles.ascii}>
-          {renderedAscii}
-        </pre>
+        <span className="ascii-word-row" aria-hidden="true" style={styles.asciiRow}>
+          {letterGlyphs.map((glyph, i) =>
+            glyph.isSpace ? (
+              <pre key={glyph.id} className="ascii-space" style={styles.asciiSpace}>
+                {glyph.raw}
+              </pre>
+            ) : (
+              <motion.span
+                key={glyph.id}
+                initial={motionPaused ? false : glyph.entrance}
+                animate={{ opacity: 1, x: 0, y: 0, rotateX: 0, rotateY: 0, rotateZ: 0, scale: 1 }}
+                transition={{
+                  duration: 0.78,
+                  delay: 0.08 + i * 0.085,
+                  ease: EASE_SMOOTH
+                }}
+                whileHover={motionPaused ? undefined : { y: -4, scale: 1.06 }}
+                style={{ display: 'inline-block', transformStyle: 'preserve-3d' }}
+              >
+                <pre
+                  className="ascii ascii-letter"
+                  style={{
+                    ...styles.ascii,
+                    animationDuration: glyph.glitchDuration,
+                    animationDelay: glyph.glitchDelay
+                  }}
+                >
+                  {renderedLetters[i]}
+                </pre>
+              </motion.span>
+            )
+          )}
+        </span>
       </h1>
 
       <nav aria-label="Primary portfolio navigation" style={styles.nav}>
@@ -335,6 +424,23 @@ const styles = {
     cursor: 'pointer',
     transition: 'color 0.2s ease'
   },
+  asciiRow: {
+    display: 'inline-flex',
+    alignItems: 'flex-start',
+    justifyContent: 'center',
+    perspective: '900px',
+    gap: '0px'
+  },
+  asciiSpace: {
+    margin: 0,
+    fontFamily: '"Cascadia Mono", "Consolas", "SFMono-Regular", "Liberation Mono", "Courier New", monospace',
+    fontSize: 'clamp(4.5px, 1.02vw, 9.2px)',
+    lineHeight: 1.08,
+    letterSpacing: 0,
+    whiteSpace: 'pre',
+    display: 'inline-block',
+    userSelect: 'none'
+  },
   ascii: {
     margin: 0,
     fontFamily: '"Cascadia Mono", "Consolas", "SFMono-Regular", "Liberation Mono", "Courier New", monospace',
@@ -344,6 +450,7 @@ const styles = {
     whiteSpace: 'pre',
     textAlign: 'left',
     display: 'inline-block',
-    color: '#f6d38b'
+    color: '#f6d38b',
+    transformStyle: 'preserve-3d'
   }
 };

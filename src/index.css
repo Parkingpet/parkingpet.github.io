@@ -414,10 +414,9 @@ select:focus-visible {
   top: 12px;
 }
 
-/* Preserve the iconic header ASCII glitch effect with crisp box-drawing alignment */
-#top pre,
-#top .ascii {
-  animation: glitch 3.2s infinite linear;
+/* Preserve the iconic header ASCII glitch effect per individual letter */
+#top .ascii-letter {
+  animation: glitch 6.8s infinite linear;
   color: #f6d38b !important;
   font-family: "Cascadia Mono", "Consolas", "SFMono-Regular", "Liberation Mono", "Courier New", monospace !important;
   line-height: 1.08 !important;
@@ -425,46 +424,51 @@ select:focus-visible {
   white-space: pre !important;
   font-variant-ligatures: none;
   text-shadow:
-    0 0 8px rgba(229, 185, 98, 0.75),
-    0 0 18px rgba(229, 185, 98, 0.45);
+    0 0 8px rgba(229, 185, 98, 0.72),
+    0 0 18px rgba(229, 185, 98, 0.42);
   transform-origin: center;
+  will-change: transform, filter;
+}
+
+#top .ascii-space {
+  animation: none !important;
 }
 
 @keyframes glitch {
 
   0%,
-  88%,
+  91%,
   100% {
     transform: translate(0, 0) scale(1) rotate(0deg);
     filter: brightness(1);
     text-shadow:
-      0 0 10px rgba(229, 185, 98, 0.8),
-      0 0 24px rgba(229, 185, 98, 0.55),
-      0 0 42px rgba(220, 38, 38, 0.35);
+      0 0 10px rgba(229, 185, 98, 0.78),
+      0 0 22px rgba(229, 185, 98, 0.5),
+      0 0 36px rgba(220, 38, 38, 0.3);
   }
 
-  89% {
-    transform: translate(-5px, 2px) scale(1.015) rotate(-0.5deg);
-    filter: brightness(1.45) saturate(1.15);
-    text-shadow: 5px 0 #dc2626, -5px 0 #f6d38b, 0 0 44px rgba(229, 185, 98, 0.95);
-  }
-
-  90% {
-    transform: translate(6px, -3px) scale(1.02) rotate(0.6deg);
-    filter: brightness(1.6) saturate(1.2);
-    text-shadow: -6px 0 #dc2626, 6px 0 #f6d38b, 0 0 48px rgba(229, 185, 98, 0.95);
-  }
-
-  92% {
-    transform: translate(-3px, 1px) scale(1.01) rotate(-0.25deg);
-    filter: brightness(1.3);
-    text-shadow: 3px 0 #dc2626, -3px 0 #f6d38b, 0 0 32px rgba(229, 185, 98, 0.9);
+  92.5% {
+    transform: translate(-3px, 1.5px) scale(1.02) rotate(-0.6deg);
+    filter: brightness(1.4) saturate(1.15);
+    text-shadow: 4px 0 #dc2626, -4px 0 #f6d38b, 0 0 34px rgba(229, 185, 98, 0.9);
   }
 
   94% {
-    transform: translate(2px, -1px) scale(1.01) rotate(0.25deg);
-    filter: brightness(1.35);
-    text-shadow: -2px 0 #dc2626, 2px 0 #f6d38b, 0 0 36px rgba(229, 185, 98, 0.9);
+    transform: translate(4px, -2px) scale(1.025) rotate(0.7deg);
+    filter: brightness(1.55) saturate(1.2);
+    text-shadow: -5px 0 #dc2626, 5px 0 #f6d38b, 0 0 38px rgba(229, 185, 98, 0.95);
+  }
+
+  96% {
+    transform: translate(-2px, 1px) scale(1.01) rotate(-0.3deg);
+    filter: brightness(1.25);
+    text-shadow: 2px 0 #dc2626, -2px 0 #f6d38b, 0 0 28px rgba(229, 185, 98, 0.85);
+  }
+
+  98% {
+    transform: translate(1.5px, -1px) scale(1.01) rotate(0.2deg);
+    filter: brightness(1.3);
+    text-shadow: -2px 0 #dc2626, 2px 0 #f6d38b, 0 0 30px rgba(229, 185, 98, 0.85);
   }
 }
 
@@ -567,6 +571,7 @@ pre[class] {
 
 [data-motion="paused"] #top pre,
 [data-motion="paused"] #top .ascii,
+[data-motion="paused"] #top .ascii-letter,
 [data-motion="paused"] .telemetry-path-animated,
 [data-motion="paused"] .telemetry-pulse-ring,
 [data-motion="paused"] .devtools-orbit-cw,
