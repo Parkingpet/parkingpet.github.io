@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import { AnimatePresence, LayoutGroup, MotionConfig, motion } from 'motion/react';
 import Header from './components/header/Header';
 import Loading from './components/loading/Loading';
 import Summary from './components/summary/Summary';
@@ -71,43 +71,45 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion={motionPaused ? 'always' : 'user'}>
-      <div data-motion={motionPaused ? 'paused' : 'active'}>
-        <AnimatePresence mode="wait">
-          {loading && <Loading key="loader" progress={progress} />}
-        </AnimatePresence>
+      <LayoutGroup>
+        <div data-motion={motionPaused ? 'paused' : 'active'}>
+          <AnimatePresence>
+            {loading && <Loading key="loader" progress={progress} />}
+          </AnimatePresence>
 
-        {!loading && (
-          <>
-            <ScrollProgressBar />
-            <MotionBackdrop motionPaused={motionPaused} />
-            <motion.div
-              style={styles.content}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: EASE_SMOOTH }}
-            >
-              <div className="spin-stage" style={styles.container}>
-                <a href="#main-content" className="skip-link">Skip to main content</a>
-                <Header
-                  motionPaused={motionPaused}
-                  onToggleMotion={() => setMotionPaused((prev) => !prev)}
-                />
-                <main id="main-content" className="page-main">
-                  <MotionSection id="summary" spinDirection={1}><Summary /></MotionSection>
-                  <MotionSection id="skills" delay={0.05} spinDirection={-1}><Skills /></MotionSection>
-                  <MotionSection id="projects" delay={0.05} spinDirection={1}><Projects /></MotionSection>
-                  <MotionSection id="experience" delay={0.05} spinDirection={-1}><Experience /></MotionSection>
-                  <MotionSection id="education" delay={0.05} spinDirection={1}><Education /></MotionSection>
-                  <MotionSection id="clients" delay={0.05} spinDirection={-1}><Clients /></MotionSection>
-                  <MotionSection id="tools" delay={0.05} spinDirection={1}><Tools /></MotionSection>
-                  <MotionSection id="mcp-servers" delay={0.05} spinDirection={-1}><MCPServers /></MotionSection>
-                </main>
-                <Footer />
-              </div>
-            </motion.div>
-          </>
-        )}
-      </div>
+          {!loading && (
+            <>
+              <ScrollProgressBar />
+              <MotionBackdrop motionPaused={motionPaused} />
+              <motion.div
+                style={styles.content}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.5, ease: EASE_SMOOTH }}
+              >
+                <div className="spin-stage" style={styles.container}>
+                  <a href="#main-content" className="skip-link">Skip to main content</a>
+                  <Header
+                    motionPaused={motionPaused}
+                    onToggleMotion={() => setMotionPaused((prev) => !prev)}
+                  />
+                  <main id="main-content" className="page-main">
+                    <MotionSection id="summary" spinDirection={1}><Summary /></MotionSection>
+                    <MotionSection id="skills" delay={0.05} spinDirection={-1}><Skills /></MotionSection>
+                    <MotionSection id="projects" delay={0.05} spinDirection={1}><Projects /></MotionSection>
+                    <MotionSection id="experience" delay={0.05} spinDirection={-1}><Experience /></MotionSection>
+                    <MotionSection id="education" delay={0.05} spinDirection={1}><Education /></MotionSection>
+                    <MotionSection id="clients" delay={0.05} spinDirection={-1}><Clients /></MotionSection>
+                    <MotionSection id="tools" delay={0.05} spinDirection={1}><Tools /></MotionSection>
+                    <MotionSection id="mcp-servers" delay={0.05} spinDirection={-1}><MCPServers /></MotionSection>
+                  </main>
+                  <Footer />
+                </div>
+              </motion.div>
+            </>
+          )}
+        </div>
+      </LayoutGroup>
     </MotionConfig>
   );
 }

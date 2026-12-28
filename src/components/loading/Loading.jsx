@@ -8,12 +8,16 @@ export default function Loading() {
       style={styles.loader}
       initial={{ opacity: 1 }}
       exit={{ opacity: 0, pointerEvents: 'none' }}
-      transition={{ duration: 0.35, ease: EASE_SMOOTH }}
+      transition={{ duration: 0.45, ease: EASE_SMOOTH }}
       role="status"
       aria-live="polite"
       aria-label="Loading portfolio"
     >
-      <div style={styles.mooseStage}>
+      <motion.div
+        layoutId="hero-moose-logo"
+        transition={{ duration: 0.72, ease: EASE_SMOOTH }}
+        style={styles.mooseStage}
+      >
         <img
           src="./moose-logo.png"
           alt="ParkingPet moose emblem"
@@ -22,7 +26,7 @@ export default function Loading() {
           className="moose-loader-spin"
           style={styles.mooseImg}
         />
-      </div>
+      </motion.div>
     </motion.div>
   );
 }

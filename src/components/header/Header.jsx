@@ -170,18 +170,21 @@ export default function Header({ motionPaused = false, onToggleMotion }) {
       </div>
 
       <div style={styles.logoWrap}>
-        <motion.img
-          src="./moose-logo.png"
-          alt="ParkingPet Moose Emblem"
-          width={126}
-          height={93}
-          fetchPriority="high"
-          style={styles.heroLogo}
-          initial={{ opacity: 0, scale: 0.92 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.45, ease: EASE_SMOOTH }}
-          whileHover={{ scale: 1.05 }}
-        />
+        <motion.div
+          layoutId="hero-moose-logo"
+          transition={{ duration: 0.72, ease: EASE_SMOOTH }}
+          style={styles.heroLogoShell}
+        >
+          <motion.img
+            src="./moose-logo.png"
+            alt="ParkingPet Moose Emblem"
+            width={126}
+            height={93}
+            fetchPriority="high"
+            style={styles.heroLogo}
+            whileHover={{ scale: 1.05 }}
+          />
+        </motion.div>
       </div>
 
       <h1 style={styles.headerName} aria-label="Mustafa McLinn">
@@ -351,6 +354,12 @@ const styles = {
     justifyContent: 'center',
     alignItems: 'center',
     margin: '2px 0 6px'
+  },
+  heroLogoShell: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    perspective: '900px'
   },
   heroLogo: {
     width: '126px',
