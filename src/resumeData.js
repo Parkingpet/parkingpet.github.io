@@ -18,7 +18,7 @@ export const resumeData = {
   
   summary: [
     "Infrastructure architect specializing in enterprise-scale hybrid cloud environments (AWS, GCP, Azure) — rooted in an early career as a San Francisco visual effects systems administrator supporting film studios including Giant Killer Robots (The Matrix films) and numerous feature productions with Pixar's RenderMan on SGI IRIX, before expanding into Microsoft Exchange 5.5 enterprise messaging and modern DevOps & Infrastructure Delivery. Expert in infrastructure-as-code (Terraform, Ansible, Chef), containerization (Docker, Kubernetes), and CI/CD pipeline design.",
-    "Technical depth spans configuration management, container orchestration, infrastructure automation, multi-user JupyterHub notebook environments, on-device quantized INT8 TensorFlow Lite inference on Google Coral Edge TPU, and cross-platform systems integration. Experienced with infrastructure migrations, multi-environment deployments, technical due diligence, and cost optimization through resource consolidation. Strong foundation in scripting (Bash, PowerShell, Python), network architecture, security hardening, and translating infrastructure requirements into scalable, maintainable solutions—critical for M&A technical integration and operational excellence."
+    "Technical depth spans configuration management, container orchestration, infrastructure automation, multi-user JupyterHub notebook environments, on-device quantized INT8 TensorFlow Lite inference on Google Coral Edge TPU, and cross-platform systems integration—alongside independent technology research on multiplatform systems involving laser technology and gravitational science. Experienced with infrastructure migrations, multi-environment deployments, technical due diligence, and cost optimization through resource consolidation. Strong foundation in scripting (Bash, PowerShell, Python), network architecture, security hardening, and translating infrastructure requirements into scalable, maintainable solutions—critical for M&A technical integration and operational excellence."
   ],
 
   competencies: [
@@ -100,6 +100,7 @@ export const resumeData = {
         "JupyterHub & Coral Edge TPU: Multi-user Python notebook workspaces and quantized INT8 TensorFlow Lite (Coral Tensor) vision & classification inference on Google Coral hardware",
         "VoiceStudio: Open-source, fully local neural TTS, voice-cloning, dubbing, and ASR transcription models supporting 646 languages",
         "rea: TypeScript agent framework for reverse engineering applications from runtime behavior down to native binaries",
+        "Independent Technology Research: Multiplatform systems research exploring laser technology and gravitational science",
         "archify & Win-Debloat-Tools: Interactive diagramming agent skills and minimal-OS Windows optimization scripts"
       ]
     }
