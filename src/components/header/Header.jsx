@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import { resumeData } from '../../resumeData';
-import { EASE_SMOOTH, KineticText, SPRING_SNAPPY, SPRING_SPIN } from '../motion/MotionSystem';
+import { EASE_SMOOTH, KineticText, SPRING_SNAPPY } from '../motion/MotionSystem';
+import HeroSignalGraphic from '../motion/HeroSignalGraphic';
 
 const ASCII_GLYPHS = '░▒▓█01#<>+=-*';
 
@@ -69,14 +70,11 @@ const NAV_ITEMS = [
   { id: 'prompts', label: 'Prompts', href: './prompts', isRoute: true }
 ];
 
-const BADGES = [
-  { src: 'https://img.shields.io/badge/Experience-25%2B_Years-22c55e?style=flat-square&labelColor=091610', alt: 'Experience: 25+ Years', width: 136, height: 20 },
-  { src: 'https://img.shields.io/badge/AWS-Cloud-16a34a?logo=amazon-aws&logoColor=white&style=flat-square&labelColor=091610', alt: 'AWS Cloud', width: 88, height: 20 },
-  { src: 'https://img.shields.io/badge/Docker-Container-22c55e?logo=docker&logoColor=white&style=flat-square&labelColor=091610', alt: 'Docker Container', width: 120, height: 20 },
-  { src: 'https://img.shields.io/badge/Kubernetes-Orchestration-16a34a?logo=kubernetes&logoColor=white&style=flat-square&labelColor=091610', alt: 'Kubernetes Orchestration', width: 164, height: 20 },
-  { src: 'https://img.shields.io/badge/JupyterHub-ML_Workspaces-4ade80?logo=jupyter&logoColor=040a07&style=flat-square&labelColor=091610', alt: 'JupyterHub ML Workspaces', width: 168, height: 20 },
-  { src: 'https://img.shields.io/badge/Coral_TPU-TFLite_INT8-dc2626?logo=tensorflow&logoColor=white&style=flat-square&labelColor=091610', alt: 'Google Coral Edge TPU — TensorFlow Lite INT8', width: 148, height: 20 },
-  { src: 'https://img.shields.io/badge/Linux-Systems-22c55e?logo=linux&logoColor=white&style=flat-square&labelColor=091610', alt: 'Linux Systems', width: 108, height: 20 }
+const HERO_STATS = [
+  { value: '25+ YRS', label: 'Infrastructure & VFX', tone: 'bright' },
+  { value: '4,500+', label: 'Zero-Downtime Linux Upgrades', tone: 'deep' },
+  { value: 'AWS · GCP · Azure', label: 'Hybrid Cloud & IaC', tone: 'mid' },
+  { value: 'Coral TPU · Jupyter', label: 'Quantized INT8 & R&D', tone: 'red' }
 ];
 
 export default function Header({ motionPaused = false, onToggleMotion }) {
@@ -263,20 +261,61 @@ export default function Header({ motionPaused = false, onToggleMotion }) {
         style={styles.subtitle}
       />
 
-      <div style={styles.badges}>
-        {BADGES.map((badge, index) => (
-          <motion.img
-            key={badge.alt}
-            src={badge.src}
-            alt={badge.alt}
-            width={badge.width}
-            height={badge.height}
-            style={styles.badgeImg}
-            initial={{ opacity: 0, y: 8 }}
+      <HeroSignalGraphic />
+
+      <div style={styles.ctaRow}>
+        <motion.a
+          href="./Mustafa_McLinn_Resume_2025.pdf"
+          download
+          style={styles.ctaPrimary}
+          whileHover={{ y: -2, scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+        >
+          Download Resume PDF
+        </motion.a>
+        <motion.a
+          href={`mailto:${resumeData.personal.email}`}
+          style={styles.ctaSecondary}
+          whileHover={{ y: -2, scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+        >
+          Contact Mustafa
+        </motion.a>
+        <motion.a
+          href="#tools"
+          style={styles.ctaGhost}
+          whileHover={{ y: -2, scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+        >
+          Open DevOps Toolkit
+        </motion.a>
+      </div>
+
+      <div style={styles.statsGrid}>
+        {HERO_STATS.map((stat, index) => (
+          <motion.div
+            key={stat.value}
+            style={{
+              ...styles.statCard,
+              borderLeftColor: stat.tone === 'red' ? 'rgba(239, 68, 68, 0.85)' : 'rgba(74, 222, 128, 0.55)'
+            }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, delay: 0.08 + index * 0.04, ease: EASE_SMOOTH }}
-            whileHover={{ y: -2, scale: 1.03 }}
-          />
+            transition={{ duration: 0.35, delay: 0.12 + index * 0.06, ease: EASE_SMOOTH }}
+            whileHover={{ y: -3 }}
+          >
+            <div style={styles.statValue} className="tabular-nums">
+              <span
+                style={{
+                  ...styles.statDot,
+                  background: stat.tone === 'red' ? '#ef4444' : '#4ade80'
+                }}
+                aria-hidden="true"
+              />
+              {stat.value}
+            </div>
+            <div style={styles.statLabel}>{stat.label}</div>
+          </motion.div>
         ))}
       </div>
 
@@ -301,9 +340,6 @@ export default function Header({ motionPaused = false, onToggleMotion }) {
         </span>
         <span style={styles.metaItem}>
           <a href={resumeData.personal.linkedin} target="_blank" rel="noopener noreferrer" style={styles.metaLink}>LinkedIn</a>
-        </span>
-        <span style={styles.metaItem}>
-          <a href="./Mustafa_McLinn_Resume_2025.pdf" download style={styles.metaLink}>Resume PDF</a>
         </span>
         <span style={styles.metaItem}>
           <a href="./resume.txt" download style={styles.metaLink}>Resume TXT</a>
@@ -405,18 +441,88 @@ const styles = {
     letterSpacing: '-0.01em',
     textWrap: 'balance'
   },
-  badges: {
+  ctaRow: {
     display: 'flex',
-    gap: '7px',
     flexWrap: 'wrap',
     justifyContent: 'center',
-    margin: '10px 0',
-    alignItems: 'center'
+    gap: '10px',
+    margin: '10px 0 14px'
   },
-  badgeImg: {
-    borderRadius: '4px',
-    height: '20px',
-    width: 'auto'
+  ctaPrimary: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    padding: '8px 16px',
+    borderRadius: '999px',
+    background: 'linear-gradient(135deg, #16a34a, #0f7642)',
+    border: '1px solid rgba(239, 68, 68, 0.8)',
+    color: '#ffffff',
+    fontSize: '12.5px',
+    fontWeight: 700,
+    textDecoration: 'none',
+    boxShadow: '0 8px 22px rgba(22, 163, 74, 0.28)',
+    transition: 'box-shadow 0.2s ease, border-color 0.2s ease'
+  },
+  ctaSecondary: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    padding: '8px 16px',
+    borderRadius: '999px',
+    background: 'rgba(10, 30, 20, 0.88)',
+    border: '1px solid rgba(74, 222, 128, 0.45)',
+    color: '#dcfce7',
+    fontSize: '12.5px',
+    fontWeight: 600,
+    textDecoration: 'none',
+    transition: 'border-color 0.2s ease, background-color 0.2s ease'
+  },
+  ctaGhost: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    padding: '8px 15px',
+    borderRadius: '999px',
+    background: 'rgba(5, 14, 10, 0.72)',
+    border: '1px solid rgba(239, 68, 68, 0.42)',
+    color: '#bbf7d0',
+    fontSize: '12.5px',
+    fontWeight: 600,
+    textDecoration: 'none',
+    transition: 'border-color 0.2s ease, background-color 0.2s ease'
+  },
+  statsGrid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))',
+    gap: '8px',
+    margin: '6px 0 12px'
+  },
+  statCard: {
+    padding: '9px 12px',
+    borderRadius: '10px',
+    background: 'linear-gradient(155deg, rgba(8, 25, 17, 0.86), rgba(4, 13, 9, 0.92))',
+    border: '1px solid rgba(74, 222, 128, 0.22)',
+    borderLeftWidth: '2px',
+    borderLeftStyle: 'solid',
+    textAlign: 'left'
+  },
+  statValue: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '6px',
+    fontSize: '13.5px',
+    fontWeight: 700,
+    color: '#ecfdf5',
+    fontFamily: 'var(--font-mono)'
+  },
+  statDot: {
+    width: '6px',
+    height: '6px',
+    borderRadius: '50%',
+    display: 'inline-block',
+    flexShrink: 0
+  },
+  statLabel: {
+    fontSize: '11.5px',
+    color: '#86a896',
+    marginTop: '2px'
   },
   meta: {
     fontSize: '12.5px',

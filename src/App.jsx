@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { AnimatePresence, LayoutGroup, MotionConfig, motion } from 'motion/react';
 import Header from './components/header/Header';
+import StickyNav from './components/header/StickyNav';
 import Loading from './components/loading/Loading';
 import Summary from './components/summary/Summary';
 import Tools from './components/tools/Tools';
@@ -20,7 +21,13 @@ import {
 } from './components/motion/MotionSystem';
 
 export default function App() {
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => {
+    try {
+      return sessionStorage.getItem('parkingpet_boot_seen') !== '1';
+    } catch {
+      return true;
+    }
+  });
   const [progress, setProgress] = useState(0);
   const [motionPaused, setMotionPaused] = useState(() => {
     try {
@@ -35,21 +42,28 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (!loading) return undefined;
+
     const interval = setInterval(() => {
-      setProgress((p) => (p < 92 ? Math.min(92, p + 8 + Math.random() * 14) : p));
-    }, 95);
+      setProgress((p) => (p < 92 ? Math.min(92, p + 12 + Math.random() * 14) : p));
+    }, 75);
 
     const timer = setTimeout(() => {
       setProgress(100);
-      setTimeout(() => setLoading(false), 280);
+      try {
+        sessionStorage.setItem('parkingpet_boot_seen', '1');
+      } catch {
+        // Ignore private-mode storage restrictions
+      }
+      setTimeout(() => setLoading(false), 160);
       clearInterval(interval);
-    }, 1350);
+    }, 720);
 
     return () => {
       clearInterval(interval);
       clearTimeout(timer);
     };
-  }, []);
+  }, [loading]);
 
   useEffect(() => {
     if (!loading) {
@@ -80,6 +94,10 @@ export default function App() {
           {!loading && (
             <>
               <ScrollProgressBar />
+              <StickyNav
+                motionPaused={motionPaused}
+                onToggleMotion={() => setMotionPaused((prev) => !prev)}
+              />
               <MotionBackdrop motionPaused={motionPaused} />
               <motion.div
                 style={styles.content}
